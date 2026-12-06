@@ -125,7 +125,7 @@ Légende : ✅ confirmé par une source · ⚠️ contradiction à corriger · �
 
 ## C. Questions pour toi
 1. Peux-tu **rattacher `index.html`, `app.js` et `styles.css`** dans la conversation ? Mon espace de travail n'a pas de copie du site, donc je ne peux pas encore les modifier proprement.
-2. Ta moto a-t-elle bien des **clignotants** ? Quelles ampoules de phare et de feu arrière (valeurs inscrites sur les culots) ?
-3. As-tu une **notice** de la cage à galets F.D.V. (vendeur) ?
-4. Quel **gicleur** est monté dans ton SHA 15 aujourd'hui ?
-5. Sais-tu si ta moto a un **graisseur** en bout de vilebrequin ?
+2. Ta moto a-t-elle bien des **clignotants** ? Quelles ampoules de phare et de feu arrière (valeurs inscrites sur les culots) ? oui avec clignotants en 12v. 
+3. As-tu une **notice** de la cage à galets F.D.V. (vendeur) ? non.
+4. Quel **gicleur** est monté dans ton SHA 15 aujourd'hui ? Je ne sais pas encore.
+5. Sais-tu si ta moto a un **graisseur** en bout de vilebrequin ? Je ne sais pas encore.
