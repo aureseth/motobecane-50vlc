@@ -1,8 +1,10 @@
 # CLAUDE.md — Guide Motobécane 50 VLC (moteur AV7)
 
-> Lire ce fichier en premier. Il remplace le besoin de re-coller le contexte à chaque session.
-> Détail des corrections et du suivi : `claude/checklist-ameliorations.md`.
-> **Avant toute chose, lire aussi `claude/questions-utilisateur.md`** : s'il y a des réponses dans sa section « En attente », les appliquer en premier, puis déplacer ces questions vers son Journal (voir §6 pour le détail du fonctionnement).
+> **Dernière mise à jour :** 25/11/2026
+> **Démarrage de session (ordre strict) :**
+> 1. Lire `claude/questions-utilisateur.md` : appliquer les réponses de la section « En attente », puis les déplacer vers « Journal » (`- [JJ/MM/AAAA] question : action`).
+> 2. Lire `claude/checklist-ameliorations.md` pour l'état du chantier en cours (notamment `claude/audit-web-review-24-11-2026.md`).
+> 3. **Appel référentiel mécanique :** Pour toute tâche touchant au contenu technique, aux réglages, au simulateur ou aux sources, charger impérativement `claude/faits-techniques-av7.md` (`@claude/faits-techniques-av7.md`).
 
 ## 1. Projet
 - Site web statique interactif (guide d'atelier) : `index.html`, `styles.css`, `app.js`, plus `manifest.webmanifest`, `service-worker.js` et le dossier `icons/` (PWA, voir plus bas). Pas de build, pas de framework.
