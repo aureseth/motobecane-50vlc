@@ -307,7 +307,7 @@
           <div class="arch-box">
             <span class="arch-step">2. Démarrage</span>
             <h4>Masselottes 36g</h4>
-            <p>Accroche à 3 000 tr/min au lieu de 2 200 tr/min. Finis les départs poussifs.</p>
+            <p>Accroche plus haute en régime (valeurs ≈ 3 000 contre ≈ 2 200 tr/min : non confirmées par la RTM ⚠️).</p>
           </div>
           <div class="arch-arrow">➔</div>
           <div class="arch-box">
@@ -385,7 +385,7 @@
           <div class="pro-tip mt-4">
             <strong>⚠️ Conseil d'Atelier Crucial : Graissage ou à Sec ?</strong>
             <p>
-              Contrairement aux billes qui nécessitaient une graisse graphitée épaisse, les galets F.D.V. en composite polymère bleu se montent <strong>PARFAITEMENT À SEC</strong> (ou avec un voile microscopique de lubrifiant sec au PTFE). Surtout pas de graisse classique qui piégerait la poussière de courroie et bloquerait la translation !
+              <strong>Règle retenue pour ce guide :</strong> variateur <strong>à billes</strong> = graisser selon la RTM (graisseur central tous les 1 000 km, graisse BP Energrease C3G ✅) ; variateur <strong>à galets F.D.V.</strong> = <strong>sans graisse</strong> ⚠️ (consigne des galets en composite, notice non disponible : à confirmer auprès du vendeur). <strong>Attention au conflit :</strong> le programme d'entretien RTM envoie de la graisse dans l'embrayage ET le variateur ; avec des galets, ne suivez pas ce point sans avoir la consigne du fabricant. Évitez en tout cas toute graisse sur les garnitures d'embrayage (patinage).
             </p>
           </div>
         </div>
@@ -557,8 +557,8 @@
               La force de placage des mâchoires dépend directement de leur masse \(m\) et du carré de la vitesse de rotation \(\omega^2\).
             </p>
             <ul>
-              <li><strong>Masselottes d'origine (~42-45g) :</strong> Collent dès <strong>2 000 à 2 200 tr/min</strong>. À ce régime, le moteur AV7 n'a pas encore de souffle : la mobylette s'élance avec mollesse ("trou au démarrage").</li>
-              <li><strong>Masselottes légères 36g :</strong> Elles retardent le collage à <strong>2 800 - 3 200 tr/min</strong>. Le moteur a déjà atteint son couple d'admission : la mobylette bondit au démarrage sans aucune hésitation !</li>
+              <li><strong>Masselottes d'origine (~42-45g, valeur non RTM ⚠️) :</strong> Collent dès <strong>2 000 à 2 200 tr/min</strong> (estimation). À ce régime, le moteur AV7 n'a pas encore de souffle : la mobylette s'élance avec mollesse ("trou au démarrage").</li>
+              <li><strong>Masselottes légères 36g :</strong> Elles retardent le collage vers <strong>2 800 - 3 200 tr/min</strong> (estimation non mesurée ⚠️). Le moteur a déjà atteint son couple d'admission : la mobylette bondit au démarrage sans aucune hésitation !</li>
             </ul>
           </div>
 
@@ -567,7 +567,7 @@
             <label class="check-item"><input type="checkbox"> Déglacer l'intérieur de la cloche d'embrayage au papier de verre grain 120.</label>
             <label class="check-item"><input type="checkbox"> Toiler légèrement la garniture des masselottes neuves pour ôter le vernis de stockage.</label>
             <label class="check-item"><input type="checkbox"> Dégraisser tambour et garnitures avec un dégraissant frein (zéro résidu gras).</label>
-            <label class="check-item"><input type="checkbox"> Vérifier que les épingles/lamelles de rappel ne sont pas déformées lors de l'insertion.</label>
+            <label class="check-item"><input type="checkbox"> Vérifier que les 2 ressorts de rappel ne sont pas détendus ni déformés lors de la repose.</label>
           </div>
         </div>
 
@@ -585,7 +585,7 @@
             </p>
             <ul class="bullet-list">
               <li>Une vieille cage usée génère un jeu radial qui fait osciller le variateur de travers et provoque un son de castagnettes désagréable.</li>
-              <li><strong>Montage :</strong> Nettoyer le canon de vilebrequin. Appliquer une graisse haute température au lithium ou graphitée. Glisser la cage RSM neuve sans forcer.</li>
+              <li><strong>Montage :</strong> Nettoyer le canon de vilebrequin. Appliquer un peu de graisse haute température (type RTM : graisse BP Energrease C3G ✅, ou équivalent à confirmer), sans en mettre près des garnitures. Glisser la cage RSM neuve sans forcer.</li>
             </ul>
           </div>
 
@@ -1109,6 +1109,30 @@
           <span class="pill-num">6</span>
           <span>Allumage : Écartement Rupteurs & Calage</span>
         </button>
+        <button class="tuto-pill-btn" data-tuto="tuto-broute">
+          <span class="pill-num">7</span>
+          <span>Diagnostic : Elle broute à haut régime et se bride</span>
+        </button>
+        <button class="tuto-pill-btn" data-tuto="tuto-decala">
+          <span class="pill-num">8</span>
+          <span>Entretien : Décalaminage (RTM)</span>
+        </button>
+        <button class="tuto-pill-btn" data-tuto="tuto-freins">
+          <span class="pill-num">9</span>
+          <span>Sécurité : Freins (câbles, tambours, essai)</span>
+        </button>
+        <button class="tuto-pill-btn" data-tuto="tuto-lean">
+          <span class="pill-num">10</span>
+          <span>Sécurité : Mélange pauvre (bougie, gicleur)</span>
+        </button>
+      </div>
+
+      <!-- IMPRESSION : fiche A4 pas-à-pas du tutoriel affiché (générique, app.js section 6b) -->
+      <div class="tuto-print-bar">
+        <button id="btn-print-tuto" class="btn btn-outline btn-sm" type="button">
+          <span aria-hidden="true">🖨️</span> Imprimer la fiche A4 de ce tutoriel
+        </button>
+        <span class="tuto-print-hint">Fiche d'atelier : schémas, outils, alertes et cases « Étape faite ». Dans la fenêtre d'impression, choisissez « Enregistrer au format PDF » pour un fichier.</span>
       </div>
 
       <!-- ======================================================== -->
@@ -1131,6 +1155,7 @@
             <span class="tools-needed-label">Outils nécessaires :</span>
             <span class="tool-tag">Arrache-variateur/embrayage M24x100 (réf. Buzzetti 5235 <button class="ref-jump-pill" data-ref="ARRACHE-VARIO" title="Voir la fiche référence et prix">Fiche ↗</button>)</span>
             <span class="tool-tag">Clé de 35 mm (clé à œil / clé plate — pas une douille à chocs)</span>
+            <span class="tool-tag">Clé à pipe de 6 mm (graisseur) ou clé MB 1117</span>
             <span class="tool-tag">Clé à pipe de 14 mm (écrou d'embrayage)</span>
             <span class="tool-tag">Deux vis + étau, ou clé à chaîne, ou outil-support réf. 1322 (pour bloquer le canon)</span>
             <span class="tool-tag">Pince circlip</span>
@@ -1185,8 +1210,8 @@
             <div class="tuto-step-details">
               <p class="step-instruction">
                 1. Bloquez le vilebrequin en rotation : soit au bloque-piston (retirez la bougie, insérez l'embout téflon dans le puits et tournez doucement le volant jusqu'à ce que la calotte du piston vienne en appui), soit — plus simple — avec une sangle large enroulée fermement autour du volant magnétique.<br>
-                2. Desserrez l'écrou d'embrayage à la <strong>clé à pipe de 14 mm</strong> : filetage classique à droite, donc sens anti-horaire pour desserrer (pas de piège de sens ici, contrairement à l'écrou du variateur plus loin).<br>
-                3. Retirez le graisseur situé en bout de vilebrequin, juste sous le tambour : il gêne l'extraction et peut être endommagé si vous tirez sans le déposer.<br>
+                2. <strong>Retirez d'abord le graisseur</strong> situé en bout de vilebrequin, au centre de l'écrou : clé à pipe de 6 mm (ou clé spéciale MB 1117) ✅ RTM et article Vario. Il gêne l'extraction et peut être endommagé si vous tirez sans le déposer.<br>
+                3. Desserrez ensuite l'écrou d'embrayage à la <strong>clé à pipe de 14 mm</strong> : filetage classique à droite, donc sens anti-horaire pour desserrer (pas de piège de sens ici, contrairement à l'écrou du variateur plus loin).<br>
                 4. Utilisez l'arrache-variateur/embrayage M24x100 (réf. Buzzetti 5235 <button class="ref-jump-pill" data-ref="ARRACHE-VARIO" title="Voir la fiche référence et prix">Fiche ↗</button>) pour désolidariser le tambour de son cône sans le marteler : vissez son corps à fond dans le taraudage intérieur du tambour avant de serrer la vis de poussée centrale.
               </p>
               <div class="step-box-alert">
@@ -1265,16 +1290,16 @@
                 <!-- Écrou 35mm -->
                 <circle cx="260" cy="140" r="22" fill="#F59E0B" stroke="#B45309" stroke-width="2"/>
                 <text x="260" y="144" fill="#FFFFFF" text-anchor="middle" font-size="10" font-weight="bold">35mm</text>
-                <!-- Douille -->
+                <!-- Clé de 35 mm (à œil / plate) -->
                 <rect x="290" y="110" width="70" height="60" rx="4" fill="#334155" stroke="#0F172A" stroke-width="2"/>
-                <text x="325" y="145" fill="#FFFFFF" text-anchor="middle" font-size="10" font-weight="bold">Douille</text>
+                <text x="325" y="145" fill="#FFFFFF" text-anchor="middle" font-size="10" font-weight="bold">Clé 35 mm</text>
                 <!-- Astuce : vis dans l'étau pour bloquer le canon -->
                 <rect x="60" y="230" width="150" height="30" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
                 <text x="135" y="250" fill="#1E3A8A" text-anchor="middle" font-size="10" font-weight="bold">Astuce : canon bloqué à l'étau</text>
                 <!-- Flèche sens horaire pour desserrer -->
                 <path d="M380,90 A40,40 0 0,1 420,140" fill="none" stroke="#16A34A" stroke-width="4" marker-end="url(#arrow)"/>
-                <text x="420" y="75" fill="#16A34A" font-size="12" font-weight="bold">Sens horaire = desserrage</text>
-                <text x="420" y="92" fill="#16A34A" font-size="11">(pas à gauche)</text>
+                <text x="320" y="50" fill="#16A34A" font-size="12" font-weight="bold">Sens horaire = desserrage</text>
+                <text x="320" y="66" fill="#16A34A" font-size="11">(pas à gauche)</text>
               </svg>
               <span class="svg-caption">FIG 1.3 — L'écrou de joue fixe est à pas à gauche : on le desserre en tournant dans le sens horaire, à l'inverse d'un filetage classique.</span>
             </div>
@@ -1456,7 +1481,7 @@
                 2. Replacez la coupelle de fermeture en tôle sur les colonnettes, puis remettez les rondelles de calage dans l'ordre exact noté à l'étape précédente.<br>
                 3. Encliquetez le grand circlip avec une pince fine. <strong>Tendez l'oreille pour entendre le "CLIC" franc</strong> attestant qu'il est verrouillé au fond de sa gorge.<br>
                 4. Déposez une goutte de frein-filet moyen (bleu) sur le filetage de l'écrou de joue fixe.<br>
-                5. Vissez l'écrou dans le <strong>sens anti-horaire</strong> (puisque le pas est à gauche) et serrez-le fermement à la clé de 35 mm. <strong>Le couple de serrage exact n'est pas confirmé par mes sources</strong> — à défaut de clé dynamométrique adaptée à ce pas inversé, un serrage ferme à la main avec une rallonge raisonnable est l'usage courant ; si vous avez le manuel d'atelier constructeur avec la valeur exacte, suivez-le.<br>
+                5. Vissez l'écrou dans le <strong>sens anti-horaire</strong> (puisque le pas est à gauche) et serrez-le fermement à la clé de 35 mm. <strong>Le couple de serrage exact n'est pas confirmé par mes sources</strong> — ❓ la RTM ne donne aucun couple pour cet écrou. <strong>N'utilisez pas de rallonge sur la clé</strong> : serrez fermement mais sans forcer, avec un frein-filet, puis contrôlez le serrage après les premiers kilomètres. Si vous avez la valeur du fabricant des galets, suivez-la.<br>
                 6. Remontez le tambour d'embrayage déposé à l'étape 1.1, dans l'ordre inverse de sa dépose. Utilisez des <strong>vis neuves</strong> pour fixer le flasque sur le moyeu et freinez-les (frein-filet) après serrage — les vis d'origine, réutilisées, tiennent moins bien.<br>
                 7. N'oubliez pas de reposer le graisseur retiré à l'étape 1.1.
               </p>
@@ -1482,7 +1507,7 @@
             <div class="tuto-meta-badges">
               <span class="meta-badge">⏱️ Durée : 1h00</span>
               <span class="meta-badge">🔧 Difficulté : Simple</span>
-              <span class="meta-badge">🔇 Son : Origine conservé</span>
+              <span class="meta-badge">🔇 Son : à vérifier après modification (non mesuré)</span>
             </div>
           </div>
           <div class="tools-needed-row">
@@ -1580,13 +1605,15 @@
                 <circle cx="200" cy="195" r="3" fill="#0F172A"/>
                 <text x="180" y="235" fill="#64748B" text-anchor="middle" font-size="11" font-weight="bold">Résidus de calamine brûlés</text>
               </svg>
-              <span class="svg-caption">FIG 2.2 — Brûlage de la calamine au chalumeau et brossage des trous de chicane.</span>
+              <span class="svg-caption">FIG 2.2 — Grattage et ramonage des trous de chicane (méthode RTM) ; le chauffage reste une option.</span>
             </div>
             <div class="tuto-step-details">
               <p class="step-instruction">
-                1. Chauffez la chicane métallique avec un chalumeau à gaz ou un décapeur thermique à 600°C jusqu'à ce que la calamine grasse s'enflamme et devienne une suie blanche friable.<br>
-                2. Tapotez la chicane sur un morceau de bois pour faire tomber tous les blocs de charbon calciné.<br>
-                3. Brossez énergiquement les trous d'origine avec une brosse métallique métallique fine. Vérifiez que chaque orifice d'origine est parfaitement débouché.
+                <strong>Méthode RTM ✅ (à faire en premier) :</strong><br>
+                1. Démontez le tromblon et vérifiez que le <strong>petit tube de sortie est bien débouché</strong>.<br>
+                2. Faites sauter la calamine déposée sur les bords du trou de communication avec un grattoir.<br>
+                3. Introduisez un <strong>câble d'acier de 7 mm</strong> par l'autre côté et ramonez. Tapotez sur du bois, brossez les trous d'origine et vérifiez que chaque orifice est débouché.<br>
+                <strong>Option, seulement si la calamine résiste ⚠️ (non RTM) :</strong> chauffage au décapeur thermique, pot vide et démonté, en extérieur, jamais près d'essence.
               </p>
               <div class="step-box-alert">
                 <strong>⚠️ Précautions feu :</strong>
@@ -1730,9 +1757,11 @@
                 <text x="181" y="90" fill="#92400E" text-anchor="middle" font-size="10" font-weight="bold">Joint Cuivre Neuf M32</text>
                 <!-- Écrou collerette M32 -->
                 <path d="M195,100 L250,100 L240,180 L195,180 Z" fill="#E2E8F0" stroke="#0F172A" stroke-width="2"/>
-                <!-- Serrage à 3.2 m.daN -->
-                <rect x="290" y="120" width="160" height="40" rx="6" fill="#1E293B"/>
-                <text x="370" y="145" fill="#FBBF24" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold">3.2 m.daN</text>
+                <!-- Couple non fourni par la RTM -->
+                <rect x="290" y="110" width="160" height="55" rx="6" fill="#1E293B"/>
+                <text x="370" y="133" fill="#FBBF24" text-anchor="middle" font-family="monospace" font-size="12" font-weight="bold">❓ Serrage ferme</text>
+                <text x="370" y="152" fill="#94A3B8" text-anchor="middle" font-size="9">sans couple RTM</text>
+                <text x="370" y="165" fill="#94A3B8" text-anchor="middle" font-size="9">resserrer à tiède / 10 km</text>
               </svg>
               <span class="svg-caption">FIG 2.5 — Mise en place du joint cuivre neuf M32 et application de graisse au cuivre sur le filet.</span>
             </div>
@@ -1742,11 +1771,15 @@
                 2. Nettoyez le filetage mâle M32 de la sortie du cylindre avec une brosse métallique.<br>
                 3. Enduisez les filets d'une noisette de <strong>graisse au cuivre haute température (1 100°C)</strong> : elle empêchera le grippage à chaud.<br>
                 4. Posez impérativement un <strong>joint cuivre neuf écrasable</strong>.<br>
-                5. Serrez fermement l'écrou M32 avec la clé à ergots (couple ~3,2 m.daN).
+                5. Montez l'échappement complet <strong>sans bloquer</strong> l'écrou de collerette sur le cylindre, posez les fixations (boulon supérieur, boulon inférieur avec la fixation du silencieux), puis serrez l'écrou de collerette et les boulons (ordre RTM). <strong>❓ La RTM ne donne pas de couple pour cet écrou :</strong> serrez fermement mais sans forcer (l'alliage léger du cylindre se filète facilement), puis resserrez après 10 km à tiède.
               </p>
               <div class="step-box-alert">
                 <strong>⚠️ Resserrage après 10 km :</strong>
                 Le joint cuivre se tasse sous l'effet des premières montées en température. Après votre première balade de 10 km, donnez un petit coup de clé de resserrage à tiède pour garantir une étanchéité définitive sans fuite d'huile.
+              </div>
+              <div class="step-box-alert">
+                <strong>⚠️ Après cette modification, recontrôlez la carburation :</strong>
+                Un tube de fuite raccourci et une chicane percée font sortir les gaz plus librement : le moteur peut recevoir un mélange plus pauvre qu'avant, et un mélange pauvre peut serrer le moteur. Faites un essai de 5 à 10 km, relisez la couleur de la bougie (brun clair = normal ; blanc/gris clair = trop pauvre) et partez de votre gicleur actuel pour toute correction, par paliers. <strong>Freins, pneus et état du cadre doivent être contrôlés avant tout gain de vitesse.</strong>
               </div>
             </div>
           </div>
@@ -1766,7 +1799,7 @@
             <div class="tuto-meta-badges">
               <span class="meta-badge">⏱️ Durée : 40 min</span>
               <span class="meta-badge">🔧 Difficulté : Simple</span>
-              <span class="meta-badge">🚀 Régime d'accroche : 3 000 tr/min</span>
+              <span class="meta-badge">🚀 Régime d'accroche : à vérifier (≈ 3 000 tr/min, non RTM) ⚠️</span>
             </div>
           </div>
           <div class="tools-needed-row">
@@ -1774,7 +1807,7 @@
             <span class="tool-tag">Pince à circlips</span>
             <span class="tool-tag">Papier de verre grain 120</span>
             <span class="tool-tag">Dégraissant frein</span>
-            <span class="tool-tag">Graisse lithium haute température</span>
+            <span class="tool-tag">Graisse haute température (type RTM BP Energrease C3G, à confirmer)</span>
             <span class="tool-tag">Chiffon microfibre propre</span>
           </div>
         </div>
@@ -1815,9 +1848,9 @@
             </div>
             <div class="tuto-step-details">
               <p class="step-instruction">
-                1. Avec une pince à circlips, retirez délicatement le clips de retenue sur l'extrémité du canon.<br>
-                2. Faites glisser le tambour d'embrayage avec sa joue mobile.<br>
-                3. Retirez l'ancienne cage à aiguilles fatiguée.<br>
+                1. <strong>Dépose du tambour :</strong> suivez l'étape 1 du tuto 1 (blocage du vilebrequin, <strong>graisseur d'abord</strong>, écrou d'embrayage de 14 mm, puis extracteur) : c'est la même opération ✅ RTM.<br>
+                2. Une fois le tambour extrait, retirez le circlip éventuel et l'ancienne cage à aiguilles fatiguée.<br>
+                3. Repérez l'ordre des rondelles et pièces au fur et à mesure.<br>
                 4. Nettoyez le canon de vilebrequin avec un chiffon doux et du solvant dégraissant. Il ne doit présenter aucune rayure profonde.
               </p>
             </div>
@@ -1854,19 +1887,19 @@
                 <rect x="360" y="110" width="90" height="30" rx="3" fill="#0284C7"/>
                 <path d="M360,125 L310,125" stroke="#38BDF8" stroke-width="5" stroke-linecap="round"/>
                 <circle cx="305" cy="125" r="4" fill="#38BDF8"/>
-                <text x="405" y="160" fill="#0284C7" text-anchor="middle" font-size="10" font-weight="bold">Graisse Lithium</text>
+                <text x="405" y="160" fill="#0284C7" text-anchor="middle" font-size="10" font-weight="bold">Graisse</text>
               </svg>
-              <span class="svg-caption">FIG 3.2 — Remplissage des aiguilles avec de la graisse lithium propre avant insertion.</span>
+              <span class="svg-caption">FIG 3.2 — Remplissage des aiguilles avec un peu de graisse propre avant insertion.</span>
             </div>
             <div class="tuto-step-details">
               <p class="step-instruction">
                 1. Sortez la cage à aiguilles RSM (réf 14712RSM <button class="ref-jump-pill" data-ref="14712RSM" title="Voir la fiche référence et prix">Fiche ↗</button>) de son emballage protecteur.<br>
-                2. Déposez une noisette de graisse lithium haute température sur les aiguilles et faites-la rouler avec le pouce pour bien faire pénétrer le lubrifiant entre chaque rouleau.<br>
+                2. Déposez une petite noisette de graisse haute température (type RTM BP Energrease C3G ✅, équivalent à confirmer) sur les aiguilles et faites-la rouler avec le pouce pour bien faire pénétrer le lubrifiant entre chaque rouleau.<br>
                 3. Glissez la cage RSM sur le canon propre : elle doit entrer librement et sans jeu excessif.
               </p>
               <div class="step-box-tip">
                 <strong>💡 Pourquoi la graisse est autorisée ICI mais PAS dans le vario ?</strong>
-                La cage à aiguilles tourne à basse vitesse uniquement au ralenti au feu rouge. Elle est enfermée à l'intérieur du moyeu en bronze et n'est jamais en contact avec les rampes de galets.
+                La cage à aiguilles tourne à basse vitesse uniquement au ralenti au feu rouge. Elle est enfermée à l'intérieur du moyeu et n'est jamais en contact avec les rampes de galets (matière du moyeu non confirmée ⚠️).
               </div>
             </div>
           </div>
@@ -1879,7 +1912,7 @@
               <span class="step-circle">3</span>
               <div>
                 <h3>Montage des masselottes 36g légères Transval</h3>
-                <small class="text-muted">Décrochage des épingles et installation des mâchoires neuves</small>
+                <small class="text-muted">Démontage Dimoby selon la RTM : colonnettes, contre-flasque, ressorts de rappel</small>
               </div>
             </div>
             <label class="step-validate-btn">
@@ -1906,18 +1939,19 @@
                 <text x="400" y="135" fill="#0F172A" text-anchor="middle" font-size="11" font-weight="bold">Collage vers</text>
                 <text x="400" y="155" fill="#E65100" text-anchor="middle" font-size="13" font-weight="bold">3 000 tr/min</text>
               </svg>
-              <span class="svg-caption">FIG 3.3 — Pose des masselottes allégées Transval 36g avec les épingles de rappel d'origine.</span>
+              <span class="svg-caption">FIG 3.3 — Pose des masselottes allégées Transval 36g sur les colonnettes, avec les 2 ressorts de rappel.</span>
             </div>
             <div class="tuto-step-details">
               <p class="step-instruction">
-                1. Décrochez délicatement les épingles métalliques de rappel des masselottes d'origine avec une pince fine sans les détendre.<br>
-                2. Déposez les anciennes masselottes de 45 g.<br>
-                3. Positionnez vos nouvelles masselottes légères <strong>Transval 36 g (réf 22924 <button class="ref-jump-pill" data-ref="22924" title="Voir la fiche référence et prix">Fiche ↗</button>)</strong> sur leurs axes d'articulation.<br>
-                4. Replacez les épingles dans leurs encoches. Vérifiez à la main que les deux masselottes pivotent librement avec un retour énergique du ressort.
+                1. <strong>Démontage (RTM ✅) :</strong> serrez la poulie solidaire de l'embrayage dans un étau à mordaches ; débloquez et dévissez les <strong>4 vis</strong> du contre-flasque sur les colonnettes (vis freinées au pointeau) ; déposez le contre-flasque, puis les rondelles Belleville.<br>
+                2. <strong>Masselottes :</strong> elles glissent <strong>verticalement sur les colonnettes</strong> qui font office d'axe ; extrayez-les ainsi. Décrochez les <strong>2 ressorts de rappel</strong> (accrochés dans les 4 trous Ø 2 mm des masselottes).<br>
+                3. Si des garnitures sont usées, la RTM précise de changer <strong>toutes les masselottes ensemble</strong> ⚠️ (lecture OCR à relire sur le scan).<br>
+                4. Positionnez vos nouvelles masselottes <strong>Transval 36 g (réf 22924 <button class="ref-jump-pill" data-ref="22924" title="Voir la fiche référence et prix">Fiche ↗</button>)</strong> sur les colonnettes et raccrochez les ressorts.<br>
+                5. <strong>Réglage de la tension ✅ RTM :</strong> pour un lancement à vitesse plus basse, on peut accrocher les ressorts dans les trous les plus rapprochés (tension moindre). Les masselottes doivent revenir franchement au repos.
               </p>
               <div class="step-box-alert">
                 <strong>⚠️ Précision d'assemblage :</strong>
-                Ne déformez jamais les épingles métalliques en tirant dessus comme une brute. Si une épingle perd son élasticité, la masselotte frottera en permanence au ralenti et calera le moteur au feu rouge.
+                Ne détendez pas un ressort en le tirant comme une brute. Un ressort fatigué laisse la masselotte frotter au ralenti et peut caler le moteur au feu rouge : changez-le plutôt que de le réutiliser.
               </div>
             </div>
           </div>
@@ -1968,6 +2002,53 @@
                 2. Donnez également un coup très léger de papier abrasif sur les garnitures neuves des masselottes pour éliminer le vernis de moulage.<br>
                 3. Pulvérisez généreusement du spray dégraissant frein sur le tambour et essuyez avec un chiffon microfibre propre.
               </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ÉTAPE 3.5 -->
+        <div class="tuto-step-card">
+          <div class="tuto-step-header">
+            <div class="step-title-wrap">
+              <span class="step-circle">5</span>
+              <div>
+                <h3>Remontage, contrôle et test d'accroche</h3>
+                <small class="text-muted">Dans l'ordre inverse de la dépose</small>
+              </div>
+            </div>
+            <label class="step-validate-btn">
+              <input type="checkbox" data-tuto-task="emb-step-5">
+              <span>✓ Étape faite</span>
+            </label>
+          </div>
+          <div class="tuto-step-grid">
+            <div class="tuto-svg-wrap">
+              <svg viewBox="0 0 500 280">
+                <rect width="500" height="280" fill="#F8FAFC"/>
+                <circle cx="250" cy="130" r="80" fill="#E2E8F0" stroke="#334155" stroke-width="3"/>
+                <rect x="200" y="100" width="40" height="60" rx="6" fill="#94A3B8" stroke="#334155" stroke-width="2"/>
+                <rect x="260" y="100" width="40" height="60" rx="6" fill="#94A3B8" stroke="#334155" stroke-width="2"/>
+                <text x="250" y="135" fill="#0F172A" text-anchor="middle" font-size="12" font-weight="bold">Mâchoires</text>
+                <text x="250" y="250" fill="#0F172A" text-anchor="middle" font-size="13" font-weight="bold">Pas de graisse sur les garnitures</text>
+              </svg>
+              <span class="svg-caption">FIG 3.5 — Remontage des mâchoires sur les colonnettes, puis contrôle de l'accroche.</span>
+            </div>
+            <div class="tuto-step-details">
+              <p class="step-instruction">
+                1. Remontez les mâchoires sur leurs colonnettes, <strong>avec les ressorts de rappel</strong> (accrochés dans les trous Ø 2 mm) ✅ RTM ; si une mâchoire est neuve, changez la paire ensemble ✅ RTM.<br>
+                2. Remettez rondelles Belleville et contre-flasque, vis freinées (frein-filet), dans l'ordre noté à la dépose.<br>
+                3. Remontez le tambour, le graisseur et l'écrou de 14 mm (voir tuto 1). Aucune graisse sur la piste ni sur les garnitures.<br>
+                4. <strong>Test à l'arrêt :</strong> machine sur béquille, roue arrière libre, accélérez progressivement : la roue ne doit pas tourner au ralenti, puis doit entraîner franchement sans patiner.<br>
+                5. <strong>Essai routier court</strong> à vitesse modérée : pas de broutage à l'accroche, pas d'odeur de garniture chaude.
+              </p>
+              <div class="step-box-alert">
+                <strong>⚠️ Sécurité :</strong>
+                Un embrayage qui reste collé au ralenti fait avancer la machine toute seule : faites le test sur béquille, loin de toute personne. Vérifiez les freins avant de rouler.
+              </div>
+              <div class="step-box-tip">
+                <strong>❓ Régime d'accroche :</strong>
+                La RTM ne donne aucun régime d'accroche ni poids de mâchoires. Les mâchoires Transval 36 g plus légères engagent plus haut : si ça patine, comparez avec les mâchoires d'origine.
+              </div>
             </div>
           </div>
         </div>
@@ -2040,6 +2121,10 @@
                 3. Dévissez les deux vis à tête plate situées sous la cuve noire en plastique.<br>
                 4. Abaissez la cuve verticalement pour la dégager du flotteur.
               </p>
+              <div class="step-box-alert">
+                <strong>⚠️ Essence et vérification :</strong>
+                Pas de flamme ni de tabac, ventilez, gardez un chiffon à portée. La RTM décrit un autre carburateur (Gurtner AR 2-12) : aucune source RTM ne confirme « deux vis » pour la cuve de votre SHA ❓. Regardez d'abord votre cuve et ne forcez aucune vis.
+              </div>
             </div>
           </div>
         </div>
@@ -2127,7 +2212,7 @@
             <span class="tool-tag">Huile fluide / WD-40</span>
             <span class="tool-tag">Fil d'étain Ø 2mm</span>
             <span class="tool-tag">Pied à coulisse digital</span>
-            <span class="tool-tag">Clé dynamométrique (1,3 m.daN)</span>
+            <span class="tool-tag">Clé dynamométrique petite plage (1,2 m.kg ≈ 11,8 N·m, RTM)</span>
           </div>
         </div>
 
@@ -2158,10 +2243,11 @@
                 <!-- Fil d'étain écrasé -->
                 <path d="M200,30 L200,95 L290,115" fill="none" stroke="#0284C7" stroke-width="4" stroke-linecap="round"/>
                 <text x="290" y="105" fill="#0284C7" font-size="10" font-weight="bold">Étain écrasé</text>
-                <!-- Pied à coulisse mesurant 1.8mm -->
-                <rect x="330" y="180" width="140" height="60" rx="8" fill="#1E293B"/>
-                <text x="400" y="215" fill="#EF4444" text-anchor="middle" font-family="monospace" font-size="18" font-weight="bold">1.82 mm</text>
-                <text x="400" y="232" fill="#94A3B8" text-anchor="middle" font-size="9">Origine trop large !</text>
+                <!-- Pied à coulisse — valeur à mesurer sur votre moteur -->
+                <rect x="330" y="175" width="140" height="68" rx="8" fill="#1E293B"/>
+                <text x="400" y="202" fill="#FBBF24" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold">? mm</text>
+                <text x="400" y="219" fill="#94A3B8" text-anchor="middle" font-size="9">Votre squish réel</text>
+                <text x="400" y="234" fill="#94A3B8" text-anchor="middle" font-size="9">(à mesurer sur votre moteur)</text>
               </svg>
               <span class="svg-caption">FIG 5.1 — Insertion du fil d'étain par le puits de bougie et écrasement en bord de cylindre.</span>
             </div>
@@ -2170,11 +2256,15 @@
                 1. Pliez un morceau de fil d'étain de soudure (Ø 1,5 à 2 mm) en forme de "L".<br>
                 2. Introduisez-le par le puits de bougie jusqu'à toucher la paroi latérale du cylindre (côté extérieur).<br>
                 3. Tournez le volant d'allumage pour faire passer le piston par le Point Mort Haut (PMH) afin d'écraser l'étain.<br>
-                4. Retirez le fil et mesurez l'épaisseur de la partie aplatie au pied à coulisse : elle fait généralement <strong>1,8 mm</strong> d'origine (très ouvert).
+                4. Retirez le fil et mesurez l'épaisseur de la partie aplatie au pied à coulisse : notez cette valeur : c'est <strong>votre squish réel</strong>, point de départ pour calculer ce qu'il faut enlever (squish mesuré − squish visé). Elle dépend de l'état du joint, du piston et de la culasse.
               </p>
               <div class="step-box-tip">
                 <strong>🎯 Fourchette prudente (non spécifique à l'AV7) :</strong>
-                Pour un petit 2-temps de mobylette en usage route, une référence généraliste (moteurs Puch comparables) situe un squish « rue » raisonnable autour de <strong>1,0 à 1,4-1,5 mm</strong>, avec 1,0 mm réservé à un moteur entièrement vérifié et une marge de sécurité conseillée au-delà. Partir vers <strong>1,2 mm</strong> plutôt que le bas de cette fourchette est plus prudent pour un premier essai (soit environ <strong>~0,5 mm</strong> à surfacer depuis les 1,8 mm d'origine mesurés à l'étape précédente). Resserrer le squish augmente le risque de cliquetis, surtout avec une essence inadaptée — voir l'onglet Carburation/Mélange.
+                Pour un petit 2-temps de mobylette en usage route, une référence généraliste (moteurs Puch comparables) situe un squish « rue » raisonnable autour de <strong>1,0 à 1,4-1,5 mm</strong>, avec 1,0 mm réservé à un moteur entièrement vérifié et une marge de sécurité conseillée au-delà. Partir vers <strong>1,2 mm</strong> plutôt que le bas de cette fourchette est plus prudent pour un premier essai (la quantité à surfacer se calcule : <strong>squish mesuré moins squish visé</strong>). Resserrer le squish augmente le risque de cliquetis, surtout avec une essence inadaptée — voir l'onglet Carburation/Mélange.
+              </div>
+              <div class="step-box-alert">
+                <strong>⚠️ Compression :</strong>
+                Le taux de compression d'origine est de 7,8:1 (RTM). Surfacer la culasse réduit le volume de la chambre et <strong>augmente la compression</strong> : cliquetis plus probable. Il est plus prudent de mesurer d'abord (fil d'étain), de décider ensuite, et de refaire la mesure après remontage. Resserrez les écrous de culasse par quarts de tour après les premiers kilomètres (RTM).
               </div>
             </div>
           </div>
@@ -2228,6 +2318,54 @@
               <div class="step-box-tip">
                 <strong>🔩 Remontage : couple de serrage de la culasse (RTM) :</strong>
                 <b>1,2 m·kg</b> (environ <b>12 N·m</b>), écrous de 10 mm, avec une clé dynamométrique petite plage. Serrez <b>progressivement et en diagonale</b> (par exemple un tiers, deux tiers, puis le couple final) pour ne pas voiler la culasse. Un serrage « au feeling » sur de l'alliage léger peut arracher un goujon ou fuir : un goujon abîmé coûte bien plus cher qu'une clé dynamométrique. Utilisez un joint de culasse neuf.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ÉTAPE 5.3 -->
+        <div class="tuto-step-card">
+          <div class="tuto-step-header">
+            <div class="step-title-wrap">
+              <span class="step-circle">3</span>
+              <div>
+                <h3>Option sans usiner : mesurer le volume de chambre et décider</h3>
+                <small class="text-muted">Mesurer d'abord, ne surfacer qu'ensuite (ou pas du tout)</small>
+              </div>
+            </div>
+            <label class="step-validate-btn">
+              <input type="checkbox" data-tuto-task="squish-step-3">
+              <span>✓ Étape faite</span>
+            </label>
+          </div>
+          <div class="tuto-step-grid">
+            <div class="tuto-svg-wrap">
+              <svg viewBox="0 0 500 280">
+                <rect width="500" height="280" fill="#F8FAFC"/>
+                <rect x="215" y="20" width="70" height="90" rx="6" fill="#E2E8F0" stroke="#334155" stroke-width="2"/>
+                <text x="250" y="70" fill="#0F172A" text-anchor="middle" font-size="12" font-weight="bold">Burette</text>
+                <path d="M250,110 L250,140" stroke="#0284C7" stroke-width="4"/>
+                <path d="M150,150 Q250,120 350,150 L350,200 L150,200 Z" fill="#94A3B8" stroke="#334155" stroke-width="2"/>
+                <text x="250" y="182" fill="#0F172A" text-anchor="middle" font-size="12" font-weight="bold">Chambre + puits de bougie</text>
+                <text x="250" y="240" fill="#0F172A" text-anchor="middle" font-size="13" font-weight="bold">Piston au PMH, culasse à plat</text>
+              </svg>
+              <span class="svg-caption">FIG 5.3 — Remplissage de la chambre avec un liquide mesuré, piston au point mort haut.</span>
+            </div>
+            <div class="tuto-step-details">
+              <p class="step-instruction">
+                1. Culasse montée avec son <strong>joint neuf</strong>, piston au PMH, moteur de niveau (béquille). Bague de piston : un peu de graisse sur la jupe pour étancher.<br>
+                2. Bougie déposée. Avec une burette ou une seringue graduée, versez de l'huile fine (ou du liquide vaisselle) par le puits de bougie jusqu'au bord du filetage, <strong>sans bulle d'air</strong> ; notez le volume Vc en cm³.<br>
+                3. Calculez : <strong>taux = (cylindrée + Vc) ÷ Vc</strong>. Exemple (⚠️ cylindrée supposée à 50 cm³, à remplacer par la vôtre) : Vc = 7,4 cm³ donne (50 + 7,4) ÷ 7,4 ≈ 7,8. La RTM annonce 7,8:1 d'origine ✅ : c'est votre point de comparaison.<br>
+                4. <strong>Sans usiner :</strong> si votre squish réel (étape 1) est déjà dans la fourchette prudente et le taux proche de 7,8:1, ne touchez à rien. Le gain d'un surfaçage est estimé, non mesuré, et il est irréversible.<br>
+                5. Si vous décidez de surfacer, retirez la valeur calculée (squish mesuré − squish visé), refaites <strong>les deux mesures</strong> après remontage, et vérifiez que le taux ne dépasse pas ce que supporte votre essence.
+              </p>
+              <div class="step-box-alert">
+                <strong>⚠️ Moins de volume = plus de risque :</strong>
+                Plus le taux monte, plus le cliquetis et la température augmentent, et le moteur est moins tolérant à un mélange pauvre. Ne surfacez jamais en une seule fois : retirez peu, mesurez, recommencez.
+              </div>
+              <div class="step-box-tip">
+                <strong>❓ À savoir :</strong>
+                Le taux « utile » d'un 2-temps se calcule à partir de la fermeture de la lumière d'échappement, pas du PMH : cette méthode donne un taux géométrique, utile pour comparer avant/après, pas une valeur absolue.
               </div>
             </div>
           </div>
@@ -2359,11 +2497,15 @@
                 1. Retirez la bougie et vissez un comparateur à cadran adapté au filetage de culasse (ou fabriquez une pige maison : une vieille bougie percée et filetée, avec une tige graduée).<br>
                 2. Tournez le volant lentement à la main dans le sens normal de rotation jusqu'à ce que le comparateur indique le point le plus haut atteint par le piston : <strong>c'est le Point Mort Haut (PMH)</strong>.<br>
                 3. Repérez précisément cette position sur le volant magnétique et sur le carter (trait de feutre ou pointeau), pour pouvoir y revenir facilement.<br>
-                4. Notez la valeur du comparateur à cet instant : elle vous servira de référence pour reculer de 2 mm à l'étape suivante.
+                4. Notez la valeur du comparateur à cet instant : elle vous servira de référence pour reculer de la valeur d'avance choisie (1,8 mm pour commencer) à l'étape suivante.
               </p>
               <div class="step-box-alert">
-                <strong>⚠️ Ne confondez pas le PMH compression et le PMH échappement :</strong>
-                Sur un moteur 2 temps, le piston passe deux fois au point haut par tour, mais un seul des deux correspond à la phase où l'allumage doit intervenir. Repérez-vous au mouvement d'admission/transfert pour identifier le bon passage si vous avez un doute.
+                <strong>⚠️ Sens de rotation et jeu de la mécanique :</strong>
+                Sur ce moteur 2 temps, le piston atteint le PMH <strong>une seule fois par tour de volant</strong>. Pour une mesure précise, tournez toujours le volant dans le sens de rotation du moteur : si vous dépassez la position cherchée, reculez de plus d'un demi-tour puis revenez doucement, pour éliminer le jeu de la transmission.
+              </div>
+              <div class="step-box-tip">
+                <strong>❓ À vérifier sur votre volant :</strong>
+                La RTM règle l'avance en positionnant la came sur le vilebrequin (jauge MB 15746, tube de 18×22), alors que l'étape suivante parle de pivoter la platine des rupteurs. Vérifiez laquelle des deux est réglable sur votre moteur avant de desserrer quoi que ce soit.
               </div>
             </div>
           </div>
@@ -2422,6 +2564,1163 @@
 
       </div>
 
+
+      <!-- ======================================================== -->
+      <!-- TUTORIEL 7 : DIAGNOSTIC « BROUTE À HAUT RÉGIME »         -->
+      <!-- ======================================================== -->
+      <div id="tuto-broute" class="tutorial-panel">
+        <div class="tuto-overview-card">
+          <div class="tuto-overview-header">
+            <div>
+              <span class="sub-heading sub-heading-warm">Diagnostic</span>
+              <h3 class="tuto-overview-title">Elle broute à haut régime et semble se brider</h3>
+            </div>
+            <div class="tuto-meta-badges">
+              <span class="meta-badge">⏱️ Durée : 1 à 2 h en plusieurs essais</span>
+              <span class="meta-badge">🔧 Difficulté : Simple à intermédiaire</span>
+              <span class="meta-badge">💶 Coût : de 0 € à quelques dizaines d'euros</span>
+              <span class="meta-badge">🧭 Du moins cher au plus coûteux</span>
+            </div>
+          </div>
+          <div class="tools-needed-row">
+            <span class="tools-needed-label">Outils nécessaires :</span>
+            <span class="tool-tag">Bougie neuve (indice 175, 14 mm, culot court)</span>
+            <span class="tool-tag">Clé à bougie 21 mm</span>
+            <span class="tool-tag">Jeu de cales d'épaisseur</span>
+            <span class="tool-tag">Tige Ø 8 mm + câble d'acier Ø 7 mm</span>
+            <span class="tool-tag">Lampe</span>
+            <span class="tool-tag">Pinceau + essence ou dégrippant</span>
+            <span class="tool-tag">Manomètre de compression (facultatif)</span>
+          </div>
+        </div>
+
+        <!-- ÉTAPE 10.1 -->
+        <div class="tuto-step-card">
+          <div class="tuto-step-header">
+            <div class="step-title-wrap">
+              <span class="step-circle">1</span>
+              <div>
+                <h3>Avant de commencer : 3 règles et le symptôme à noter</h3>
+                <small class="text-muted">Un seul changement à la fois, un essai après chaque changement</small>
+              </div>
+            </div>
+            <label class="step-validate-btn">
+              <input type="checkbox" data-tuto-task="broute-step-1">
+              <span>✓ Étape faite</span>
+            </label>
+          </div>
+          <div class="tuto-step-grid">
+            <div class="tuto-svg-wrap">
+              <svg viewBox="0 0 500 280">
+                <rect width="500" height="280" fill="#F8FAFC"/>
+                <rect x="60" y="50" width="380" height="60" rx="10" fill="#E2E8F0" stroke="#334155" stroke-width="2"/>
+                <text x="250" y="86" fill="#0F172A" text-anchor="middle" font-size="16" font-weight="bold">1 changement = 1 essai</text>
+                <rect x="60" y="130" width="380" height="60" rx="10" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
+                <text x="250" y="166" fill="#B45309" text-anchor="middle" font-size="16" font-weight="bold">Gicleur en dernier</text>
+                <rect x="60" y="210" width="380" height="50" rx="10" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+                <text x="250" y="241" fill="#991B1B" text-anchor="middle" font-size="14" font-weight="bold">Moteur qui étouffe : relâcher la poignée</text>
+              </svg>
+              <span class="svg-caption">FIG 10.1 — Les trois règles du diagnostic : méthode, ordre, prudence.</span>
+            </div>
+            <div class="tuto-step-details">
+              <p class="step-instruction">
+                1. <strong>Un seul changement à la fois, puis un essai.</strong> Si vous changez le pot, le gicleur et la bougie en même temps, vous ne saurez pas ce qui a réglé (ou aggravé) le problème.<br>2. <strong>Ne touchez au gicleur qu'à la fin.</strong> Un gicleur trop petit appauvrit le mélange, et un mélange pauvre peut serrer le moteur : c'est la panne la plus coûteuse de ce moteur.<br>3. Moteur <strong>froid</strong> pour toute dépose du pot ; pas de flamme près de l'essence ; machine sur béquille, roue arrière libre, avant de faire tourner le moteur à l'arrêt.<br>4. <strong>Notez le symptôme</strong> : à chaud ou à froid ? depuis quand, avant ou après vos modifications (pignon/couronne 11×54, galets, gicleur 68, avance 1,8 mm) ? à quelle vitesse ça commence ? fumée, bruit de « 4-temps » ? le régime monte-t-il mais la vitesse stagne (→ transmission) ou le moteur ne prend plus de tours (→ moteur, alimentation, échappement) ?
+              </p>
+              <div class="step-box-alert">
+                <strong>⚠️ Si le moteur étouffe ou claque à plein régime :</strong>
+                relâchez la poignée. Ne maintenez pas le plein régime en insistant : un mélange pauvre peut serrer le moteur.
+              </div>
+              <div class="step-box-tip">
+                <strong>🧭 À quelle vitesse exactement ?</strong>
+                Relevez la vitesse <strong>au GPS</strong> (pas au compteur) quand « ça se bride ». Un cyclomoteur de 50 cm³ est homologué pour environ 45 km/h : si la machine stagne vers 45–50 km/h sans autre signe (pas de coupures, pas de bruit étrange), c'est peut-être simplement sa vitesse normale ⚠️. Le vrai symptôme à chercher : <strong>le moteur « broute » (coupures, ronronnement irrégulier) ou le régime ne monte plus</strong>, surtout à chaud, sur le plat ou en descente.
+              </div>
+              <div class="step-box-tip">
+                <strong>💡 Légende des niveaux de confiance :</strong>
+                ✅ confirmé par une source (RTM, article Vario, PDF du Motobécane Club de France) · ⚠️ conseil générique, non sourcé · ❓ zone grise, pas de valeur fiable trouvée.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ÉTAPE 10.2 -->
+        <div class="tuto-step-card">
+          <div class="tuto-step-header">
+            <div class="step-title-wrap">
+              <span class="step-circle">2</span>
+              <div>
+                <h3>Changer la bougie abîmée, puis lire sa couleur</h3>
+                <small class="text-muted">Cas rencontré : la borne détachée de la bougie, tenue seulement par le capuchon</small>
+              </div>
+            </div>
+            <label class="step-validate-btn">
+              <input type="checkbox" data-tuto-task="broute-step-2">
+              <span>✓ Étape faite</span>
+            </label>
+          </div>
+          <div class="tuto-step-grid">
+            <div class="tuto-svg-wrap">
+              <svg viewBox="0 0 500 280">
+                <rect width="500" height="280" fill="#F8FAFC"/>
+                <rect x="215" y="30" width="70" height="26" rx="4" fill="#CBD5E1" stroke="#334155" stroke-width="2"/>
+                <text x="250" y="48" fill="#0F172A" text-anchor="middle" font-size="11" font-weight="bold">Borne</text>
+                <rect x="222" y="62" width="56" height="90" rx="6" fill="#F1F5F9" stroke="#334155" stroke-width="2"/>
+                <rect x="205" y="152" width="90" height="22" fill="#94A3B8" stroke="#334155" stroke-width="2"/>
+                <rect x="240" y="174" width="20" height="34" fill="#CBD5E1" stroke="#334155" stroke-width="2"/>
+                <path d="M262,30 L292,10" stroke="#DC2626" stroke-width="3"/>
+                <text x="360" y="30" fill="#991B1B" text-anchor="middle" font-size="12" font-weight="bold">Borne détachée = contact</text>
+                <text x="360" y="46" fill="#991B1B" text-anchor="middle" font-size="12" font-weight="bold">intermittent à haut régime</text>
+                <text x="250" y="244" fill="#166534" text-anchor="middle" font-size="13" font-weight="bold">Brun clair = normal</text>
+                <text x="250" y="264" fill="#334155" text-anchor="middle" font-size="12" font-weight="normal">Noir gras = trop riche · Blanc = trop pauvre</text>
+              </svg>
+              <span class="svg-caption">FIG 10.2 — Une bougie dont la borne est détachée ne tient plus que par la pression du capuchon.</span>
+            </div>
+            <div class="tuto-step-details">
+              <p class="step-instruction">
+                1. <strong>Ne roulez plus avec cette bougie.</strong> Un contact tenu seulement par la pression du capuchon est intermittent : il tient au ralenti et lâche quand le régime monte et que les vibrations augmentent, ce qui ressemble exactement à « broute puis se bride » ⚠️ (cause plausible, non certaine).<br>2. Une bougie dont la borne est détachée n'est plus étanche à la haute tension : l'étincelle peut sauter ailleurs que dans la culasse (décharge dans la main, étincelle près de l'essence).<br>3. Remplacez-la par une bougie neuve : indice thermique 175, culot court de 14 mm, clé de 21 mm ✅ RTM. Écartement : <strong>0,6 mm</strong> pour une bougie classique, <strong>0,3 à 0,4 mm</strong> pour la NGK LB05E antiparasite (la RTM donne les deux valeurs, p. 6 et tableau : écart non tranché ❓).<br>4. Contrôlez le <strong>capuchon antiparasite</strong> (fissure, oxydation) et le fil HT.<br>5. Faites un essai de 5 km <strong>avant</strong> de passer aux étapes suivantes. Puis lisez la bougie : <strong>brun clair</strong> = normal ; <strong>noir gras</strong> = trop riche ou trop d'huile ; <strong>blanc/gris clair, aspect brûlé</strong> = trop pauvre (danger, voir l'étape Carburation).
+              </p>
+              <div class="step-box-tip">
+                <strong>💡 Si le défaut a disparu :</strong>
+                inutile d'aller plus loin. Notez le kilométrage de la bougie dans le carnet d'entretien.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ÉTAPE 10.3 -->
+        <div class="tuto-step-card">
+          <div class="tuto-step-header">
+            <div class="step-title-wrap">
+              <span class="step-circle">3</span>
+              <div>
+                <h3>Contrôler le pot d'échappement (calamine)</h3>
+                <small class="text-muted">Le cas le plus fréquent sur un pot de 40 ans : moteur froid, pot déposé</small>
+              </div>
+            </div>
+            <label class="step-validate-btn">
+              <input type="checkbox" data-tuto-task="broute-step-3">
+              <span>✓ Étape faite</span>
+            </label>
+          </div>
+          <div class="tuto-step-grid">
+            <div class="tuto-svg-wrap">
+              <svg viewBox="0 0 500 280">
+                <rect width="500" height="280" fill="#F8FAFC"/>
+                <rect x="70" y="100" width="300" height="80" rx="40" fill="#94A3B8" stroke="#334155" stroke-width="2"/>
+                <rect x="370" y="130" width="90" height="20" fill="#CBD5E1" stroke="#334155" stroke-width="2"/>
+                <circle cx="140" cy="140" r="10" fill="#1E293B"/><circle cx="180" cy="140" r="10" fill="#1E293B"/><circle cx="220" cy="140" r="10" fill="#1E293B"/>
+                <text x="180" y="90" fill="#B45309" text-anchor="middle" font-size="12" font-weight="bold">Calamine dans les trous ?</text>
+                <text x="415" y="118" fill="#0F172A" text-anchor="middle" font-size="12" font-weight="bold">Tube de sortie</text>
+                <text x="415" y="175" fill="#166534" text-anchor="middle" font-size="11" font-weight="bold">Ø 8 mm doit passer</text>
+                <text x="250" y="240" fill="#0F172A" text-anchor="middle" font-size="14" font-weight="bold">Intervalle RTM : tous les 6 000 km</text>
+              </svg>
+              <span class="svg-caption">FIG 10.3 — Contrôle visuel du tube de sortie et des trous de la chicane.</span>
+            </div>
+            <div class="tuto-step-details">
+              <p class="step-instruction">
+                <strong>Comment contrôler le pot</strong> (moteur froid, pot déposé, voir tuto Pot, étape 1) :<br>1. <strong>Tube de sortie :</strong> regardez à travers, puis passez une tige de Ø 8 mm : elle doit traverser librement (le tube fait 10 mm de diamètre intérieur d'après la Fiche des Mines, dans le PDF du Motobécane Club de France ✅). Si elle bute : bouché.<br>2. <strong>Bruit :</strong> secouez le pot : un bruit de gravillons indique de la calamine détachée.<br>3. <strong>Chicane :</strong> tous les trous doivent être visibles et propres ; si certains sont noirs et bouchés, nettoyez.<br>4. <strong>Nettoyage (méthode RTM ✅) :</strong> grattez la calamine déposée sur les bords du trou de communication et ramonez avec un câble d'acier de 7 mm ; vérifiez que le petit tube de sortie est bien débouché.<br>5. <strong>Lumière d'échappement :</strong> à la lampe, par l'ouverture du cylindre, regardez si elle est rétrécie par la calamine. Nettoyez sans abîmer le piston.<br>6. Remontez avec un <strong>joint cuivre neuf</strong> (voir tuto Pot pour l'ordre de serrage RTM).
+              </p>
+              <div class="step-box-tip">
+                <strong>💡 Pourquoi :</strong>
+                la RTM prescrit de décalaminer l'échappement et la lumière d'échappement tous les 6 000 km, et la culasse et la calotte de piston tous les 12 000 km ✅. Un pot encrassé freine l'évacuation des gaz à haut régime : le moteur « s'étouffe » quand le régime monte.
+              </div>
+              <div class="step-box-alert">
+                <strong>⚠️ Si tout est dégagé :</strong>
+                le pot n'est pas la cause : passez à l'étape suivante. Ne chauffez pas la chicane au chalumeau sans ventilation (fumées d'huile brûlée).
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ÉTAPE 10.4 -->
+        <div class="tuto-step-card">
+          <div class="tuto-step-header">
+            <div class="step-title-wrap">
+              <span class="step-circle">4</span>
+              <div>
+                <h3>Vérifier l'alimentation en essence</h3>
+                <small class="text-muted">À haut régime, la demande d'essence est maximale</small>
+              </div>
+            </div>
+            <label class="step-validate-btn">
+              <input type="checkbox" data-tuto-task="broute-step-4">
+              <span>✓ Étape faite</span>
+            </label>
+          </div>
+          <div class="tuto-step-grid">
+            <div class="tuto-svg-wrap">
+              <svg viewBox="0 0 500 280">
+                <rect width="500" height="280" fill="#F8FAFC"/>
+                <rect x="60" y="60" width="150" height="90" rx="14" fill="#E2E8F0" stroke="#334155" stroke-width="2"/>
+                <text x="135" y="110" fill="#0F172A" text-anchor="middle" font-size="14" font-weight="bold">Réservoir</text>
+                <rect x="100" y="42" width="40" height="18" rx="4" fill="#CBD5E1" stroke="#334155" stroke-width="2"/>
+                <text x="120" y="36" fill="#B45309" text-anchor="middle" font-size="11" font-weight="bold">Bouchon (mise à l'air)</text>
+                <path d="M210,120 L290,120" stroke="#F59E0B" stroke-width="6"/>
+                <text x="250" y="108" fill="#0F172A" text-anchor="middle" font-size="11" font-weight="bold">Robinet + durit</text>
+                <rect x="290" y="90" width="120" height="60" rx="8" fill="#94A3B8" stroke="#334155" stroke-width="2"/>
+                <text x="350" y="126" fill="#0F172A" text-anchor="middle" font-size="13" font-weight="bold">Carburateur</text>
+                <text x="250" y="230" fill="#0F172A" text-anchor="middle" font-size="13" font-weight="bold">Tester : bouchon entrouvert, robinet sur réserve</text>
+              </svg>
+              <span class="svg-caption">FIG 10.4 — Chemin de l'essence : bouchon, robinet, durit, carburateur.</span>
+            </div>
+            <div class="tuto-step-details">
+              <p class="step-instruction">
+                1. Roulez <strong>bouchon de réservoir légèrement entrouvert</strong> : si le défaut disparaît, la mise à l'air du bouchon est bouchée ⚠️.<br>2. Robinet sur « réserve » : si le défaut disparaît, le robinet ou son filtre est colmaté ⚠️.<br>3. Contrôlez la durit (fissures, pincement) et le filtre éventuel.<br>4. Fermez le robinet avant toute dépose de durit et protégez-vous des projections d'essence.
+              </p>
+              <div class="step-box-alert">
+                <strong>⚠️ Sécurité essence :</strong>
+                pas de flamme ni de tabac, ventilez, gardez chiffons et bidon loin du pot encore chaud.
+              </div>
+              <div class="step-box-tip">
+                <strong>💡 Pourquoi :</strong>
+                une alimentation juste suffisante à bas régime coupe la puissance en haut. Conseil générique, non issu de la RTM ⚠️.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ÉTAPE 10.5 -->
+        <div class="tuto-step-card">
+          <div class="tuto-step-header">
+            <div class="step-title-wrap">
+              <span class="step-circle">5</span>
+              <div>
+                <h3>Chercher une prise d'air</h3>
+                <small class="text-muted">Pipe, joint d'embase, joint spi de vilebrequin</small>
+              </div>
+            </div>
+            <label class="step-validate-btn">
+              <input type="checkbox" data-tuto-task="broute-step-5">
+              <span>✓ Étape faite</span>
+            </label>
+          </div>
+          <div class="tuto-step-grid">
+            <div class="tuto-svg-wrap">
+              <svg viewBox="0 0 500 280">
+                <rect width="500" height="280" fill="#F8FAFC"/>
+                <rect x="170" y="80" width="160" height="90" rx="10" fill="#94A3B8" stroke="#334155" stroke-width="2"/>
+                <text x="250" y="130" fill="#0F172A" text-anchor="middle" font-size="14" font-weight="bold">Moteur</text>
+                <rect x="90" y="105" width="80" height="40" rx="6" fill="#CBD5E1" stroke="#334155" stroke-width="2"/>
+                <text x="130" y="100" fill="#0F172A" text-anchor="middle" font-size="12" font-weight="bold">Pipe</text>
+                <path d="M100,175 Q130,150 135,148" fill="none" stroke="#0284C7" stroke-width="3" stroke-dasharray="4 3"/>
+                <text x="110" y="195" fill="#0284C7" text-anchor="middle" font-size="11" font-weight="bold">Pinceau imbibé d'essence</text>
+                <text x="250" y="240" fill="#991B1B" text-anchor="middle" font-size="13" font-weight="bold">Le régime change = prise d'air à cet endroit</text>
+              </svg>
+              <span class="svg-caption">FIG 10.5 — Test au pinceau autour de la pipe d'admission, moteur au ralenti.</span>
+            </div>
+            <div class="tuto-step-details">
+              <p class="step-instruction">
+                1. Moteur tournant au ralenti, passez un pinceau imbibé d'essence (ou quelques gouttes de dégrippant) autour de la <strong>pipe d'admission</strong>, du joint d'embase et du carter, côté variateur.<br>2. Si le régime <strong>change</strong> à un endroit précis : prise d'air à cet endroit (bague de la pipe, joint, joint spi de vilebrequin).<br>3. Remplacez la pièce en cause avant de continuer : une prise d'air appauvrit le mélange surtout à haut régime.
+              </p>
+              <div class="step-box-alert">
+                <strong>⚠️ Danger de serrage et de feu :</strong>
+                une prise d'air laissée en l'état peut serrer le moteur. Pas de flamme ni de tabac, ventilez, gardez le bidon et les chiffons loin du pot chaud.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ÉTAPE 10.6 -->
+        <div class="tuto-step-card">
+          <div class="tuto-step-header">
+            <div class="step-title-wrap">
+              <span class="step-circle">6</span>
+              <div>
+                <h3>Contrôler l'allumage (rupteurs, avance, condensateur)</h3>
+                <small class="text-muted">Écartement 0,35 à 0,40 mm, avance 2 mm d'origine</small>
+              </div>
+            </div>
+            <label class="step-validate-btn">
+              <input type="checkbox" data-tuto-task="broute-step-6">
+              <span>✓ Étape faite</span>
+            </label>
+          </div>
+          <div class="tuto-step-grid">
+            <div class="tuto-svg-wrap">
+              <svg viewBox="0 0 500 280">
+                <rect width="500" height="280" fill="#F8FAFC"/>
+                <circle cx="150" cy="130" r="70" fill="#E2E8F0" stroke="#334155" stroke-width="2"/>
+                <text x="150" y="135" fill="#0F172A" text-anchor="middle" font-size="14" font-weight="bold">Volant</text>
+                <rect x="260" y="100" width="60" height="10" fill="#CBD5E1" stroke="#334155" stroke-width="2"/>
+                <rect x="260" y="118" width="60" height="10" fill="#CBD5E1" stroke="#334155" stroke-width="2"/>
+                <path d="M300,110 L300,118" stroke="#DC2626" stroke-width="3"/>
+                <text x="370" y="118" fill="#166534" text-anchor="middle" font-size="13" font-weight="bold">0,35 à 0,40 mm</text>
+                <text x="340" y="170" fill="#0F172A" text-anchor="middle" font-size="12" font-weight="bold">Rupteurs</text>
+                <text x="250" y="240" fill="#0F172A" text-anchor="middle" font-size="13" font-weight="bold">Avance RTM : 2 mm (vous : 1,8 mm)</text>
+              </svg>
+              <span class="svg-caption">FIG 10.6 — Contrôle de l'écartement des rupteurs et de l'avance.</span>
+            </div>
+            <div class="tuto-step-details">
+              <p class="step-instruction">
+                1. <strong>Rupteurs :</strong> écartement 0,35 à 0,40 mm ✅ RTM ; contacts propres et sans piqûres (⚠️ nettoyage au papier fin ou à la lime à rupteurs, pas de toile émeri : conseil générique). Voir tuto Allumage, étape 1.<br>2. <strong>Avance :</strong> 2 mm avant PMH d'origine (RTM ✅). Vous êtes à 1,8 mm : si le moteur s'essouffle en haut, revenez vers 2 mm, puis réessayez.<br>3. <strong>Condensateur :</strong> un condensateur fatigué fait cuire les rupteurs et fait perdre de la puissance à chaud ; peu coûteux, à remplacer par précaution ⚠️.<br>4. <strong>Ressort de rupteur</strong> fatigué : à haut régime le rupteur « flotte » et l'étincelle devient irrégulière ⚠️.
+              </p>
+              <div class="step-box-tip">
+                <strong>💡 Un seul réglage à la fois :</strong>
+                rattrapez d'abord l'écartement, puis seulement l'avance, avec un essai entre les deux.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ÉTAPE 10.7 -->
+        <div class="tuto-step-card">
+          <div class="tuto-step-header">
+            <div class="step-title-wrap">
+              <span class="step-circle">7</span>
+              <div>
+                <h3>Transmission : le régime monte mais la vitesse stagne</h3>
+                <small class="text-muted">Courroie, variateur, embrayage</small>
+              </div>
+            </div>
+            <label class="step-validate-btn">
+              <input type="checkbox" data-tuto-task="broute-step-7">
+              <span>✓ Étape faite</span>
+            </label>
+          </div>
+          <div class="tuto-step-grid">
+            <div class="tuto-svg-wrap">
+              <svg viewBox="0 0 500 280">
+                <rect width="500" height="280" fill="#F8FAFC"/>
+                <circle cx="140" cy="120" r="40" fill="#E2E8F0" stroke="#334155" stroke-width="2"/>
+                <circle cx="360" cy="120" r="60" fill="#E2E8F0" stroke="#334155" stroke-width="2"/>
+                <path d="M140,80 L360,60 M140,160 L360,180" stroke="#0F172A" stroke-width="4" fill="none"/>
+                <text x="140" y="125" fill="#0F172A" text-anchor="middle" font-size="12" font-weight="bold">Vario</text>
+                <text x="360" y="125" fill="#0F172A" text-anchor="middle" font-size="12" font-weight="bold">Poulie</text>
+                <text x="250" y="230" fill="#0F172A" text-anchor="middle" font-size="13" font-weight="bold">Courroie : usure + tension (ni lâche, ni trop tendue)</text>
+              </svg>
+              <span class="svg-caption">FIG 10.7 — Courroie entre le variateur et la poulie arrière.</span>
+            </div>
+            <div class="tuto-step-details">
+              <p class="step-instruction">
+                1. <strong>Courroie :</strong> état (craquelures, usure des flancs) et <strong>tension</strong> : trop tendue, elle absorbe de la puissance, s'use plus vite et fatigue les roulements de vilebrequin ✅ RTM ; trop lâche, elle patine.<br>2. <strong>Variateur :</strong> la joue mobile doit coulisser librement (voir tuto Variateur, contrôle final).<br>3. <strong>Embrayage :</strong> garnitures usées ou graisseuses qui patinent ✅ (article Vario : vérifier l'état des garnitures).<br>4. <strong>Mâchoires d'embrayage légères (Transval 36 g) :</strong> des mâchoires plus légères développent moins de force centrifuge : l'embrayage s'engage plus haut en régime et <strong>peut patiner à pleine charge</strong> (régime qui monte, vitesse qui stagne, odeur de garniture chaude) ⚠️ hypothèse plausible, non confirmée par la RTM. Si le défaut est apparu après leur montage, remontez temporairement les mâchoires d'origine pour comparer.<br>
+        5. <strong>Masse des galets (variateur) :</strong> trop lourds, le variateur se ferme trop tôt et le moteur reste en bas de sa plage de puissance ; trop légers, il monte trop haut avant de passer. Un texte reçu conseille d'alléger de 0,5 à 1 g par palier ⚠️ (non sourcé) : n'y touchez qu'après les étapes précédentes, <strong>un palier à la fois</strong>, avec un essai entre chaque. Vérifiez aussi que la courroie ne frotte pas le carter en pleine ouverture.<br>
+        6. <strong>Pignon 11 / couronne 54 :</strong> rapport 4,91 (contre 4,50 d'origine) : le moteur tourne plus haut à vitesse égale, ce qui révèle plus tôt les faiblesses (contact de bougie, rupteurs, pot). Il n'explique pas le défaut à lui seul ⚠️.
+              </p>
+              <div class="step-box-tip">
+                <strong>💡 Variateur à galets ou à billes :</strong>
+                la règle de graissage dépend du type de variateur monté (voir tuto Variateur, encadré graissage). Ne graissez pas un variateur à galets sans consigne du vendeur.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ÉTAPE 10.8 -->
+        <div class="tuto-step-card">
+          <div class="tuto-step-header">
+            <div class="step-title-wrap">
+              <span class="step-circle">8</span>
+              <div>
+                <h3>Freins qui traînent et chaîne trop tendue</h3>
+                <small class="text-muted">Un frein qui frotte donne exactement l'impression que la machine se bride</small>
+              </div>
+            </div>
+            <label class="step-validate-btn">
+              <input type="checkbox" data-tuto-task="broute-step-8">
+              <span>✓ Étape faite</span>
+            </label>
+          </div>
+          <div class="tuto-step-grid">
+            <div class="tuto-svg-wrap">
+              <svg viewBox="0 0 500 280">
+                <rect width="500" height="280" fill="#F8FAFC"/>
+                <circle cx="250" cy="120" r="70" fill="#F1F5F9" stroke="#334155" stroke-width="3"/>
+                <circle cx="250" cy="120" r="12" fill="#94A3B8" stroke="#334155" stroke-width="2"/>
+                <path d="M250,50 A70,70 0 0,1 320,120" fill="none" stroke="#DC2626" stroke-width="5"/>
+                <text x="380" y="70" fill="#991B1B" text-anchor="middle" font-size="12" font-weight="bold">Frein qui frotte ?</text>
+                <text x="250" y="220" fill="#0F172A" text-anchor="middle" font-size="13" font-weight="bold">Roue arrière levée : tourner à la main</text>
+                <text x="250" y="244" fill="#166534" text-anchor="middle" font-size="13" font-weight="bold">Chaîne : flèche ~1 cm (RTM)</text>
+              </svg>
+              <span class="svg-caption">FIG 10.8 — Test à la main roue arrière levée.</span>
+            </div>
+            <div class="tuto-step-details">
+              <p class="step-instruction">
+                1. Roue arrière levée (machine stable sur béquille), faites-la tourner à la main : elle doit tourner librement, sans frottement ni point dur.<br>2. Chaîne : flèche d'environ <strong>1 cm</strong> ✅ RTM (un peu plus sur les modèles à suspension arrière) ; vérifiez l'alignement des roues après toute tension.<br>3. Contrôlez le réglage des câbles de frein (tendeurs au guidon avec leurs contre-écrous moletés ✅ RTM).
+              </p>
+              <div class="step-box-alert">
+                <strong>⚠️ Freins :</strong>
+                si vous touchez aux câbles ou aux mâchoires, vérifiez le freinage avant de reprendre la route. Freins, pneus et cadre doivent être contrôlés avant tout gain de vitesse.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ÉTAPE 10.9 -->
+        <div class="tuto-step-card">
+          <div class="tuto-step-header">
+            <div class="step-title-wrap">
+              <span class="step-circle">9</span>
+              <div>
+                <h3>Carburation : le gicleur, en dernier recours</h3>
+                <small class="text-muted">Seulement si les étapes 2 à 8 n'ont rien donné</small>
+              </div>
+            </div>
+            <label class="step-validate-btn">
+              <input type="checkbox" data-tuto-task="broute-step-9">
+              <span>✓ Étape faite</span>
+            </label>
+          </div>
+          <div class="tuto-step-grid">
+            <div class="tuto-svg-wrap">
+              <svg viewBox="0 0 500 280">
+                <rect width="500" height="280" fill="#F8FAFC"/>
+                <rect x="150" y="50" width="200" height="110" rx="10" fill="#94A3B8" stroke="#334155" stroke-width="2"/>
+                <text x="250" y="100" fill="#0F172A" text-anchor="middle" font-size="16" font-weight="bold">Gicleur actuel : 68</text>
+                <text x="250" y="130" fill="#334155" text-anchor="middle" font-size="12" font-weight="normal">(votre référence)</text>
+                <text x="120" y="200" fill="#B45309" text-anchor="middle" font-size="12" font-weight="bold">Trop riche : ↓ un cran</text>
+                <text x="380" y="200" fill="#991B1B" text-anchor="middle" font-size="12" font-weight="bold">Trop pauvre : ↑ un cran</text>
+                <text x="250" y="250" fill="#0F172A" text-anchor="middle" font-size="13" font-weight="bold">Un cran à la fois, bougie relue à chaque essai</text>
+              </svg>
+              <span class="svg-caption">FIG 10.9 — On part du gicleur monté, un cran à la fois.</span>
+            </div>
+            <div class="tuto-step-details">
+              <p class="step-instruction">
+                1. Notez le gicleur monté (68) : c'est votre référence.<br>2. <strong>Mélange trop riche</strong> (gicleur trop gros) : fumée bleue ou noire, bruit de « 4-temps », bougie noire. → descendez d'<strong>un seul cran</strong> dans votre boîte.<br>3. <strong>Mélange trop pauvre</strong> (gicleur trop petit, prise d'air, pot modifié) : le moteur s'essouffle ou claque à fond, bougie claire. → <strong>remontez d'un cran</strong>, jamais de plusieurs d'un coup.<br>4. Après chaque changement : essai court, relecture de la bougie, puis décision (voir tuto Carburateur pour la dépose de la cuve).
+              </p>
+              <div class="step-box-alert">
+                <strong>⚠️ Conseil à ne pas suivre tel quel :</strong>
+                Un texte reçu conseille de descendre <strong>directement</strong> à un gicleur de 60 ou 62 et de <strong>retirer des grilles du filtre à air</strong> pour appauvrir. Ce n'est pas sourcé (❓), et deux appauvrissements cumulés sont le chemin le plus court vers un piston serré. Procédez <strong>d'un cran à la fois</strong>, en relisant la bougie. Le « test d'arrêt » (couper l'allumage net à plein régime puis lire la bougie) est une méthode courante ⚠️ : faites-le sur route dégagée, embrayé, et relâchez ensuite les gaz.
+              </div>
+              <div class="step-box-alert">
+                <strong>⚠️ Coût :</strong>
+                un moteur serré (piston, cylindre) se paie en pièces et en main-d'œuvre ; dans le doute, partez du mélange légèrement plus riche.
+              </div>
+              <div class="step-box-tip">
+                <strong>❓ Pas de gicleur universel :</strong>
+                la RTM donne 225 pour le carburateur d'origine (Gurtner AR 2-12), pas pour le SHA 15.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ÉTAPE 10.10 -->
+        <div class="tuto-step-card">
+          <div class="tuto-step-header">
+            <div class="step-title-wrap">
+              <span class="step-circle">10</span>
+              <div>
+                <h3>Compression et segments (dernier recours)</h3>
+                <small class="text-muted">Compression faible : segments, joint de culasse</small>
+              </div>
+            </div>
+            <label class="step-validate-btn">
+              <input type="checkbox" data-tuto-task="broute-step-10">
+              <span>✓ Étape faite</span>
+            </label>
+          </div>
+          <div class="tuto-step-grid">
+            <div class="tuto-svg-wrap">
+              <svg viewBox="0 0 500 280">
+                <rect width="500" height="280" fill="#F8FAFC"/>
+                <rect x="190" y="40" width="120" height="120" rx="8" fill="#E2E8F0" stroke="#334155" stroke-width="2"/>
+                <rect x="205" y="85" width="90" height="60" fill="#94A3B8" stroke="#334155" stroke-width="2"/>
+                <text x="250" y="122" fill="#0F172A" text-anchor="middle" font-size="13" font-weight="bold">Piston</text>
+                <text x="250" y="30" fill="#334155" text-anchor="middle" font-size="12" font-weight="bold">Culasse</text>
+                <text x="250" y="200" fill="#0F172A" text-anchor="middle" font-size="13" font-weight="bold">Taux de compression RTM : 7,8 : 1</text>
+                <text x="250" y="226" fill="#0F172A" text-anchor="middle" font-size="13" font-weight="bold">Jeu à la coupe des segments : 0,25 mm</text>
+                <text x="250" y="252" fill="#991B1B" text-anchor="middle" font-size="12" font-weight="normal">Pression de référence AV7 : non trouvée</text>
+              </svg>
+              <span class="svg-caption">FIG 10.10 — Repères de compression (la valeur en bars n'est pas sourcée).</span>
+            </div>
+            <div class="tuto-step-details">
+              <p class="step-instruction">
+                1. Test de compression avec un manomètre : <strong>❓ valeur de référence AV7 non trouvée</strong> dans les sources ; le taux de compression est de 7,8:1 (RTM ✅). Relevez la valeur et comparez-la après décalaminage.<br>2. Jeu à la coupe des segments : 0,25 mm (+0,10 / −0) (PDF du Motobécane Club de France ✅).<br>3. Joint de culasse : voir tuto Culasse, serrage en croix à 1,2 m.kg ✅ RTM.
+              </p>
+              <div class="step-box-tip">
+                <strong>💡 Si rien ne marche :</strong>
+                revenez à l'étape Pot en vérifiant que vos modifications (pot débridé, gicleur, avance, pignon) ne sont pas la cause : remettez temporairement la configuration d'origine, un réglage à la fois.
+              </div>
+              <div class="step-box-alert">
+                <strong>⚠️ Contrôle final :</strong>
+                essai de 5 km avec lecture de bougie. Notez le kilométrage de la dernière intervention dans le carnet (décalaminage tous les 6 000 km).
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- TUTORIEL 8 : DÉCALAMINAGE (RTM)                          -->
+      <!-- ======================================================== -->
+      <div id="tuto-decala" class="tutorial-panel">
+        <div class="tuto-overview-card">
+          <div class="tuto-overview-header">
+            <div>
+              <span class="sub-heading sub-heading-warm">Entretien</span>
+              <h3 class="tuto-overview-title">Décalaminage : pot, lumière, culasse et piston</h3>
+            </div>
+            <div class="tuto-meta-badges">
+              <span class="meta-badge">⏱️ Durée : 1 h (pot) à 3 h (culasse)</span>
+              <span class="meta-badge">🔧 Difficulté : Intermédiaire</span>
+              <span class="meta-badge">📅 6 000 km / 12 000 km (RTM)</span>
+            </div>
+          </div>
+          <div class="tools-needed-row">
+            <span class="tools-needed-label">Outils nécessaires :</span>
+            <span class="tool-tag">Clé à pipe de 10 mm</span>
+            <span class="tool-tag">Clé dynamométrique petite plage</span>
+            <span class="tool-tag">Grattoir bois / plastique / laiton</span>
+            <span class="tool-tag">Câble d'acier Ø 7 mm</span>
+            <span class="tool-tag">Joint de culasse + joint cuivre neufs</span>
+            <span class="tool-tag">Lampe, chiffons</span>
+          </div>
+        </div>
+
+        <!-- ÉTAPE 8.1 -->
+        <div class="tuto-step-card">
+          <div class="tuto-step-header">
+            <div class="step-title-wrap">
+              <span class="step-circle">1</span>
+              <div>
+                <h3>Préparer : moteur froid, bon moment, bons outils</h3>
+                <small class="text-muted">Tous les 6 000 km (échappement + lumière) et 12 000 km (culasse + piston) : RTM</small>
+              </div>
+            </div>
+            <label class="step-validate-btn">
+              <input type="checkbox" data-tuto-task="deca-step-1">
+              <span>✓ Étape faite</span>
+            </label>
+          </div>
+          <div class="tuto-step-grid">
+            <div class="tuto-svg-wrap">
+              <svg viewBox="0 0 500 280">
+                <rect width="500" height="280" fill="#F8FAFC"/>
+                <rect x="60" y="60" width="170" height="150" rx="12" fill="#E2E8F0" stroke="#334155" stroke-width="2"/>
+                <text x="145" y="110" fill="#0F172A" text-anchor="middle" font-size="13" font-weight="bold">Tous les 6 000 km</text>
+                <text x="145" y="135" fill="#0F172A" text-anchor="middle" font-size="12" font-weight="bold">échappement</text>
+                <text x="145" y="155" fill="#0F172A" text-anchor="middle" font-size="12" font-weight="bold">+ lumière</text>
+                <rect x="270" y="60" width="170" height="150" rx="12" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
+                <text x="355" y="110" fill="#0F172A" text-anchor="middle" font-size="13" font-weight="bold">Tous les 12 000 km</text>
+                <text x="355" y="135" fill="#0F172A" text-anchor="middle" font-size="12" font-weight="bold">culasse</text>
+                <text x="355" y="155" fill="#0F172A" text-anchor="middle" font-size="12" font-weight="bold">+ calotte de piston</text>
+                <text x="250" y="250" fill="#166534" text-anchor="middle" font-size="13" font-weight="bold">Intervalles RTM ✅</text>
+              </svg>
+              <span class="svg-caption">FIG 8.1 — Les deux intervalles de décalaminage prescrits par la RTM.</span>
+            </div>
+            <div class="tuto-step-details">
+              <p class="step-instruction">
+                1. <strong>Moteur froid</strong>, mobylette stable sur béquille, essence fermée au robinet.<br>2. Outils : clé à pipe de 10 mm (culasse), <strong>grattoir en bois, plastique dur ou laiton</strong> (jamais d'acier sur l'aluminium), câble d'acier Ø 7 mm, chiffons non pelucheux, lampe, joint de culasse neuf, joint cuivre de pot.<br>3. Notez le kilométrage de la dernière intervention dans le carnet : à partir de là, 6 000 km pour le pot, 12 000 km pour la culasse.<br>4. Si le moteur ne « broute » pas et que vous n'avez pas atteint l'intervalle, <strong>ne démontez pas pour rien</strong> : chaque démontage use les joints et les goujons.
+              </p>
+              <div class="step-box-tip">
+                <strong>💡 Pourquoi :</strong>
+                la calamine (huile brûlée) rétrécit l'échappement et la chambre : perte de puissance à haut régime, cliquetis, démarrage plus dur. Un moteur 2-temps mélangé encrasse vite si le mélange est trop gras.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ÉTAPE 8.2 -->
+        <div class="tuto-step-card">
+          <div class="tuto-step-header">
+            <div class="step-title-wrap">
+              <span class="step-circle">2</span>
+              <div>
+                <h3>Décalaminer le pot « tromblon » (méthode RTM)</h3>
+                <small class="text-muted">Le tromblon est démontable : nettoyage aisé ✅ RTM</small>
+              </div>
+            </div>
+            <label class="step-validate-btn">
+              <input type="checkbox" data-tuto-task="deca-step-2">
+              <span>✓ Étape faite</span>
+            </label>
+          </div>
+          <div class="tuto-step-grid">
+            <div class="tuto-svg-wrap">
+              <svg viewBox="0 0 500 280">
+                <rect width="500" height="280" fill="#F8FAFC"/>
+                <rect x="70" y="100" width="300" height="80" rx="40" fill="#94A3B8" stroke="#334155" stroke-width="2"/>
+                <rect x="370" y="130" width="90" height="20" fill="#CBD5E1" stroke="#334155" stroke-width="2"/>
+                <path d="M90,140 L350,140" stroke="#DC2626" stroke-width="3" stroke-dasharray="6 4"/>
+                <text x="220" y="90" fill="#991B1B" text-anchor="middle" font-size="12" font-weight="bold">Câble d'acier Ø 7 mm : ramonage</text>
+                <text x="415" y="118" fill="#0F172A" text-anchor="middle" font-size="11" font-weight="bold">Petit tube de sortie</text>
+                <text x="250" y="230" fill="#166534" text-anchor="middle" font-size="12" font-weight="bold">Joint cuivre neuf au remontage</text>
+              </svg>
+              <span class="svg-caption">FIG 8.2 — Ramonage du tromblon au câble d'acier de 7 mm.</span>
+            </div>
+            <div class="tuto-step-details">
+              <p class="step-instruction">
+                1. Pot froid : déposez-le (voir tuto Pot, étape 1) et démontez le tromblon.<br>2. <strong>Vérifiez que le petit tube de sortie est bien débouché</strong> ✅ RTM.<br>3. Grattez la calamine déposée sur les bords du trou de communication avec un grattoir ✅ RTM.<br>4. Introduisez un câble d'acier de 7 mm de diamètre par l'autre côté et ramonez ✅ RTM.<br>5. Secouez : plus de bruit de gravillons. Remontez avec un <strong>joint cuivre neuf</strong>, sans bloquer d'abord l'écrou de collerette (voir tuto Pot).
+              </p>
+              <div class="step-box-alert">
+                <strong>⚠️ Pas de chalumeau, pas de recoupe :</strong>
+                la RTM donne une méthode mécanique. Chauffer un pot au chalumeau dégage des fumées d'huile brûlée et risque de le déformer ; ne raccourcissez jamais le tube interne : il règle la contre-pression d'échappement ⚠️.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ÉTAPE 8.3 -->
+        <div class="tuto-step-card">
+          <div class="tuto-step-header">
+            <div class="step-title-wrap">
+              <span class="step-circle">3</span>
+              <div>
+                <h3>Nettoyer la lumière d'échappement</h3>
+                <small class="text-muted">Tous les 6 000 km avec le pot : RTM ✅ (méthode détaillée ⚠️ non RTM)</small>
+              </div>
+            </div>
+            <label class="step-validate-btn">
+              <input type="checkbox" data-tuto-task="deca-step-3">
+              <span>✓ Étape faite</span>
+            </label>
+          </div>
+          <div class="tuto-step-grid">
+            <div class="tuto-svg-wrap">
+              <svg viewBox="0 0 500 280">
+                <rect width="500" height="280" fill="#F8FAFC"/>
+                <rect x="150" y="40" width="200" height="170" rx="8" fill="#E2E8F0" stroke="#334155" stroke-width="2"/>
+                <rect x="150" y="110" width="40" height="40" fill="#1E293B"/>
+                <text x="98" y="135" fill="#0F172A" text-anchor="middle" font-size="12" font-weight="bold">Lumière</text>
+                <rect x="190" y="60" width="120" height="45" fill="#94A3B8" stroke="#334155" stroke-width="2"/>
+                <text x="250" y="88" fill="#0F172A" text-anchor="middle" font-size="12" font-weight="bold">Piston au PMH</text>
+                <text x="250" y="240" fill="#991B1B" text-anchor="middle" font-size="12" font-weight="bold">Chiffon dans le carter, grattoir doux</text>
+              </svg>
+              <span class="svg-caption">FIG 8.3 — Piston monté au PMH pour fermer la lumière, chiffon pour retenir les débris.</span>
+            </div>
+            <div class="tuto-step-details">
+              <p class="step-instruction">
+                1. Pot déposé, mettez le piston au <strong>point mort haut</strong> : il masque la lumière et empêche la calamine de tomber dans le moteur ⚠️.<br>2. Avec la lampe, regardez si la lumière est rétrécie par la calamine.<br>3. Grattez doucement avec un grattoir en bois ou laiton, <strong>sans toucher la paroi du cylindre</strong> (chromé dur : il ne supporte pas le réalésage ✅ RTM).<br>4. Aspirez ou essuyez les débris ; n'en laissez pas sur le piston.
+              </p>
+              <div class="step-box-alert">
+                <strong>⚠️ Cylindre fragile :</strong>
+                une rayure dans le chrome dur condamne le cylindre : il n'est jamais fourni seul avec le piston (RTM ✅). Si vous hésitez, laissez la lumière en l'état et faites seulement le pot.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ÉTAPE 8.4 -->
+        <div class="tuto-step-card">
+          <div class="tuto-step-header">
+            <div class="step-title-wrap">
+              <span class="step-circle">4</span>
+              <div>
+                <h3>Culasse et calotte de piston (tous les 12 000 km)</h3>
+                <small class="text-muted">Culasse déposée : desserrage et resserrage en croix ✅ RTM</small>
+              </div>
+            </div>
+            <label class="step-validate-btn">
+              <input type="checkbox" data-tuto-task="deca-step-4">
+              <span>✓ Étape faite</span>
+            </label>
+          </div>
+          <div class="tuto-step-grid">
+            <div class="tuto-svg-wrap">
+              <svg viewBox="0 0 500 280">
+                <rect width="500" height="280" fill="#F8FAFC"/>
+                <rect x="170" y="40" width="160" height="60" rx="8" fill="#CBD5E1" stroke="#334155" stroke-width="2"/>
+                <text x="250" y="76" fill="#0F172A" text-anchor="middle" font-size="13" font-weight="bold">Culasse</text>
+                <rect x="190" y="130" width="120" height="70" rx="6" fill="#94A3B8" stroke="#334155" stroke-width="2"/>
+                <text x="250" y="170" fill="#0F172A" text-anchor="middle" font-size="12" font-weight="bold">Calotte de piston</text>
+                <circle cx="150" cy="60" r="8" fill="#DC2626"/><circle cx="350" cy="60" r="8" fill="#DC2626"/><circle cx="150" cy="80" r="8" fill="#DC2626"/><circle cx="350" cy="80" r="8" fill="#DC2626"/>
+                <text x="250" y="240" fill="#166534" text-anchor="middle" font-size="13" font-weight="bold">Écrous : 1/4 de tour, en croix</text>
+              </svg>
+              <span class="svg-caption">FIG 8.4 — Desserrage en croix de la culasse, puis nettoyage de la chambre et de la calotte.</span>
+            </div>
+            <div class="tuto-step-details">
+              <p class="step-instruction">
+                1. Moteur froid. Desserrez les écrous de culasse <strong>1/4 de tour par 1/4 de tour et en croix</strong> pour ne pas vriller la culasse ✅ RTM.<br>2. Déposez la culasse et le joint ; ne laissez pas l'ancien joint collé sur le plan de joint ✅ RTM.<br>3. Grattez la calamine de la chambre et de la calotte du piston avec un grattoir doux ; <strong>piston au PMH</strong> et un peu de graisse autour pour retenir les débris, puis essuyez ⚠️.<br>4. Contrôlez le piston et les segments (aucun segment collé, jeu à la coupe 0,25 mm), et le jeu piston/cylindre : au-delà de 0,05 mm il faut changer les deux pièces ✅ RTM.<br>5. Remontez avec un <strong>joint de culasse neuf</strong> (obligatoire s'il est endommagé ✅ RTM).
+              </p>
+              <div class="step-box-alert">
+                <strong>⚠️ Pas d'abrasif dans la chambre :</strong>
+                pas de toile émeri sur le piston ni de brosse métallique dure : des particules dans le moteur le détruisent. Un piston ou un cylindre usé se paie cher.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ÉTAPE 8.5 -->
+        <div class="tuto-step-card">
+          <div class="tuto-step-header">
+            <div class="step-title-wrap">
+              <span class="step-circle">5</span>
+              <div>
+                <h3>Remontage, couple et resserrage</h3>
+                <small class="text-muted">Couple de culasse 1,2 m.kg (≈ 12 N·m), clé à pipe de 10 mm ✅ RTM</small>
+              </div>
+            </div>
+            <label class="step-validate-btn">
+              <input type="checkbox" data-tuto-task="deca-step-5">
+              <span>✓ Étape faite</span>
+            </label>
+          </div>
+          <div class="tuto-step-grid">
+            <div class="tuto-svg-wrap">
+              <svg viewBox="0 0 500 280">
+                <rect width="500" height="280" fill="#F8FAFC"/>
+                <rect x="120" y="70" width="260" height="110" rx="12" fill="#E2E8F0" stroke="#334155" stroke-width="2"/>
+                <text x="250" y="115" fill="#166534" text-anchor="middle" font-size="20" font-weight="bold">1,2 m.kg ≈ 12 N·m</text>
+                <text x="250" y="150" fill="#0F172A" text-anchor="middle" font-size="13" font-weight="bold">en diagonale, progressivement</text>
+                <text x="250" y="240" fill="#991B1B" text-anchor="middle" font-size="12" font-weight="bold">Resserrer 1/4 de tour par 1/4 de tour après les premiers km</text>
+              </svg>
+              <span class="svg-caption">FIG 8.5 — Serrage en diagonale avec une clé dynamométrique petite plage.</span>
+            </div>
+            <div class="tuto-step-details">
+              <p class="step-instruction">
+                1. Placez le joint neuf, puis la culasse (comme piston et lumières, elle a été décalaminée ✅ RTM).<br>2. Serrez <strong>progressivement et en diagonale</strong> à la clé de 10 mm jusqu'à <strong>1,2 m.kg</strong> ✅ RTM, de préférence à la clé dynamométrique.<br>3. Remontez le pot (joint cuivre neuf, voir tuto Pot).<br>4. Après les premiers kilomètres, resserrez les écrous de culasse <strong>1/4 de tour par 1/4 de tour</strong> ✅ RTM.<br>5. Essai court, puis lisez la bougie. Notez la date et le kilométrage.
+              </p>
+              <div class="step-box-alert">
+                <strong>⚠️ Recontrôle avant de rouler loin :</strong>
+                après un décalaminage la compression remonte : si le moteur est réglé « au plus juste », vérifiez la bougie et la carburation. Freins et pneus inchangés, mais refaites un essai à vitesse modérée.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- TUTORIEL 9 : FREINS                                      -->
+      <!-- ======================================================== -->
+      <div id="tuto-freins" class="tutorial-panel">
+        <div class="tuto-overview-card">
+          <div class="tuto-overview-header">
+            <div>
+              <span class="sub-heading sub-heading-warm">Sécurité</span>
+              <h3 class="tuto-overview-title">Freins : câbles, tambours, garnitures et essai</h3>
+            </div>
+            <div class="tuto-meta-badges">
+              <span class="meta-badge">⏱️ Durée : 1 à 2 h</span>
+              <span class="meta-badge">🔧 Difficulté : Intermédiaire</span>
+              <span class="meta-badge">⚠️ Sécurité : élément critique</span>
+            </div>
+          </div>
+          <div class="step-box-alert">
+            <strong>⚠️ Freins = sécurité :</strong> ne roulez pas si un doute subsiste sur le freinage. Si vous avez un doute sur un câble ou une garniture, remplacez-le avant de rouler.
+          </div>
+          <div class="tools-needed-row">
+            <span class="tools-needed-label">Outils nécessaires :</span>
+            <span class="tool-tag">Clé plate de 6 mm (serre-câble)</span>
+            <span class="tool-tag">Deux pinces</span>
+            <span class="tool-tag">Câbles de frein neufs + graisse</span>
+            <span class="tool-tag">Nettoyant frein, chiffon</span>
+            <span class="tool-tag">Manomètre de pneus</span>
+            <span class="tool-tag">Masque anti-poussière</span>
+          </div>
+        </div>
+
+        <!-- ÉTAPE 9.1 -->
+        <div class="tuto-step-card">
+          <div class="tuto-step-header">
+            <div class="step-title-wrap">
+              <span class="step-circle">1</span>
+              <div>
+                <h3>Avant tout : pourquoi les freins passent en premier</h3>
+                <small class="text-muted">Freinage = sécurité. Contrôle d'ensemble avant de rouler plus vite</small>
+              </div>
+            </div>
+            <label class="step-validate-btn">
+              <input type="checkbox" data-tuto-task="fr-step-1">
+              <span>✓ Étape faite</span>
+            </label>
+          </div>
+          <div class="tuto-step-grid">
+            <div class="tuto-svg-wrap">
+              <svg viewBox="0 0 500 280">
+                <rect width="500" height="280" fill="#F8FAFC"/>
+                <rect x="60" y="50" width="380" height="60" rx="10" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+                <text x="250" y="86" fill="#991B1B" text-anchor="middle" font-size="15" font-weight="bold">Freins + pneus + cadre avant toute vitesse</text>
+                <rect x="60" y="130" width="380" height="60" rx="10" fill="#E2E8F0" stroke="#334155" stroke-width="2"/>
+                <text x="250" y="166" fill="#0F172A" text-anchor="middle" font-size="15" font-weight="bold">Tambours AV + AR Ø 80 mm (RTM)</text>
+                <text x="250" y="250" fill="#991B1B" text-anchor="middle" font-size="12" font-weight="bold">Un cyclomoteur de 50 ans freine moins qu'une machine moderne</text>
+              </svg>
+              <span class="svg-caption">FIG 9.1 — Les freins d'origine sont des tambours de 80 mm.</span>
+            </div>
+            <div class="tuto-step-details">
+              <p class="step-instruction">
+                1. La RTM donne des <strong>tambours avant et arrière de Ø 80 mm</strong> (sauf certains types) ✅ ; la surface de freinage est de l'ordre de 20 à 26 cm² selon l'essieu ⚠️ (lecture OCR à relire sur le scan).<br>2. Ces freins sont prévus pour <strong>45 km/h</strong>. Plus vous gagnez en vitesse (galets, gicleur, pot, transmission 11×54), plus la distance de freinage augmente : vérifiez-les <strong>avant</strong> chaque évolution de puissance.<br>3. Contrôle rapide à faire ici : câbles non effilochés, leviers qui reviennent seuls, roue qui tourne librement levier relâché, freinage progressif sans à-coups.<br>4. Si l'un de ces points est mauvais, <strong>ne roulez pas</strong> avant de l'avoir réglé.
+              </p>
+              <div class="step-box-alert">
+                <strong>⚠️ Règle du projet :</strong>
+                toute modification qui augmente la vitesse impose de revoir les freins, les pneus et le cadre (et d'oublier la voie publique si le moteur ou la vitesse sortent de l'homologation).
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ÉTAPE 9.2 -->
+        <div class="tuto-step-card">
+          <div class="tuto-step-header">
+            <div class="step-title-wrap">
+              <span class="step-circle">2</span>
+              <div>
+                <h3>Contrôler les câbles et le jeu aux leviers</h3>
+                <small class="text-muted">Réglage au guidon par tendeurs et contre-écrous ✅ RTM</small>
+              </div>
+            </div>
+            <label class="step-validate-btn">
+              <input type="checkbox" data-tuto-task="fr-step-2">
+              <span>✓ Étape faite</span>
+            </label>
+          </div>
+          <div class="tuto-step-grid">
+            <div class="tuto-svg-wrap">
+              <svg viewBox="0 0 500 280">
+                <rect width="500" height="280" fill="#F8FAFC"/>
+                <rect x="90" y="110" width="320" height="16" rx="8" fill="#94A3B8" stroke="#334155" stroke-width="2"/>
+                <rect x="150" y="90" width="40" height="56" rx="6" fill="#CBD5E1" stroke="#334155" stroke-width="2"/>
+                <text x="170" y="82" fill="#0F172A" text-anchor="middle" font-size="12" font-weight="bold">Tendeur + contre-écrou moleté</text>
+                <text x="250" y="200" fill="#0F172A" text-anchor="middle" font-size="13" font-weight="bold">Jeu au levier : léger mais présent</text>
+                <text x="250" y="240" fill="#166534" text-anchor="middle" font-size="12" font-weight="bold">Câble propre, gaine non fendue</text>
+              </svg>
+              <span class="svg-caption">FIG 9.2 — Réglage de la tension du câble de frein au guidon.</span>
+            </div>
+            <div class="tuto-step-details">
+              <p class="step-instruction">
+                1. Le réglage des câbles de frein s'effectue au guidon avec les <strong>tendeurs (barillets) et leurs contre-écrous moletés</strong> ✅ RTM.<br>2. Vissez ou dévissez le tendeur pour retrouver un petit jeu au levier ; bloquez le contre-écrou.<br>3. Roue levée, tournez-la à la main : <strong>aucun frottement</strong> levier relâché, <strong>freinage franc</strong> levier serré.<br>4. Câble ou gaine abîmés : remplacez-les (étape suivante). Un câble effiloché finit par casser au pire moment.
+              </p>
+              <div class="step-box-alert">
+                <strong>⚠️ Un câble qui casse = plus de frein :</strong>
+                ne reportez pas le remplacement d'un câble effiloché. Gardez toujours un câble de rechange.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ÉTAPE 9.3 -->
+        <div class="tuto-step-card">
+          <div class="tuto-step-header">
+            <div class="step-title-wrap">
+              <span class="step-circle">3</span>
+              <div>
+                <h3>Remplacer un câble de frein (méthode RTM)</h3>
+                <small class="text-muted">Avant et arrière ; frein arrière : deux pinces</small>
+              </div>
+            </div>
+            <label class="step-validate-btn">
+              <input type="checkbox" data-tuto-task="fr-step-3">
+              <span>✓ Étape faite</span>
+            </label>
+          </div>
+          <div class="tuto-step-grid">
+            <div class="tuto-svg-wrap">
+              <svg viewBox="0 0 500 280">
+                <rect width="500" height="280" fill="#F8FAFC"/>
+                <rect x="70" y="120" width="360" height="12" rx="6" fill="#94A3B8" stroke="#334155" stroke-width="2"/>
+                <text x="100" y="100" fill="#0F172A" text-anchor="middle" font-size="12" font-weight="bold">Levier</text>
+                <text x="400" y="100" fill="#0F172A" text-anchor="middle" font-size="12" font-weight="bold">Came</text>
+                <circle cx="400" cy="126" r="14" fill="#E2E8F0" stroke="#334155" stroke-width="2"/>
+                <text x="250" y="200" fill="#0F172A" text-anchor="middle" font-size="13" font-weight="bold">Vis du serre-câble : clé plate de 6 mm</text>
+                <text x="250" y="235" fill="#166534" text-anchor="middle" font-size="12" font-weight="bold">Câble neuf graissé</text>
+              </svg>
+              <span class="svg-caption">FIG 9.3 — Remplacement d'un câble : serre-câble de 6 mm, barillet vissé à fond.</span>
+            </div>
+            <div class="tuto-step-details">
+              <p class="step-instruction">
+                1. Desserrez la <strong>vis du serre-câble (clé plate de 6 mm)</strong> et sortez le câble ✅ RTM.<br>2. <strong>Vissez complètement le barillet tendeur</strong> au levier de frein ✅ RTM.<br>3. <strong>Graissez le câble neuf</strong>, puis introduisez-le dans le tourillon du levier, dans le barillet tendeur et dans la gaine ✅ RTM.<br>4. <strong>Frein arrière :</strong> assurez-vous que la butée de gaine est restée en place. Utilisez <strong>deux pinces</strong> : l'une pince l'extrémité du câble, l'autre pousse sur le serre-câble jusqu'à ce que le levier de came soit en butée ; pincez le câble pendant que vous serrez la vis ✅ RTM.<br>5. Affinez le réglage avec les barillets tendeurs au levier ✅ RTM.
+              </p>
+              <div class="step-box-alert">
+                <strong>⚠️ Après le montage :</strong>
+                testez à l'arrêt, puis à très faible vitesse sur terrain dégagé, avant de rouler normalement.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ÉTAPE 9.4 -->
+        <div class="tuto-step-card">
+          <div class="tuto-step-header">
+            <div class="step-title-wrap">
+              <span class="step-circle">4</span>
+              <div>
+                <h3>Tambours et garnitures : état et usure</h3>
+                <small class="text-muted">Dépose de la roue, inspection, nettoyage</small>
+              </div>
+            </div>
+            <label class="step-validate-btn">
+              <input type="checkbox" data-tuto-task="fr-step-4">
+              <span>✓ Étape faite</span>
+            </label>
+          </div>
+          <div class="tuto-step-grid">
+            <div class="tuto-svg-wrap">
+              <svg viewBox="0 0 500 280">
+                <rect width="500" height="280" fill="#F8FAFC"/>
+                <circle cx="250" cy="130" r="85" fill="#E2E8F0" stroke="#334155" stroke-width="3"/>
+                <path d="M180,130 A70,70 0 0,1 320,130" fill="none" stroke="#94A3B8" stroke-width="14"/>
+                <path d="M180,130 A70,70 0 0,0 320,130" fill="none" stroke="#94A3B8" stroke-width="14"/>
+                <text x="250" y="135" fill="#0F172A" text-anchor="middle" font-size="12" font-weight="bold">Mâchoires</text>
+                <text x="250" y="250" fill="#0F172A" text-anchor="middle" font-size="12" font-weight="bold">Garnitures AV 60/65×20 mm · AR 65×16 mm (RTM ⚠️)</text>
+              </svg>
+              <span class="svg-caption">FIG 9.4 — Tambour avec ses deux mâchoires garnies.</span>
+            </div>
+            <div class="tuto-step-details">
+              <p class="step-instruction">
+                1. Déposez la roue concernée (voir la RTM pour votre modèle) et ouvrez le tambour.<br>2. Regardez les garnitures : épaisseur restante, surface lisse et brillante (vitrifiée), traces d'huile ou de graisse. La RTM donne les dimensions des garnitures (par exemple 60 ou 65 × 20 mm à l'avant, 65 × 16 mm à l'arrière, lecture OCR ⚠️) mais <strong>❓ pas d'épaisseur minimale</strong> : remplacez-les dès qu'elles sont presque au niveau des rivets ou de la tôle.<br>3. Dépoussiérez avec un chiffon humide ou du nettoyant frein ; <strong>ne soufflez pas la poussière</strong> et ne la respirez pas (les garnitures anciennes peuvent contenir de l'amiante ⚠️).<br>4. Une garniture vitrifiée ou huileuse se <strong>remplace</strong> ; ne la poncez jamais à sec (amiante possible, voir l'avertissement de l'onglet Sécurité).<br>5. Contrôlez la piste du tambour : pas de rayures profondes ni d'ovalisation.
+              </p>
+              <div class="step-box-alert">
+                <strong>⚠️ Poussière et graisse :</strong>
+                portez un masque, ne graissez jamais les garnitures ni la piste du tambour (seulement l'axe de came si besoin). Des garnitures huileuses ne freinent plus.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ÉTAPE 9.5 -->
+        <div class="tuto-step-card">
+          <div class="tuto-step-header">
+            <div class="step-title-wrap">
+              <span class="step-circle">5</span>
+              <div>
+                <h3>Pneus et essai de freinage</h3>
+                <small class="text-muted">Pneus 2 1/4 × 17 ; pression RTM : avant 1,5 à 1,6 kg, arrière 1,85 kg</small>
+              </div>
+            </div>
+            <label class="step-validate-btn">
+              <input type="checkbox" data-tuto-task="fr-step-5">
+              <span>✓ Étape faite</span>
+            </label>
+          </div>
+          <div class="tuto-step-grid">
+            <div class="tuto-svg-wrap">
+              <svg viewBox="0 0 500 280">
+                <rect width="500" height="280" fill="#F8FAFC"/>
+                <circle cx="250" cy="130" r="85" fill="#1E293B"/>
+                <circle cx="250" cy="130" r="55" fill="#F8FAFC" stroke="#334155" stroke-width="2"/>
+                <text x="250" y="135" fill="#0F172A" text-anchor="middle" font-size="13" font-weight="bold">AV 1,5-1,6 · AR 1,85</text>
+                <text x="250" y="250" fill="#0F172A" text-anchor="middle" font-size="12" font-weight="bold">Pression à froid, âge de la gomme (DOT)</text>
+              </svg>
+              <span class="svg-caption">FIG 9.5 — Pression RTM des pneus de Mobylette (en kg/cm², soit environ en bar).</span>
+            </div>
+            <div class="tuto-step-details">
+              <p class="step-instruction">
+                1. Pneus RTM : <strong>2 1/4 × 17</strong> ✅. Pression : <strong>avant 1,5 à 1,6 kg, arrière 1,85 kg</strong> (kg/cm², soit environ en bar) ✅ RTM, lecture OCR ⚠️ à relire sur le scan ; <strong>vérifiez aussi le flanc de votre pneu moderne</strong>, qui prime si les valeurs diffèrent.<br>2. Contrôlez l'âge de la gomme (code DOT) : une gomme durcie adhère moins, même avec des pneus neufs.<br>3. <strong>Essai de freinage :</strong> terrain plat, sec et dégagé, vitesse très modérée, levier avant puis arrière puis les deux ; la roue ne doit pas se bloquer brutalement.<br>4. Notez dans le carnet la date et le kilométrage.
+              </p>
+              <div class="step-box-alert">
+                <strong>⚠️ Si le freinage vous paraît faible :</strong>
+                n'insistez pas : réglez ou remplacez, puis refaites l'essai. Ne montez jamais en vitesse sur des freins douteux.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================================================== -->
+      <!-- TUTORIEL 10 : MÉLANGE PAUVRE                            -->
+      <!-- ======================================================== -->
+      <div id="tuto-lean" class="tutorial-panel">
+        <div class="tuto-overview-card">
+          <div class="tuto-overview-header">
+            <div>
+              <span class="sub-heading sub-heading-warm">Sécurité moteur</span>
+              <h3 class="tuto-overview-title">Mélange pauvre : le reconnaître et l'éviter</h3>
+            </div>
+            <div class="tuto-meta-badges">
+              <span class="meta-badge">⏱️ Durée : 1 h</span>
+              <span class="meta-badge">🔧 Difficulté : Intermédiaire</span>
+              <span class="meta-badge">⚠️ Sécurité : risque de grippage</span>
+            </div>
+          </div>
+          <div class="step-box-alert">
+            <strong>⚠️ Risque de grippage :</strong> un mélange pauvre peut détruire un 2-temps en quelques minutes à plein gaz. Cette méthode est générique (non issue de la RTM) ; changez un seul paramètre à la fois.
+          </div>
+          <div class="tools-needed-row">
+            <span class="tools-needed-label">Outils nécessaires :</span>
+            <span class="tool-tag">Bougies neuves (rechange)</span>
+            <span class="tool-tag">Clé à bougie</span>
+            <span class="tool-tag">Jeu de gicleurs (boîte 60–78)</span>
+            <span class="tool-tag">Pinceau + essence (test prise d'air)</span>
+            <span class="tool-tag">Carnet pour les notes</span>
+          </div>
+        </div>
+
+        <!-- ÉTAPE 10.1 -->
+        <div class="tuto-step-card">
+          <div class="tuto-step-header">
+            <div class="step-title-wrap">
+              <span class="step-circle">1</span>
+              <div>
+                <h3>Pourquoi un mélange pauvre est le risque n°1</h3>
+                <small class="text-muted">Sur un 2-temps, l'essence apporte aussi le refroidissement et le graissage</small>
+              </div>
+            </div>
+            <label class="step-validate-btn">
+              <input type="checkbox" data-tuto-task="lean-step-1">
+              <span>✓ Étape faite</span>
+            </label>
+          </div>
+          <div class="tuto-step-grid">
+            <div class="tuto-svg-wrap">
+              <svg viewBox="0 0 500 280">
+                <rect width="500" height="280" fill="#F8FAFC"/>
+                <rect x="60" y="60" width="380" height="60" rx="10" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+                <text x="250" y="96" fill="#991B1B" text-anchor="middle" font-size="15" font-weight="bold">Trop pauvre = chaleur + grippage</text>
+                <rect x="60" y="140" width="380" height="60" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+                <text x="250" y="176" fill="#92400E" text-anchor="middle" font-size="15" font-weight="bold">Trop riche = broute, fume, encrasse</text>
+                <text x="250" y="250" fill="#991B1B" text-anchor="middle" font-size="12" font-weight="bold">Le trop riche se corrige ; le grippage non</text>
+              </svg>
+              <span class="svg-caption">FIG 10.1 — Deux dérives opposées, un seul risque coûteux.</span>
+            </div>
+            <div class="tuto-step-details">
+              <p class="step-instruction">
+                1. Un mélange <strong>trop pauvre</strong> (pas assez d'essence pour l'air entrant) fait monter la température du piston et du cylindre. Le moteur peut <strong>serrer</strong> ; cela se termine par un piston, un cylindre et parfois un vilebrequin à remplacer ⚠️.<br>2. Un mélange <strong>trop riche</strong> est moins grave : le moteur broute, fume et encrasse la bougie, mais il ne se détruit pas.<br>3. Ce risque augmente dès que vous modifiez le moteur : pot raccourci ou percé, filtre à air allégé, galets, nouveau gicleur (voir tutoriels 2 et 7).<br>4. Règle : <strong>en cas de doute, ne cherchez pas à augmenter la vitesse</strong> ; revenez à une configuration saine, puis avancez par paliers.
+              </p>
+              <div class="step-box-alert">
+                <strong>⚠️ Signes d'alarme :</strong>
+                perte de puissance brutale à plein gaz, moteur très chaud, cliquetis métallique, odeur de brûlé. Coupez les gaz, laissez refroidir, ne repartez pas à fond avant d'avoir cherché la cause.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ÉTAPE 10.2 -->
+        <div class="tuto-step-card">
+          <div class="tuto-step-header">
+            <div class="step-title-wrap">
+              <span class="step-circle">2</span>
+              <div>
+                <h3>Préparer une lecture de bougie fiable</h3>
+                <small class="text-muted">Bougie propre, mélange connu, même parcours à chaque essai</small>
+              </div>
+            </div>
+            <label class="step-validate-btn">
+              <input type="checkbox" data-tuto-task="lean-step-2">
+              <span>✓ Étape faite</span>
+            </label>
+          </div>
+          <div class="tuto-step-grid">
+            <div class="tuto-svg-wrap">
+              <svg viewBox="0 0 500 280">
+                <rect width="500" height="280" fill="#F8FAFC"/>
+                <rect x="210" y="40" width="80" height="140" rx="10" fill="#E2E8F0" stroke="#334155" stroke-width="2"/>
+                <text x="250" y="120" fill="#0F172A" text-anchor="middle" font-size="14" font-weight="bold">Bougie</text>
+                <text x="250" y="230" fill="#0F172A" text-anchor="middle" font-size="13" font-weight="bold">Une lecture = un essai comparable</text>
+              </svg>
+              <span class="svg-caption">FIG 10.2 — La lecture ne vaut que si les conditions sont constantes.</span>
+            </div>
+            <div class="tuto-step-details">
+              <p class="step-instruction">
+                1. Partez d'une <strong>bougie propre</strong> (neuve ou nettoyée) et vérifiez son état : borne en place, céramique non fissurée. Une bougie abîmée donne des ratés qui ressemblent à un problème de carburation.<br>2. Contrôlez l'<strong>écartement</strong> : le site retient 0,6 mm (RTM) ✅ ; certaines sources citent 0,3–0,4 mm pour d'autres bougies ❓ — suivez la notice de la bougie montée.<br>3. Utilisez toujours le <strong>même mélange</strong> (dosage huile/essence), la même essence et le même parcours plat.<br>4. Roulez à régime stabilisé en palier quelques minutes, puis <strong>coupez le contact en roulant</strong> et arrêtez-vous, au lieu de ralentir au ralenti : le ralenti salit la bougie et fausse la lecture ⚠️ (méthode générique, non issue de la RTM).<br>5. Déposez la bougie (moteur tiède, attention à ne pas vous brûler) et observez la céramique à la lumière du jour.
+              </p>
+              <div class="step-box-tip">
+                <strong>💡 Astuce :</strong>
+                gardez une bougie neuve de rechange et notez les résultats dans le carnet : une lecture isolée dit peu, une série dit beaucoup.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ÉTAPE 10.3 -->
+        <div class="tuto-step-card">
+          <div class="tuto-step-header">
+            <div class="step-title-wrap">
+              <span class="step-circle">3</span>
+              <div>
+                <h3>Lire la couleur de la bougie</h3>
+                <small class="text-muted">Quatre cas : idéal, pauvre, riche, huileux</small>
+              </div>
+            </div>
+            <label class="step-validate-btn">
+              <input type="checkbox" data-tuto-task="lean-step-3">
+              <span>✓ Étape faite</span>
+            </label>
+          </div>
+          <div class="tuto-step-grid">
+            <div class="tuto-svg-wrap">
+              <svg viewBox="0 0 500 280">
+                <rect width="500" height="280" fill="#F8FAFC"/>
+                <circle cx="110" cy="110" r="42" fill="#A16207"/>
+                <text x="110" y="185" fill="#0F172A" text-anchor="middle" font-size="12" font-weight="bold">Chocolat : OK</text>
+                <circle cx="210" cy="110" r="42" fill="#F1F5F9" stroke="#94A3B8" stroke-width="2"/>
+                <text x="210" y="185" fill="#991B1B" text-anchor="middle" font-size="12" font-weight="bold">Blanche : pauvre</text>
+                <circle cx="310" cy="110" r="42" fill="#1E293B"/>
+                <text x="310" y="185" fill="#0F172A" text-anchor="middle" font-size="12" font-weight="bold">Noire sèche : riche</text>
+                <circle cx="410" cy="110" r="42" fill="#0F172A"/>
+                <text x="410" y="185" fill="#0F172A" text-anchor="middle" font-size="12" font-weight="bold">Noire grasse : huile</text>
+                <text x="250" y="250" fill="#0F172A" text-anchor="middle" font-size="12" font-weight="bold">La couleur oriente, elle ne remplace pas les autres contrôles</text>
+              </svg>
+              <span class="svg-caption">FIG 10.3 — Les quatre aspects de la céramique (voir aussi le simulateur de l'onglet Carburation).</span>
+            </div>
+            <div class="tuto-step-details">
+              <p class="step-instruction">
+                1. <strong>Marron chocolat / café au lait</strong> : combustion correcte, ne changez rien.<br>2. <strong>Blanche, sèche, grisâtre</strong> : mélange <strong>pauvre</strong> ou prise d'air. Danger de serrage : cherchez la cause avant de rouler à fond (étape suivante).<br>3. <strong>Noire, sèche, suie mate</strong> : mélange <strong>riche</strong> (gicleur trop gros, filtre trop colmaté, starter).<br>4. <strong>Noire, grasse, huileuse</strong> : trop d'huile, ou mélange mal dosé ; vérifiez aussi l'étincelle.<br>5. Appuyez-vous sur la couleur de la <strong>céramique autour de l'électrode centrale</strong>, pas sur les dépôts du culot métallique.
+              </p>
+              <div class="step-box-alert">
+                <strong>⚠️ Bougie blanche :</strong>
+                ne persistez pas à rouler à fond pour « confirmer ». Passez à l'étape 4.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ÉTAPE 10.4 -->
+        <div class="tuto-step-card">
+          <div class="tuto-step-header">
+            <div class="step-title-wrap">
+              <span class="step-circle">4</span>
+              <div>
+                <h3>Chercher la cause avant de toucher au gicleur</h3>
+                <small class="text-muted">Du gratuit au coûteux</small>
+              </div>
+            </div>
+            <label class="step-validate-btn">
+              <input type="checkbox" data-tuto-task="lean-step-4">
+              <span>✓ Étape faite</span>
+            </label>
+          </div>
+          <div class="tuto-step-grid">
+            <div class="tuto-svg-wrap">
+              <svg viewBox="0 0 500 280">
+                <rect width="500" height="280" fill="#F8FAFC"/>
+                <rect x="60" y="30" width="380" height="36" rx="8" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+                <text x="250" y="54" fill="#0F172A" text-anchor="middle" font-size="13" font-weight="bold">1. Prise d'air (pipe, joints, spi)</text>
+                <rect x="60" y="76" width="380" height="36" rx="8" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+                <text x="250" y="100" fill="#0F172A" text-anchor="middle" font-size="13" font-weight="bold">2. Alimentation (robinet, filtre, durit, bouchon)</text>
+                <rect x="60" y="122" width="380" height="36" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+                <text x="250" y="146" fill="#0F172A" text-anchor="middle" font-size="13" font-weight="bold">3. Échappement et filtre à air modifiés</text>
+                <rect x="60" y="168" width="380" height="36" rx="8" fill="#FEE2E2" stroke="#DC2626" stroke-width="2"/>
+                <text x="250" y="192" fill="#0F172A" text-anchor="middle" font-size="13" font-weight="bold">4. Gicleur (en dernier)</text>
+              </svg>
+              <span class="svg-caption">FIG 10.4 — Ordre de contrôle d'une carburation pauvre.</span>
+            </div>
+            <div class="tuto-step-details">
+              <p class="step-instruction">
+                1. <strong>Prise d'air</strong> : moteur au ralenti, passez un pinceau imbibé d'essence autour de la pipe et des joints ; si le régime change, la fuite est trouvée (voir le diagnostic « Ralenti qui s'emballe »).<br>2. <strong>Alimentation</strong> : robinet bien ouvert, filtre à essence propre, durit non écrasée, bouchon de réservoir qui respire. Un manque d'essence à haut régime ressemble à un mélange pauvre.<br>3. <strong>Modifications</strong> : un pot raccourci ou percé et un filtre à air allégé appauvrissent le mélange ; ne retirez pas les grilles du filtre sans relire la bougie ensuite.<br>4. <strong>Gicleur en dernier</strong> : votre gicleur déclaré est dans la boîte 60–78 (68 est au milieu). Aucune valeur n'est universelle ❓ ; elle dépend de votre pot, de votre filtre et de l'altitude.
+              </p>
+              <div class="step-box-alert">
+                <strong>⚠️ Ne descendez jamais de plusieurs crans d'un coup :</strong>
+                un gicleur trop petit est la cause n°1 de serrage après modification.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ÉTAPE 10.5 -->
+        <div class="tuto-step-card">
+          <div class="tuto-step-header">
+            <div class="step-title-wrap">
+              <span class="step-circle">5</span>
+              <div>
+                <h3>Corriger par paliers et valider</h3>
+                <small class="text-muted">Un cran à la fois, une lecture à chaque fois</small>
+              </div>
+            </div>
+            <label class="step-validate-btn">
+              <input type="checkbox" data-tuto-task="lean-step-5">
+              <span>✓ Étape faite</span>
+            </label>
+          </div>
+          <div class="tuto-step-grid">
+            <div class="tuto-svg-wrap">
+              <svg viewBox="0 0 500 280">
+                <rect width="500" height="280" fill="#F8FAFC"/>
+                <rect x="60" y="60" width="380" height="50" rx="10" fill="#E2E8F0" stroke="#334155" stroke-width="2"/>
+                <text x="250" y="92" fill="#0F172A" text-anchor="middle" font-size="14" font-weight="bold">Un cran → un essai → une lecture de bougie</text>
+                <text x="250" y="170" fill="#991B1B" text-anchor="middle" font-size="13" font-weight="bold">Pauvre : monter d'un cran</text>
+                <text x="250" y="200" fill="#0F172A" text-anchor="middle" font-size="13" font-weight="bold">Riche : descendre d'un cran</text>
+                <text x="250" y="250" fill="#166534" text-anchor="middle" font-size="12" font-weight="bold">Noter chaque essai au carnet</text>
+              </svg>
+              <span class="svg-caption">FIG 10.5 — Boucle de réglage prudente.</span>
+            </div>
+            <div class="tuto-step-details">
+              <p class="step-instruction">
+                1. Si la cause est écartée et la bougie reste <strong>blanche</strong> : montez <strong>d'un seul cran</strong> de gicleur, puis refaites l'essai de l'étape 2.<br>2. Si la bougie est <strong>noire et sèche</strong> et que le moteur broute : descendez <strong>d'un seul cran</strong>, mais seulement après avoir écarté bougie abîmée, pot colmaté et embrayage qui patine (tutoriel 7).<br>3. Vérifiez le <strong>dosage du mélange</strong> sur la fiche de votre huile ; la RTM d'époque indique un dosage plus riche que les huiles modernes ⚠️ (le choix fera l'objet d'un tutoriel dédié).<br>4. Après chaque changement : essai court, lecture, notes. Visez une bougie marron chocolat sur un essai plein gaz en palier.<br>5. Notez le résultat final dans l'onglet Carnet (gicleur, mélange, bougie, date).
+              </p>
+              <div class="step-box-tip">
+                <strong>💡 Bon réflexe :</strong>
+                après tout démontage du carburateur ou du pot, refaites une lecture de bougie avant de rouler vite.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- ========================================== -->
@@ -2483,7 +3782,7 @@
           <!-- SLIDER POIDS GALETS (visible en mode auto uniquement) -->
           <div class="sim-slider-row" id="sim-galet-mass-row" style="display:none;">
             <div class="form-group">
-              <label for="sim-galet-mass">Poids des galets : <span id="sim-galet-mass-val" class="badge-value">5,5 g</span></label>
+              <label for="sim-galet-mass">Masse des galets / billes : <span id="sim-galet-mass-val" class="badge-value">5,5 g</span></label>
               <input type="range" id="sim-galet-mass" min="3.0" max="8.0" step="0.5" value="5.5">
               <div class="progress-indicator">
                 <span>3,0 g : Très léger (moto-kit)</span> ➔
@@ -2819,7 +4118,7 @@
         <span class="sub-heading">Recherche de Panne Pas-à-Pas</span>
         <h2>Arbre de Diagnostic & Dépannage Interactif</h2>
         <p>
-          Un comportement anormal sur votre 50V ? Cliquez sur une catégorie ou tapez un symptôme pour obtenir la cause exacte et la solution d'atelier immédiate.
+          Un comportement anormal sur votre 50V ? Cliquez sur une catégorie ou tapez un symptôme pour obtenir les causes probables et les vérifications à faire (hypothèses de départ, à confirmer sur votre machine).
         </p>
       </div>
 
@@ -2857,7 +4156,7 @@
           <button class="mecano-pill-btn" data-query="les ampoules et clignotants grillent en accélérant">⚡ Ampoules qui grillent</button>
           <button class="mecano-pill-btn" data-query="le ralenti reste très haut et s'emballe tout seul">📈 Ralenti qui s'emballe</button>
           <button class="mecano-pill-btn" data-query="cliquetis bruit de castagnettes au variateur">🔊 Cliquetis au variateur</button>
-          <button class="mecano-pill-btn" data-query="vitesse plafonne à 45 km/h avec vibrations">🐢 Plafonne à 45 km/h</button>
+          <button class="mecano-pill-btn" data-query="vitesse plafonne à 45 km/h avec vibrations">🐢 Mouline, n'atteint pas 40 km/h</button>
         </div>
 
         <!-- ZONE D'AFFICHAGE DU DIAGNOSTIC IA -->
@@ -2893,7 +4192,7 @@
             Condensateur à rupteurs d'origine fatigué. La feuille d'isolant interne se dilate sous la chaleur du moteur et met le circuit d'allumage à la masse.
           </div>
           <div class="symptom-remedy">
-            <strong>Remède Atelier :</strong> Remplacer impérativement le vieux condensateur par un condensateur électronique externe auto-cicatrisant (type Fluky) ou passer à l'allumage Moryama.
+            <strong>Remède Atelier :</strong> Remplacer le vieux condensateur par un neuf ; options commerciales possibles : condensateur électronique externe (type Fluky) ou allumage électronique (Moryama), à comparer avant d'acheter.
           </div>
         </div>
 
@@ -2906,7 +4205,7 @@
           <h4 class="symptom-title">Elle broute poignée à fond et fait un bruit de "4-temps" avec fumée bleue</h4>
           <div class="symptom-cause">
             <strong>Piste probable :</strong>
-            Gicleur Dell'Orto trop gros pour votre configuration (pas de chiffre universel : cela dépend de votre échappement, de votre variateur et de votre altitude). Le moteur AV7 sans clapets peut refouler l'onde gazeuse à travers le venturi, enrichissant le mélange. Votre gicleur actuel (68) est sur la fourchette haute de la boîte Polini pour un AV7 — un candidat plausible si ce symptôme apparaît.
+            Gicleur Dell'Orto trop gros pour votre configuration (pas de chiffre universel : cela dépend de votre échappement, de votre variateur et de votre altitude). Le moteur AV7 sans clapets peut refouler l'onde gazeuse à travers le venturi, enrichissant le mélange. Votre gicleur actuel (68) est au milieu de la boîte 60–78 : ce n'est ni un petit ni un gros calibre à lui seul ⚠️ ; il ne devient « trop gros » qu'en fonction de votre pot, du variateur et de la bougie, donc candidat à vérifier, pas à changer d'office.
           </div>
           <div class="symptom-remedy">
             <strong>Remède Atelier :</strong> Partez de votre 68 actuel et descendez d'un seul cran dans votre boîte Polini, puis relisez la couleur de la bougie après un essai routier avant de descendre davantage (protocole détaillé dans l'onglet Carburation). Nettoyez la calamine grasse de la bougie entre deux essais.
@@ -2935,13 +4234,13 @@
             <span class="symptom-badge badge-variation">Variation & Châssis</span>
             <span class="text-sm text-muted">Vitesse Max</span>
           </div>
-          <h4 class="symptom-title">Plafonne à 45 km/h en vibrant, le moteur mouline sans faire avancer</h4>
+          <h4 class="symptom-title">Le moteur mouline et la vitesse n'atteint pas ~40 km/h (vibrations)</h4>
           <div class="symptom-cause">
             <strong>Cause d'Alignement :</strong>
-            Silentblocs de culasse détériorés ou courroie usée (< 13 mm). Le moteur se met en travers lors du recul et coince la courroie à mi-joue.
+            Plafonner vers 44-45 km/h est <strong>normal</strong> (vitesse homologuée 44 km/h à 4 700 tr/min en 12×54, PDF du Motobécane Club de France ✅). Si la machine reste sous ~40 km/h avec un moteur qui mouline : courroie usée ou patinante, embrayage qui patine, variateur grippé. Le lien avec des silentblocs de culasse n'est pas sourcé ⚠️. La RTM précise qu'une courroie <strong>trop tendue</strong> absorbe de la puissance et fatigue les roulements ✅.
           </div>
           <div class="symptom-remedy">
-            <strong>Remède Atelier :</strong> Remplacer les deux bagues élastiques de culasse et vérifier que votre courroie Hutchinson crantée fait bien 14 mm de large.
+            <strong>Remède Atelier :</strong> Contrôler l'état et la tension de la courroie (ni trop lâche, ni trop tendue), l'état des garnitures d'embrayage et le coulissement de la joue mobile du variateur.
           </div>
         </div>
 
@@ -2989,7 +4288,7 @@
             Vieille cage à aiguilles de canon écrasée ou billes d'origine ayant pris du jeu dans leurs pistes martelées.
           </div>
           <div class="symptom-remedy">
-            <strong>Remède Atelier :</strong> Installer votre cage 3 galets autolubrifiante et la cage à aiguilles <strong>RSM 15x19x22.5</strong> neuve graissée au lithium.
+            <strong>Remède Atelier :</strong> Installer votre cage 3 galets autolubrifiante et la cage à aiguilles <strong>RSM 15x19x22.5</strong> neuve légèrement graissée (graisse haute température, type RTM).
           </div>
         </div>
 
@@ -3399,7 +4698,7 @@
           <p class="ref-card-desc">Roulement à aiguilles haute précision guidant la cloche Dimoby en rotation libre sur le canon de vilebrequin. Élimine le jeu axial et les bruits de ferraille au ralenti.</p>
 
           <div class="ref-advice-box">
-            🧴 Garnir généreusement les aiguilles de graisse haute température au lithium ou graphitée avant de l'insérer sur le canon propre.
+            🧴 Garnir les aiguilles d'un peu de graisse haute température (graisse RTM BP Energrease C3G ✅ ou équivalent à confirmer) avant de l'insérer sur le canon propre ; évitez la graisse graphitée et ne graissez pas près des garnitures.
           </div>
 
           <div class="ref-merchants-box">
@@ -4451,7 +5750,7 @@
           <li><strong>Écarté : le couple moteur chiffré de l'AV7</strong> (0,30 kgf·m à 3000 tr/min, puis une courbe détaillée par régime). Le document affirme s'appuyer sur « le certificat d'homologation des Mines et la RTM » — or la RTM du projet a été lue intégralement (36 pages, à deux reprises) et ne contient aucune courbe ni valeur de couple pour l'AV7. Cette attribution de source ne peut donc pas être vérifiée et semble inexacte. La décision du site reste inchangée : pas de courbe de couple chiffrée (voir plus bas).</li>
           <li><strong>Écarté : le rapport de variateur (R_var = 2,50 à 0,90)</strong> et le <strong>tableau de vitesses qui en découle</strong>. Cette plage correspond exactement à l'une des deux plages déjà écartées le 11/11 (documents IA contradictoires entre eux et avec le calcul du site basé sur « Le Vario MBK », qui donne 4,20 à 2,21) — la coïncidence exacte suggère une source commune plutôt qu'une confirmation indépendante.</li>
           <li><strong>Écarté : la circonférence de pneu « 2.25-17 » à 1,665 m</strong> calculée depuis une formule générique de pneu moto (hauteur de flanc estimée par ratio), qui ne s'applique pas forcément à la désignation d'origine en pouces de ce cyclomoteur. Reprend la valeur d'un document IA déjà signalé comme non concordant avec le 1,76 m utilisé sur le site (écart non résolu, voir plus bas).</li>
-          <li><strong>À nuancer : la suggestion de gicleur de démarrage 62 à 64</strong> pour le SHA 15/15. Elle ne contredit pas votre réglage actuel confirmé (gicleur 68) — le site note déjà que 68 est sur la fourchette haute pour un AV7 (onglet Diagnostic) — mais ce chiffre 62-64 n'est pas davantage sourcé que les précédents : à ne considérer que comme point de départ possible si vous testez un jour un gicleur plus petit, en relisant la bougie à chaque essai, pas comme une valeur à appliquer d'office.</li>
+          <li><strong>À nuancer : la suggestion de gicleur de démarrage 62 à 64</strong> pour le SHA 15/15. Elle ne contredit pas votre réglage actuel confirmé (gicleur 68) — le site note que 68 est au milieu de la boîte 60–78 (onglet Diagnostic) — mais ce chiffre 62-64 n'est pas davantage sourcé que les précédents : à ne considérer que comme point de départ possible si vous testez un jour un gicleur plus petit, en relisant la bougie à chaque essai, pas comme une valeur à appliquer d'office.</li>
         </ul>
         <div class="step-box-alert" style="margin-top: 8px;">
           <strong>⚠️ Avant de modifier gicleur ou avance à l'allumage :</strong> un mélange trop pauvre (gicleur trop petit) ou une avance mal réglée peuvent, dans les cas extrêmes, endommager un moteur 2-temps (serrage par manque de lubrification/surchauffe). Changez un seul paramètre à la fois, par petits pas, et vérifiez la couleur de la bougie après chaque essai avant d'aller plus loin.
@@ -4724,7 +6023,7 @@
               <input type="checkbox" data-task="task-3">
               <div class="task-content">
                 <strong>Remplacer la cage à aiguilles (15x19x22.5) RSM</strong>
-                <p>Nettoyer le canon au solvant, inspecter les pistes et garnir la cage neuve de graisse lithium haute température.</p>
+                <p>Nettoyer le canon au solvant, inspecter les pistes et garnir la cage neuve d'un peu de graisse haute température (type RTM).</p>
               </div>
             </label>
           </div>
@@ -5123,7 +6422,7 @@
         </div>
         <div class="memo-list-item">
           <span>Cage à Aiguilles Canon</span>
-          <strong>RSM 15x19x22.5 (Graisse lithium propre)</strong>
+          <strong>RSM 15x19x22.5 (graisse haute température propre, type RTM)</strong>
         </div>
         <div class="memo-list-item">
           <span>Courroie Transmission</span>
@@ -5131,7 +6430,7 @@
         </div>
         <div class="memo-list-item">
           <span>Carburation Dell'Orto SHA</span>
-          <strong id="memo-val-gicleur">Gicleur 68 (déclaré par vous sur le SHA 15 — plutôt sur la fourchette haute pour un AV7, surveillez la couleur de bougie)</strong>
+          <strong id="memo-val-gicleur">Gicleur 68 (déclaré par vous sur le SHA 15 — milieu de la boîte 60–78 ; surveillez la couleur de bougie)</strong>
         </div>
         <div class="memo-list-item">
           <span>Calage d'Allumage AV7</span>
@@ -5254,6 +6553,7 @@
 
   <!-- VUE IMPRIMABLE — EXPORT PDF UNIFIÉ (construite dynamiquement par app.js, visible uniquement à l'impression) -->
   <div id="print-export-view" class="print-export-view" aria-hidden="true"></div>
+  <div id="print-tuto-view" class="print-tuto-view" aria-hidden="true"></div>
 
   <!-- BOUTON RETOUR EN HAUT (UX-13) -->
   <button id="btn-scroll-top" class="btn-scroll-top" aria-label="Retour en haut">↑</button>
