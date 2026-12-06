@@ -140,7 +140,7 @@ document.addEventListener('DOMContentLoaded', () => {
     } else if (weight >= profileCenter + 0.3) {
       adviceText.textContent = `Réglage axé sur le couple bas et la vitesse de pointe sur le plat. Le moteur tourne à bas régime, très économique et feutré.`;
     } else {
-      adviceText.textContent = `LE "SWEET SPOT" AV7 : Compromis entre vivacité au feu rouge, maintien de la vitesse en faux-plat et allonge en pointe — pour votre transmission ${transmissionProfileLabel} déclarée dans le Profil Véhicule.`;
+      adviceText.textContent = `LE \"SWEET SPOT\" AV7 : Compromis entre vivacité au feu rouge, maintien de la vitesse en faux-plat et allonge en pointe — pour votre transmission ${transmissionProfileLabel} déclarée dans le Profil Véhicule.`;
     }
   }
 
@@ -161,11 +161,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const partDetails = {
     'canon': {
       title: 'Canon de Variateur (Arbre de transmission)',
-      desc: 'Pièce rectifiée montée sur le vilebrequin. Doit être exempte de rayures. Nettoyer méticuleusement avant repose. L\'écrou de joue fixe est à pas à gauche (desserrage dans le sens horaire) — couple de serrage non confirmé par mes sources, à défaut du manuel d\'atelier serrez fermement à la douille de 35 mm.'
+      desc: 'Pièce rectifiée montée sur le vilebrequin. Doit être exempte de rayures. Nettoyer méticuleusement avant repose. L\'écrou de joue fixe est à pas à gauche (desserrage dans le sens horaire) — la RTM ne donne aucun couple pour cet écrou (❓) : serrez fermement à la clé de 35 mm, sans rallonge, avec un frein-filet, et recontrôlez après les premiers kilomètres.'
     },
     'aiguilles': {
       title: 'Cage à Aiguilles RSM (15 x 19 x 22.5 mm)',
-      desc: 'Assure la rotation libre du tambour d\'embrayage au ralenti. À garnir de graisse lithium haute température lors du montage.'
+      desc: 'Assure la rotation libre du tambour d\'embrayage au ralenti. À garnir d\'un peu de graisse haute température lors du montage (type RTM : BP Energrease C3G, équivalent à confirmer), sans en mettre près des garnitures.'
     },
     'joue-fixe': {
       title: 'Joue Fixe de Variateur',
@@ -173,7 +173,7 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     'courroie': {
       title: 'Courroie Crantée Hutchinson (822 x 14 x 8 mm)',
-      desc: 'Largeur 14 mm calibrée. Au repos, elle descend au fond de la gorge. En pleine variation, elle doit affleurer le sommet extérieur des joues.'
+      desc: 'Largeur 14 mm calibrée. Au repos, elle descend au fond de la gorge. En pleine variation, elle doit affleurer le sommet extérieur des joues. Une courroie trop tendue absorbe de la puissance et fatigue les roulements (RTM).'
     },
     'joue-mobile': {
       title: 'Joue Mobile',
@@ -181,15 +181,15 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     'cage-galets': {
       title: 'Cage à 3 Galets Mobymatic (F.D.V. Bleus 12x15)',
-      desc: 'Remplace les 4 billes d\'origine. Montage impérativement À SEC (sans graisse classique). Poids recommandé : 5,5g par galet.'
+      desc: 'Remplace les 4 billes d\'origine. Règle retenue : variateur à galets = sans graisse (⚠️ consigne du fabricant à confirmer) ; variateur à billes = graissage RTM. Masse recommandée : 5,5 g par galet.'
     },
     'fermeture': {
       title: 'Coupelle d\'arrêt & Circlip de fermeture',
-      desc: 'Assure le maintien de la cage. Veillez à ce que le circlip soit bien encliqueté dans sa gorge (écoutez le "clic" franc !).'
+      desc: 'Assure le maintien de la cage. Veillez à ce que le circlip soit bien encliqueté dans sa gorge (écoutez le \"clic\" franc !).'
     },
     'cloche': {
       title: 'Tambour Dimoby & Masselottes Allégées 36g',
-      desc: 'Embrayage centrifuge d\'accroche moteur. Déglacer le tambour au papier grain 120 et toiler les garnitures 36g. Collage vers 3 000 tr/min.'
+      desc: 'Embrayage centrifuge d\'accroche moteur. Déglacer le tambour au papier grain 120 et toiler les garnitures 36g. Collage plus haut en régime qu\'avec les masselottes d\'origine (valeur non confirmée par la RTM ⚠️).'
     }
   };
 
@@ -243,7 +243,7 @@ document.addEventListener('DOMContentLoaded', () => {
       badgeClass: 'status-warning',
       borderStyle: '#F59E0B',
       title: 'Mélange Trop Riche (Suie Noire Mate)',
-      text: 'Excès de carburant. Le moteur broute à haut régime, a des ratés ("effet 4 temps") et manque de pointe.',
+      text: 'Excès de carburant. Le moteur broute à haut régime, a des ratés (\"effet 4 temps\") et manque de pointe.',
       action: 'Descendez d\'UN SEUL cran de gicleur par rapport à celui actuellement monté, puis refaites un essai avant de descendre davantage. Vérifiez aussi la propreté des grilles du filtre à air.'
     },
     'noire-grasse': {
@@ -411,7 +411,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const btnPrint = document.getElementById('btn-print');
   if (btnPrint) {
     btnPrint.addEventListener('click', () => {
-      document.body.classList.remove('print-mode-memo');
+      document.body.classList.remove('print-mode-memo', 'print-mode-tuto', 'print-mode-export');
       window.print();
       showToast('Fiche d\'établi envoyée à l\'impression.');
     });
@@ -428,6 +428,180 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('afterprint', () => {
     document.body.classList.remove('print-mode-memo');
   });
+
+  /* -----------------------------------------------------------------
+   * 6b. FICHE A4 « PAS-À-PAS » (impression d'un tutoriel)
+   * Générique : lit le panneau .tutorial-panel actif (vue d'ensemble +
+   * .tuto-step-card) et construit une fiche A4 dans #print-tuto-view.
+   * Aucun code propre à un tutoriel : tout nouveau tutoriel qui suit la
+   * même structure HTML est imprimable sans modification.
+   * ----------------------------------------------------------------- */
+  const btnPrintTuto = document.getElementById('btn-print-tuto');
+  const printTutoView = document.getElementById('print-tuto-view');
+  let printTutoStyleEl = null;
+
+  function ptEsc(str) {
+    return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  // Texte brut sans pictogramme de tête (⏱️, 🔧…) ni boutons internes (Fiche ↗)
+  function ptPlain(el) {
+    const c = el.cloneNode(true);
+    c.querySelectorAll('button, .ref-jump-pill').forEach(n => n.remove());
+    return ptTidy(c.textContent);
+  }
+  // Espaces en trop (ex. « 5235 ) » après retrait d'un bouton interne)
+  function ptTidy(t) {
+    return t.replace(/\s+/g, ' ').replace(/\s+([)\].,;])/g, '$1').trim();
+  }
+  function ptStripLeadEmoji(txt) {
+    return txt.replace(/^[\s\p{Extended_Pictographic}️‍]+/u, '').trim();
+  }
+
+  // HTML d'un encadré (alerte / astuce) : sans boutons, sans pictogramme de tête
+  // (le pictogramme est dessiné par le CSS pour rester net à l'impression).
+  function ptBoxHtml(el) {
+    const c = el.cloneNode(true);
+    c.querySelectorAll('button, .ref-jump-pill').forEach(n => n.remove());
+    const first = c.querySelector('strong');
+    if (first && c.firstElementChild === first) {
+      first.textContent = ptStripLeadEmoji(first.textContent);
+    }
+    return ptTidy(c.innerHTML);
+  }
+
+  // Découpe « 1. … <br>2. … » en actions numérotées (le numéro du texte est conservé)
+  function ptActionsHtml(instrEl) {
+    const c = instrEl.cloneNode(true);
+    c.querySelectorAll('button, .ref-jump-pill').forEach(n => n.remove());
+    const parts = c.innerHTML.split(/<br\s*\/?>/i).map(ptTidy).filter(Boolean);
+    return parts.map(part => {
+      const m = part.match(/^(\d+)\s*[.)]\s*(.*)$/s);
+      if (m) {
+        return '<li class="pt-act"><span class="pt-act-n">' + m[1] + '</span><span class="pt-act-t">' + m[2] + '</span></li>';
+      }
+      return '<li class="pt-act pt-act-plain"><span class="pt-act-t">' + part + '</span></li>';
+    }).join('');
+  }
+
+  // Schéma : copie du SVG du site, couleurs figées (le thème sombre du site
+  // recolore les <svg> par des règles !important : on les neutralise en
+  // posant les couleurs d'origine en style inline !important).
+  function ptFigureSvg(svg) {
+    const clone = svg.cloneNode(true);
+    clone.removeAttribute('width');
+    clone.removeAttribute('height');
+    clone.setAttribute('focusable', 'false');
+    clone.setAttribute('aria-hidden', 'true');
+    clone.querySelectorAll('[fill], [stroke]').forEach(n => {
+      const f = n.getAttribute('fill');
+      const st = n.getAttribute('stroke');
+      if (f) n.style.setProperty('fill', f, 'important');
+      if (st) n.style.setProperty('stroke', st, 'important');
+    });
+    return clone.outerHTML;
+  }
+
+  function buildPrintTutoView(panel) {
+    if (!printTutoView || !panel) return false;
+    const ov = panel.querySelector('.tuto-overview-card');
+    const steps = Array.from(panel.querySelectorAll('.tuto-step-card'));
+    if (!ov || !steps.length) return false;
+
+    const kicker = ov.querySelector('.sub-heading');
+    const titleEl = ov.querySelector('.tuto-overview-title');
+    const title = titleEl ? ptPlain(titleEl) : 'Tutoriel';
+    const badges = Array.from(ov.querySelectorAll('.meta-badge')).map(b => ptStripLeadEmoji(ptPlain(b)));
+    const tools = Array.from(ov.querySelectorAll('.tool-tag')).map(t => ptPlain(t));
+    const ovAlerts = Array.from(ov.querySelectorAll('.step-box-alert')).map(ptBoxHtml);
+    const today = new Date().toLocaleDateString('fr-FR');
+
+    let h = '<article class="pt-doc">';
+    h += '<header class="pt-head"><div class="pt-head-main">';
+    if (kicker) h += '<p class="pt-kicker">' + ptEsc(ptPlain(kicker)) + '</p>';
+    h += '<h1 class="pt-title">' + ptEsc(title) + '</h1>';
+    h += '</div><div class="pt-writein" aria-hidden="true">';
+    h += '<div class="pt-wi"><span>Date</span><i></i></div>';
+    h += '<div class="pt-wi"><span>Kilométrage</span><i></i></div>';
+    h += '</div></header>';
+
+    if (badges.length) {
+      h += '<ul class="pt-badges">' + badges.map(b => '<li>' + ptEsc(b) + '</li>').join('') + '</ul>';
+    }
+    if (tools.length) {
+      h += '<section class="pt-tools"><h2 class="pt-h2">À préparer avant de commencer</h2><ul class="pt-tools-grid">';
+      h += tools.map(t => '<li><span class="pt-box"></span><span>' + ptEsc(t) + '</span></li>').join('');
+      h += '</ul></section>';
+    }
+    ovAlerts.forEach(a => { h += '<div class="pt-alert pt-alert-band">' + a + '</div>'; });
+
+    steps.forEach((card, i) => {
+      const num = card.querySelector('.step-circle');
+      const h3 = card.querySelector('h3');
+      const sub = card.querySelector('.tuto-step-header small');
+      const svg = card.querySelector('.tuto-svg-wrap svg');
+      const cap = card.querySelector('.svg-caption');
+      const instr = card.querySelector('.step-instruction');
+      const alerts = Array.from(card.querySelectorAll('.tuto-step-details .step-box-alert')).map(ptBoxHtml);
+      const tips = Array.from(card.querySelectorAll('.tuto-step-details .step-box-tip')).map(ptBoxHtml);
+      const cb = card.querySelector('input[data-tuto-task]');
+      const done = !!(cb && cb.checked);
+
+      h += '<section class="pt-step">';
+      h += '<div class="pt-fig-cell">';
+      if (svg) h += '<figure class="pt-fig">' + ptFigureSvg(svg) + (cap ? '<figcaption>' + ptEsc(ptPlain(cap)) + '</figcaption>' : '') + '</figure>';
+      alerts.forEach(a => { h += '<div class="pt-alert">' + a + '</div>'; });
+      tips.forEach(t => { h += '<div class="pt-tip">' + t + '</div>'; });
+      h += '</div>';
+      h += '<div class="pt-body">';
+      h += '<div class="pt-step-head"><span class="pt-step-n">' + ptEsc(num ? ptPlain(num) : String(i + 1)) + '</span><div>';
+      h += '<h2 class="pt-step-title">' + ptEsc(h3 ? ptPlain(h3) : 'Étape ' + (i + 1)) + '</h2>';
+      if (sub) h += '<p class="pt-step-sub">' + ptEsc(ptPlain(sub)) + '</p>';
+      h += '</div></div>';
+      if (instr) h += '<ol class="pt-acts">' + ptActionsHtml(instr) + '</ol>';
+      h += '<p class="pt-check"><span class="pt-box' + (done ? ' pt-box-on' : '') + '"></span> Étape faite</p>';
+      h += '</div></section>';
+    });
+
+    h += '<footer class="pt-foot"><p><strong>Repères :</strong> ✅ confirmé par une source citée sur le site · ⚠️ danger ou risque de casse · ❓ non confirmé, ne jamais inventer une valeur.</p>';
+    h += '<p>Guide Motobécane 50 VLC (moteur AV7) — fiche imprimée le ' + ptEsc(today) + '.</p></footer>';
+    h += '</article>';
+
+    printTutoView.innerHTML = h;
+
+    // En-tête/pied de page répétés sur chaque page (navigateurs qui gèrent les
+    // boîtes de marge @page ; ignoré ailleurs, sans conséquence).
+    if (printTutoStyleEl) printTutoStyleEl.remove();
+    printTutoStyleEl = document.createElement('style');
+    const cssStr = (t) => '"' + String(t).replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\n/g, ' ') + '"';
+    printTutoStyleEl.textContent =
+      '@page tuto { @bottom-left { content: ' + cssStr(title) + '; font: 7.5pt sans-serif; color: #4B5A66; } ' +
+      '@bottom-right { content: "Page " counter(page) " / " counter(pages); font: 7.5pt sans-serif; color: #4B5A66; } }';
+    document.head.appendChild(printTutoStyleEl);
+    return true;
+  }
+
+  function cleanupPrintTuto() {
+    document.body.classList.remove('print-mode-tuto');
+    if (printTutoView) printTutoView.innerHTML = '';
+    if (printTutoStyleEl) { printTutoStyleEl.remove(); printTutoStyleEl = null; }
+  }
+
+  if (btnPrintTuto) {
+    btnPrintTuto.addEventListener('click', () => {
+      const panel = document.querySelector('.tutorial-panel.active');
+      if (!buildPrintTutoView(panel)) {
+        showToast('Aucun tutoriel à imprimer.', { type: 'info' });
+        return;
+      }
+      document.body.classList.remove('print-mode-memo', 'print-mode-export');
+      document.body.classList.add('print-mode-tuto');
+      // Laisse le navigateur appliquer le style avant d'ouvrir l'aperçu
+      // (même délai que l'export PDF).
+      window.setTimeout(() => window.print(), 50);
+    });
+  }
+  window.addEventListener('afterprint', cleanupPrintTuto);
 
   /* -----------------------------------------------------------------
    * 7. MODE ÉTABLI (THÈME SOMBRE HAUTE VISIBILITÉ)
@@ -511,7 +685,7 @@ document.addEventListener('DOMContentLoaded', () => {
           { keywords: ['zener', 'clignotant', 'moryama', 'bobine', 'faisceau', 'masse', 'phare', 'ampoule', 'centrale', 'electricite'], tab: 'tab-electricite' },
           { keywords: ['panne', 'diagnostic', 'broute', '4 temps', '10 minutes', 'cale', 'castagnette', 'emballe', 'fumee'], tab: 'tab-diagnostic' },
           { keywords: ['mine', 'mines', 'ants', 'pantin', 'pv', 'carte grise', 'homologation', 'chassis', 'reference'], tab: 'tab-archives' },
-          { keywords: ['tuto', 'tutoriel', 'arrache', 'pot', 'tromblon', 'squish', 'rabotage', 'marbre'], tab: 'tab-tutos' },
+          { keywords: ['tuto', 'tutoriel', 'arrache', 'pot', 'tromblon', 'squish', 'rabotage', 'marbre', 'decalaminage', 'calamine', 'frein', 'freins', 'garniture', 'cable'], tab: 'tab-tutos' },
           { keywords: ['galet', 'bille', 'dimoby', 'vario', 'variateur', 'joue'], tab: 'tab-variateur' },
           { keywords: ['gicleur', 'polini', 'sha', 'carbu', 'carburateur', 'dellorto'], tab: 'tab-carburation' },
           { keywords: ['melange', 'huile', 'essence', 'plein', 'bidon', 'sp98', 'synthese', 'dosette', 'beaker', '5.2', '5,2'], tab: 'tab-melangeur' },
@@ -1155,14 +1329,14 @@ document.addEventListener('DOMContentLoaded', () => {
       const ratio = (p.couronne / p.pignon).toFixed(2).replace('.', ',');
       const memoText = `--- FICHE MÉMO MOTOBÉCANE 50 VLC (AV7) ---
 • Transmission : Pignon ${p.pignon} dents / Couronne ${p.couronne} dents (Rapport ${ratio})
-• Variateur : ${p.variateur} (cible ${formatDecimal(p.galetsMin)} à ${formatDecimal(p.galetsMax)} g, montage à sec)
+• Variateur : ${p.variateur} (cible ${formatDecimal(p.galetsMin)} à ${formatDecimal(p.galetsMax)} g ; galets = sans graisse ⚠️ à confirmer, billes = graissage RTM)
 • Embrayage : Masselottes ${p.masselottes} g
-• Cage de guidage : RSM 15x19x22.5 graissée au lithium
+• Cage de guidage : RSM 15x19x22.5, un peu de graisse haute température (type RTM)
 • Courroie : Hutchinson Crantée 822x14x8 mm
 • Carburation : Dell'Orto SHA, gicleur ${p.gicleur} (déclaré par vous — surveillez la bougie après tout changement)
 • Allumage AV7 : débutez à 1,8 mm avant PMH (2 mm = valeur RTM d'origine, ajustez 1,7-2 mm selon comportement), écartement rupteurs 0,35 mm
 • Mélange 2T : dosage selon fiche du fabricant (3% en rodage) + SP98
-• Pneus : pression à vérifier sur le flanc du pneu monté
+• Pneus : pression RTM avant 1,5-1,6 / arrière 1,85 (à vérifier sur le flanc du pneu monté)
 -------------------------------------------`;
 
       navigator.clipboard.writeText(memoText).then(() => {
@@ -1264,7 +1438,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const elGicleur = document.getElementById('memo-val-gicleur');
     const ratio = (profile.couronne / profile.pignon).toFixed(2).replace('.', ',');
     if (elTransmission) elTransmission.textContent = `${profile.pignon} x ${profile.couronne} dents (Rapport ${ratio})`;
-    if (elVariateur) elVariateur.textContent = `${profile.variateur} — cible ${formatDecimal(profile.galetsMin)} à ${formatDecimal(profile.galetsMax)} g (MONTAGE À SEC)`;
+    if (elVariateur) elVariateur.textContent = `${profile.variateur} — cible ${formatDecimal(profile.galetsMin)} à ${formatDecimal(profile.galetsMax)} g (galets : sans graisse ⚠️ à confirmer)`;
     if (elEmbrayage) elEmbrayage.textContent = `Masselottes ${profile.masselottes}g (Accroche selon réglage d'origine)`;
     if (elGicleur) elGicleur.textContent = `Gicleur ${profile.gicleur} (déclaré par vous sur le SHA 15 — relevez la bougie si vous changez de cran)`;
   }
@@ -1406,7 +1580,7 @@ document.addEventListener('DOMContentLoaded', () => {
       scoreBadgeClass: '',
       cause: 'L\'isolant interne du vieux condensateur d\'origine NOVI se dilate sous l\'effet de la chaleur du cylindre. Il perd sa capacité diélectrique et met brutalement l\'allumage à la masse. Une fois le moteur refroidi (10 à 15 minutes), l\'étincelle réapparaît mystérieusement.',
       test30s: 'Dès que le moteur s\'arrête net, démontez la bougie, posez son culot métallique contre les ailettes de la culasse et donnez un coup de pédale : AUCUNE étincelle ne jaillit. Attendez 10 minutes que le cylindre tiédisse : l\'étincelle bleue revient aussitôt.',
-      solution: 'Remplacer impérativement le condensateur par un modèle électronique externe auto-cicatrisant (type Fluky) ou moderniser avec l\'allumage Moryama 12V.',
+      solution: 'Remplacer le condensateur par un neuf ; options commerciales possibles : condensateur électronique externe (type Fluky) ou allumage électronique 12V (Moryama), à comparer avant d\'acheter.',
       actionTab: 'tab-sleeper',
       actionText: 'Voir la solution Allumage Électronique Furtif'
     },
@@ -1415,20 +1589,20 @@ document.addEventListener('DOMContentLoaded', () => {
       keywords: ['broute', '4 temps', 'quatre temps', 'engorge', 'trop riche', 'fume bleu', 'plein gaz', 'a fond', 'poignee a fond', 'poignee essoree', 'gicleur trop', 'ratatouille', 'regule', 'fume'],
       title: 'Engorgement Carburation / « Effet 4-Temps » à Plein Régime',
       scoreBadgeClass: '',
-      cause: 'Piste probable : gicleur principal Dell\'Orto trop gros pour votre configuration. Vous avez déclaré un gicleur {{GICLEUR}}, à comparer à la fourchette Polini (60-78) pour un AV7 sans clapets — c\'est un candidat plausible si vous observez ces symptômes. Le mélange trop riche noie le moteur à pleine ouverture.',
-      test30s: 'Roulez poignée essorée à fond en palier : si le moteur refuse de prendre ses tours en faisant un bruit saccadé de "4-temps" avec fumée bleue, mais reprend un peu de vitesse dès que vous relâchez légèrement l\'accélérateur, le gicleur est probablement trop gros.',
+      cause: 'Piste probable : gicleur principal Dell\'Orto trop gros pour votre configuration. Vous avez déclaré un gicleur {{GICLEUR}}, à situer dans la boîte Polini (60-78) : il ne devient « trop gros » qu\'en fonction de votre pot, de votre variateur et de la bougie. Une bougie dont la borne est détachée, un pot bouché ou un embrayage qui patine donnent un symptôme voisin : vérifiez-les d\'abord (voir le tutoriel « Elle broute à haut régime »).',
+      test30s: 'Roulez poignée essorée à fond en palier : si le moteur refuse de prendre ses tours en faisant un bruit saccadé de \"4-temps\" avec fumée bleue, mais reprend un peu de vitesse dès que vous relâchez légèrement l\'accélérateur, le gicleur est peut-être trop gros (hypothèse à confirmer par la lecture de bougie).',
       solution: 'Ne sautez pas de cran : partez de votre gicleur {{GICLEUR}} actuel et descendez d\'UN SEUL cran à la fois en relisant la bougie à chaque essai (voir le protocole détaillé dans l\'onglet Carburation). Un gicleur trop petit appauvrit le mélange et peut serrer le moteur : n\'allez jamais trop bas sans vérifier la bougie.',
-      actionTab: 'tab-carburation',
-      actionText: 'Voir le protocole de réglage prudent du gicleur'
+      actionTab: 'tab-tutos',
+      actionText: 'Voir le tutoriel de diagnostic « Elle broute à haut régime »'
     },
     {
       id: 'trou-demarrage',
       keywords: ['trou', 'demarrage', 'feu rouge', 'pedaler', 'part pas', 'mollasson', 'lente au demarrage', 'mou au depart', 'decollage', 'patine pas', 'au depart'],
       title: 'Trou au Démarrage & Départ Poussif au Feu Rouge',
       scoreBadgeClass: '',
-      cause: 'Les masselottes de première friction d\'origine sont trop lourdes (~45g) et collent dès 2 100 tr/min. À ce régime trop bas, le moteur AV7 n\'a pas encore de couple d\'admission et s\'effondre sous le poids de la mobylette.',
-      test30s: 'À l\'arrêt sur sol plat, ouvrez les gaz en grand d\'un coup sans pédaler : si le moteur s\'assied immédiatement dans un son étouffé avant de prendre laborieusement ses tours au bout de 15 mètres, l\'embrayage colle beaucoup trop tôt.',
-      solution: 'Monter vos masselottes Transval 36g neuves. Elles repoussent l\'accroche à 3 000 tr/min : le moteur est déjà dans sa zone de puissance quand la roue est entraînée.',
+      cause: 'Hypothèse : les masselottes d\'embrayage d\'origine (poids ~45 g, valeur non confirmée par la RTM) collent trop tôt en régime (estimation ~2 100 tr/min). À ce régime bas, le moteur AV7 peut ne pas avoir assez de couple pour entraîner la mobylette.',
+      test30s: 'À l\'arrêt sur sol plat, ouvrez les gaz en grand d\'un coup sans pédaler : si le moteur s\'assied immédiatement dans un son étouffé avant de prendre laborieusement ses tours au bout de 15 mètres, l\'embrayage colle peut-être trop tôt.',
+      solution: 'Option : masselottes Transval 36g, qui engagent plus haut en régime (valeur non mesurée ⚠️). Attention : plus légères, elles peuvent aussi patiner à pleine charge. Voir le tutoriel Embrayage, y compris le remontage et le test d\'accroche.',
       actionTab: 'tab-tutos',
       actionText: 'Voir le tutoriel de pose des masselottes 36g'
     },
@@ -1461,20 +1635,20 @@ document.addEventListener('DOMContentLoaded', () => {
       scoreBadgeClass: '',
       cause: 'La cage à aiguilles intérieure du canon de variateur (15x19x22.5) a ses rouleaux usés ou aplatis. Au ralenti au feu rouge, le tambour d\'embrayage prend du jeu radial et bat contre le canon métallique.',
       test30s: 'Moteur éteint, saisissez le tambour d\'embrayage à deux mains et secouez-le de haut en bas : vous constaterez un jeu radial perceptible d\'un demi-millimètre avec un claquement métallique.',
-      solution: 'Monter votre cage à aiguilles RSM (réf 14712RSM) neuve garnie de graisse lithium. Les 3 galets élimineront aussi le tintement des 4 billes d\'origine.',
+      solution: 'Monter votre cage à aiguilles RSM (réf 14712RSM) neuve légèrement graissée (graisse haute température, type RTM). Les 3 galets élimineront aussi le tintement des 4 billes d\'origine.',
       actionTab: 'tab-tutos',
       actionText: 'Voir le tutoriel de pose de la cage à aiguilles'
     },
     {
       id: 'plafonne-vibrations',
       keywords: ['plafonne', '45 km', 'vibre', 'vibrations', 'avance pas', 'mouline', 'silentbloc', 'en travers', 'vitesse max', 'ne depasse pas', 'hurle'],
-      title: 'Plafonnement à 45 km/h & Fortes Vibrations Châssis',
+      title: 'Moteur qui Mouline & Vitesse Insuffisante (sous ~40 km/h)',
       scoreBadgeClass: '',
-      cause: 'Silentblocs de culasse craquelés ou courroie usée (< 13 mm de large). Lorsque le moteur recule sous l\'effet du variateur, il se met en diagonale : la courroie s\'use de biais sur les joues et ne peut plus monter au sommet.',
-      test30s: 'Moteur coupé, prenez la culasse à la main et tirez-la latéralement de gauche à droite : si le bloc bouge de plus de 2 mm dans son support de cadre, les silentblocs élastiques sont morts.',
-      solution: 'Remplacer les 2 silentblocs de culasse et vérifier que votre courroie Hutchinson crantée neuve mesure bien 14 mm de large.',
+      cause: 'Plafonner vers 44-45 km/h est normal (vitesse homologuée 44 km/h à 4 700 tr/min en 12×54, PDF du Motobécane Club de France). Si la machine reste sous ~40 km/h avec un moteur qui mouline : courroie usée ou patinante, embrayage qui patine, variateur dont la joue mobile ne coulisse pas. La RTM précise qu\'une courroie trop tendue absorbe de la puissance et fatigue les roulements. Un lien avec des silentblocs de culasse n\'est pas sourcé.',
+      test30s: 'Roue arrière levée, accélérez progressivement : si le régime monte mais que la roue ne suit pas, l\'embrayage ou la courroie patine. Passez un chiffon sur les flancs de la courroie : noir et huileux = joues contaminées.',
+      solution: 'Contrôler l\'état et la tension de la courroie (ni trop lâche, ni trop tendue), l\'état des garnitures d\'embrayage et le coulissement de la joue mobile du variateur.',
       actionTab: 'tab-embrayage',
-      actionText: 'Voir les vérifications Silentblocs & Courroie'
+      actionText: 'Voir les vérifications Courroie & Embrayage'
     },
     {
       id: 'clignotants-fixes',
@@ -1494,9 +1668,9 @@ document.addEventListener('DOMContentLoaded', () => {
       scoreBadgeClass: '',
       cause: 'Graisse liquide projetée sur les flancs de la courroie (souvent suite à un graissage excessif du variateur) ou ressorts moteur détendus ne maintenant pas assez la contre-pression.',
       test30s: 'Passez un chiffon blanc propre sur les flancs intérieurs en biseau de votre courroie : si le chiffon ressort noir et huileux, vos joues de variateur sont contaminées.',
-      solution: 'Dégraisser intégralement les joues du variateur et de la poulie au nettoyant frein. Rappel : la joue à galets se monte STRICTEMENT À SEC ! Poser vos ressorts moteur zingués neufs.',
+      solution: 'Dégraisser intégralement les joues du variateur et de la poulie au nettoyant frein. Rappel : un variateur à galets se monte sans graisse (⚠️ consigne du fabricant à confirmer). Poser vos ressorts moteur zingués neufs si besoin.',
       actionTab: 'tab-variateur',
-      actionText: 'Voir les consignes de montage à sec du variateur'
+      actionText: 'Voir les consignes de montage du variateur'
     }
   ];
 
@@ -1595,7 +1769,7 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
 
           <div style="font-size: 0.86rem; color: var(--text-main); margin-bottom: 10px;">
-            <strong style="color: #16A34A; text-transform: uppercase; font-size: 0.78rem; display: block;">Remède d'Atelier Immédiat :</strong>
+            <strong style="color: #16A34A; text-transform: uppercase; font-size: 0.78rem; display: block;">Piste de solution (à confirmer) :</strong>
             ${item.solution.replace(/\{\{GICLEUR\}\}/g, currentProfile.gicleur)}
           </div>
 
@@ -2658,7 +2832,12 @@ document.addEventListener('DOMContentLoaded', () => {
   if (btnExportPdf) {
     btnExportPdf.addEventListener('click', () => {
       buildPrintExportView();
+      document.body.classList.remove('print-mode-memo', 'print-mode-tuto');
+      document.body.classList.add('print-mode-export');
       window.setTimeout(() => window.print(), 50);
+    });
+    window.addEventListener('afterprint', () => {
+      document.body.classList.remove('print-mode-export');
     });
   }
 
