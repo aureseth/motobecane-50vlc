@@ -3423,10 +3423,6 @@ body.theme-dark .mines-spec-box {
     font-size: 0.76rem;
   }
 
-  #btn-print {
-    display: none; /* Impression masquée sur smartphone */
-  }
-
   .spark-plug-selector,
   .oil-ratio-selector {
     grid-template-columns: 1fr;
@@ -4418,8 +4414,7 @@ body.theme-dark .mines-spec-box {
   }
 
   /* Boutons header-actions */
-  .btn-memo-export,
-  #btn-print {
+  .btn-memo-export {
     font-size: 0.75rem;
     padding: 5px 10px;
   }
@@ -5581,14 +5576,50 @@ body.theme-dark { --link-color: #7DD3FC; }
 .tuto-print-bar {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   flex-wrap: wrap;
-  gap: 8px 14px;
-  margin: 0 0 16px;
+  gap: 12px 20px;
+  margin: 0 0 20px;
+  padding: 16px 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-left: 5px solid var(--primary-orange);
+  border-radius: 12px;
+}
+.tuto-print-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1 1 280px;
+  min-width: 0;
+}
+.tuto-print-title {
+  font-size: 1.05rem;
+  overflow-wrap: anywhere;
 }
 .tuto-print-hint {
-  font-size: 0.82rem;
+  font-size: 0.85rem;
   color: var(--text-muted);
   min-width: 0;
+}
+.btn-print-tuto {
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 12px 22px;
+  white-space: nowrap;
+}
+.tuto-print-end {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  margin-top: 24px;
+  padding: 16px 20px;
+  border: 1px dashed var(--primary-orange);
+  border-radius: 12px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
 }
 
 .print-tuto-view { display: none; }
@@ -5906,5 +5937,5 @@ body.theme-dark { --link-color: #7DD3FC; }
 }
 
 @media (max-width: 600px) {
-  .tuto-print-bar .btn { width: 100%; justify-content: center; }
+  .btn-print-tuto { width: 100%; justify-content: center; white-space: normal; }
 }

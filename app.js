@@ -369,6 +369,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!found) return;
     tutoPills.forEach(b => b.classList.toggle('active', b.getAttribute('data-tuto') === id));
     store.set(TUTO_ACTIVE_KEY, id);
+    const nameEl = document.getElementById('tuto-print-name');
+    const titleEl = document.querySelector('#' + id + ' .tuto-overview-title');
+    if (nameEl) nameEl.textContent = titleEl ? 'Fiche A4 : ' + titleEl.textContent.trim() : 'Fiche A4 à imprimer';
   }
 
   tutoPills.forEach(btn => {
@@ -407,16 +410,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* -----------------------------------------------------------------
    * 6. IMPRESSION DE LA FICHE D'ÉTABLI
+   * (le bouton générique « Imprimer » a été retiré le 06/12 : doublon de Ctrl+P ;
+   * l'impression utile = « Imprimer la fiche A4 de ce tutoriel », section 6b)
    * ----------------------------------------------------------------- */
-  const btnPrint = document.getElementById('btn-print');
-  if (btnPrint) {
-    btnPrint.addEventListener('click', () => {
-      document.body.classList.remove('print-mode-memo', 'print-mode-tuto', 'print-mode-export');
-      window.print();
-      showToast('Fiche d\'établi envoyée à l\'impression.');
-    });
-  }
-
   // Illustration de l'onglet Archives : réutilise l'image de la bannière
   // « Première visite » pour ne pas dupliquer ~20 Ko de données base64.
   (function () {
@@ -587,20 +583,36 @@ document.addEventListener('DOMContentLoaded', () => {
     if (printTutoStyleEl) { printTutoStyleEl.remove(); printTutoStyleEl = null; }
   }
 
-  if (btnPrintTuto) {
-    btnPrintTuto.addEventListener('click', () => {
-      const panel = document.querySelector('.tutorial-panel.active');
-      if (!buildPrintTutoView(panel)) {
-        showToast('Aucun tutoriel à imprimer.', { type: 'info' });
-        return;
-      }
-      document.body.classList.remove('print-mode-memo', 'print-mode-export');
-      document.body.classList.add('print-mode-tuto');
-      // Laisse le navigateur appliquer le style avant d'ouvrir l'aperçu
-      // (même délai que l'export PDF).
-      window.setTimeout(() => window.print(), 50);
-    });
+  function printActiveTuto() {
+    const panel = document.querySelector('.tutorial-panel.active');
+    if (!buildPrintTutoView(panel)) {
+      showToast('Aucun tutoriel à imprimer.', { type: 'info' });
+      return;
+    }
+    document.body.classList.remove('print-mode-memo', 'print-mode-export');
+    document.body.classList.add('print-mode-tuto');
+    // Laisse le navigateur appliquer le style avant d'ouvrir l'aperçu
+    // (même délai que l'export PDF).
+    window.setTimeout(() => window.print(), 50);
   }
+  if (btnPrintTuto) btnPrintTuto.addEventListener('click', printActiveTuto);
+
+  // Deuxième bouton en bas de chaque tutoriel (générique : ajouté par JS, rien à
+  // recopier dans index.html quand un tutoriel est ajouté).
+  document.querySelectorAll('.tutorial-panel').forEach((panel) => {
+    if (panel.querySelector('.tuto-print-end')) return;
+    const end = document.createElement('div');
+    end.className = 'tuto-print-end';
+    end.innerHTML = '<span>Tutoriel terminé ? Gardez la fiche papier pour l\'atelier ou pour le carnet.</span>' +
+      '<button type="button" class="btn btn-primary btn-print-tuto"><span aria-hidden="true">🖨️</span> Imprimer la fiche A4 de ce tutoriel</button>';
+    end.querySelector('button').addEventListener('click', printActiveTuto);
+    panel.appendChild(end);
+  });
+  // Titre de la carte d'impression : tutoriel affiché au chargement
+  (function () {
+    const cur = document.querySelector('.tutorial-panel.active');
+    if (cur) showTutorial(cur.id);
+  })();
   window.addEventListener('afterprint', cleanupPrintTuto);
 
   /* -----------------------------------------------------------------
