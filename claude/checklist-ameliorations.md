@@ -18,6 +18,7 @@ Liste initiale du 7 novembre 2026, remise à jour le 11 décembre 2026.
 
 - [x] (3e lot) Animations des gestes : bouton « ▶ Voir le geste » sous 48 schémas (rotation dans le bon sens pour ce qui se visse/dévisse, pièce qui sort ou se pose, étapes qui s'allument dans l'ordre, cadre « Après » qui apparaît). Jouées au clic seulement ; statiques à l'impression et si l'appareil demande moins d'animations. `CACHE_VERSION` → `v30`.
 ## Points ouverts
+- [ ] **Audit du 11/12/2026** (`claude/audit-2026-12-11.md`) — défauts D1 impression du Mémo, D2 en-tête mobile (23 % de l'écran), D3 recherche silencieuse (« bougie », « écrou ») et message périmé, D4 liens directs `#tab-…` ignorés, D5 mention « 100 % compatibilité garantie » ; améliorations A1 à A10 (cibles tactiles, Références, impressions atelier, sauvegarde des données, polices hors ligne, tableaux au clavier).
 - [x] Site en ligne vérifié par l'utilisateur le 11/12 (nouveaux schémas visibles, site installable).
 - [x] « Moryama » (précisé par l'utilisateur le 11/12 : allumage électronique, passage du circuit en 12 V, ampoules à changer) : déjà présenté comme piste lourde et non indispensable dans l'onglet Électricité ; mention complétée dans le diagnostic, fiche ajoutée au glossaire, puissances d'ampoules 12 V non sourcées remplacées par « selon le kit ».
 
