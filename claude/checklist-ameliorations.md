@@ -19,7 +19,9 @@ Liste initiale du 7 novembre 2026, remise à jour le 11 décembre 2026.
 - [x] (3e lot) Animations des gestes : bouton « ▶ Voir le geste » sous 48 schémas (rotation dans le bon sens pour ce qui se visse/dévisse, pièce qui sort ou se pose, étapes qui s'allument dans l'ordre, cadre « Après » qui apparaît). Jouées au clic seulement ; statiques à l'impression et si l'appareil demande moins d'animations. `CACHE_VERSION` → `v30`.
 ## Points ouverts
 - [x] (11/12) Sources vérifiées dans le manuel d'atelier Motobécane et la RTM : bougie 0,4 mm (au lieu de 0,6), couple écrou du tambour 3 m.kg, ordre écrou → graisseur, pneu 1,72 m par défaut. `v32`.
-- [ ] Lire en détail les autres PDF ajoutés au Projet (schéma électrique G50 VLC, diagnostic clignotants/klaxon, Gonflage V2, transmission 103, etc.).
+- [x] (11/12) 18 PDF du Projet lus en détail → `claude/reference-ia-motobecane-50vlc.md`.
+- [ ] Appliquer les 22 écarts de la section 6 de la référence (priorité : feu stop 6 V 4 W, puissance 1,85 ch à 5 000 tr/min sourcée RTM, jeux segments/piston, contrôle technique et assurance).
+- [ ] Ajouter la Fiche des Mines 50V au Projet (valeurs 4 700 tr/min, 44 km/h, 1,665 m, 69 dBA encore ❓).
 - [ ] **Audit du 11/12/2026** (`claude/audit-2026-12-11.md`) — défauts D1 impression du Mémo, D2 en-tête mobile (23 % de l'écran), D3 recherche silencieuse (« bougie », « écrou ») et message périmé, D4 liens directs `#tab-…` ignorés, D5 mention « 100 % compatibilité garantie » ; améliorations A1 à A10 (cibles tactiles, Références, impressions atelier, sauvegarde des données, polices hors ligne, tableaux au clavier).
   - [x] Corrigés le 11/12 : D1 (Mémo imprimé sur 1 page A4 avec date/km et notes), D2 (en-tête mobile replié au défilement, 77 px), D3 (recherche dans tous les onglets et tutoriels, message systématique), D5 (compteur factuel), A1 (cibles tactiles 44 px). Reste : D4, A2-A10. `CACHE_VERSION` → `v31`.
 - [x] Site en ligne vérifié par l'utilisateur le 11/12 (nouveaux schémas visibles, site installable).
