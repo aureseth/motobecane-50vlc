@@ -21,6 +21,10 @@ Liste initiale du 7 novembre 2026, remise à jour le 11 décembre 2026.
 - [x] (11/12) Sources vérifiées dans le manuel d'atelier Motobécane et la RTM : bougie 0,4 mm (au lieu de 0,6), couple écrou du tambour 3 m.kg, ordre écrou → graisseur, pneu 1,72 m par défaut. `v32`.
 - [x] (11/12) 18 PDF du Projet lus en détail → `claude/reference-ia-motobecane-50vlc.md`.
 - [x] (11/12) Les 22 écarts de la section 6 de la référence appliqués au site (`v33`). Réponses de l'utilisateur intégrées : deux circuits (12 V = clignotants + avertisseur ; 6 V = le reste, dont le stop 6 V 4 W), contrôle technique jamais passé (encart « Votre cas » dans Sécurité & Légalité), mention « ⚠️ non issue du constructeur » sur les données sans source Motobécane/RTM.
+- [x] (12/12) Fiche rupteurs corrigée (`v34`) : avance **1,8 mm = norme du site** (choix du propriétaire : essence et huile actuelles meilleures ; 2 mm d'époque cité ✅ manuel p. 20/32 + RTM ; mention ⚠️ non constructeur), avance réglée par la came (manuel p. 22), Loctite 5 m.kg sur le rotor, encart d'ouverture raccourci → fiche A4 de 4 à 3 pages sous Chromium. Audit : `audit-site-2026-12-11` (dans le Projet claude.ai).
+- [ ] Fiche rupteurs, étape 3 : décrit un calage au comparateur ; le manuel utilise la jauge 1470 (PDF 20, non relu) — attendre l'outil réellement utilisé.
+- [ ] Références électriques à vérifier : Zener « 23145 », centrale « 23146 », « 85 pulsations/min » (introuvables dans les 18 PDF ; Zener = 21465 selon SCH).
+- [ ] Impression : tester la fiche A4 sous Firefox (page blanche signalée, boîtes `@page` non gérées) ; décocher « En-têtes et pieds de page ».
 - [ ] Passer le contrôle technique (échéance dépassée) : préparer ampoules d'origine, klaxon, clignotants, freins, pot avec chicane.
 - [ ] Relever les culots du feu arrière et du stop, et le numéro/code moteur (1505 ?).
 - [ ] Ajouter la Fiche des Mines 50V au Projet (valeurs 4 700 tr/min, 44 km/h, 1,665 m, 69 dBA encore ❓).
