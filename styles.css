@@ -2805,6 +2805,13 @@ body.theme-dark .chart-canvas-wrap {
   margin-bottom: 4px;
 }
 
+/* Le gras à l'intérieur d'un paragraphe reste dans la ligne (seul le titre du bandeau passe à la ligne) */
+.zener-warning-banner p strong {
+  display: inline;
+  font-size: inherit;
+  margin-bottom: 0;
+}
+
 .zener-warning-banner p {
   color: var(--danger-text);
   font-size: 0.88rem;

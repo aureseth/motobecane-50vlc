@@ -381,7 +381,7 @@ Le manuel insiste : la perte de puissance vient le plus souvent de causes extér
 
 ## 6. Écarts avec le site et le projet actuel à corriger
 
-Ces écarts concernent `claude/faits-techniques-av7.md`, CLAUDE.md et les onglets correspondants. Chaque ligne donne la correction et sa source.
+Ces écarts concernent `claude/faits-techniques-av7.md`, CLAUDE.md et les onglets correspondants. Chaque ligne donne la correction et sa source. **Appliqués au site le 11/12/2026 (`v33`)** ; l'utilisateur a confirmé deux circuits : 12 V pour les clignotants et l'avertisseur, 6 V pour le reste (stop compris).
 
 | # | Ce que dit le projet aujourd'hui | Correction proposée | Source |
 |---|---|---|---|

@@ -946,8 +946,8 @@ document.addEventListener('DOMContentLoaded', () => {
    * — c'est du calcul, pas une estimation.
    * La courbe de COUPLE est volontairement SANS UNITÉ : seule la FORME est
    * indicative (où le moteur pousse le plus). Les régimes repères sont issus
-   * de sources primaires : couple max ~3 000 tr/min (RTM + Fiche des Mines),
-   * puissance max ~4 700 tr/min (Fiche des Mines).
+   * de la RTM : couple max à 3 000 tr/min, puissance max 1,85 ch à
+   * 5 000 tr/min (la Fiche des Mines, absente du Projet, citerait 4 700 : ❓).
    * ----------------------------------------------------------------- */
   const speedTorqueCanvas = document.getElementById('speed-torque-canvas');
   const speedTorqueCtx = speedTorqueCanvas ? speedTorqueCanvas.getContext('2d') : null;
@@ -986,7 +986,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const speedAt = (rpm, varioPct) => speedAtVarioPct(rpm, varioPct, transRatio, tireCirc);
 
     // Forme de couple qualitative : cloche asymétrique, pic ~3 000 tr/min
-    // (RTM + Fiche des Mines AV7), montée progressive dès 2 000 tr/min,
+    // (RTM), montée progressive dès 2 000 tr/min,
     // descente douce jusqu'à 6 000 tr/min (moteur 2T à distribution) — Sans unité.
     function torqueShapeAt(rpm) {
       const peak = 3000;
@@ -1051,8 +1051,8 @@ document.addEventListener('DOMContentLoaded', () => {
       ctx.fillText(`${Math.round(rpm / 100) / 10}k`, x, cssHeight - padBottom + 6);
     }
 
-    // Repères verticaux : couple max ~3 000 tr/min (RTM), puissance max ~4 700 tr/min (Fiche des Mines)
-    [3000, 4700, 6000].forEach((rpm) => {
+    // Repères verticaux : couple max 3 000 tr/min et puissance max 5 000 tr/min (RTM)
+    [3000, 5000, 6000].forEach((rpm) => {
       const x = xForRpm(rpm);
       ctx.strokeStyle = isDark ? 'rgba(255,255,255,0.18)' : 'rgba(15,23,42,0.15)';
       ctx.setLineDash([2, 3]);
@@ -1665,8 +1665,8 @@ document.addEventListener('DOMContentLoaded', () => {
       keywords: ['grille', 'ampoule', 'ampoules', 'phare', 'clignotant grille', 'feu grille', 'tension', 'zener', 'survolte', 'explose', 'survoltage', '24v', 'eclairage claque', 'claquent'],
       title: 'Surtension & Ampoules du Phare/Feu Arrière Qui Grillent (Circuit 6V)',
       scoreBadgeClass: '',
-      cause: 'Sur la 50 VLC, le phare et le feu arrière sont alimentés en 6V par le volant magnétique ; la diode Zener régule ce circuit 6V. Si elle est coupée, oxydée ou débranchée, la tension du circuit 6V monte trop haut en régime et grille les ampoules. Les clignotants, eux, ont leur propre bobine 12V indépendante : ils ne passent pas par la Zener.',
-      test30s: 'Moteur tournant entre 3 000 et 4 500 tr/min, mesurez au multimètre la tension aux bornes du phare : elle doit se stabiliser entre 6,5 V et 8 V. Si elle continue de monter au-delà, la Zener est très probablement hors service.',
+      cause: 'Sur la 50 VLC, le phare (6V 6W), le feu arrière (6V 4W) et le feu stop (6V 4W) sont alimentés en 6V par le volant magnétique ; la diode Zener régule ce circuit 6V. Si elle est coupée, oxydée ou débranchée, la tension du circuit 6V monte trop haut en régime et grille les ampoules. Des ampoules de mauvaise puissance font aussi griller ou éclairer faiblement. Les clignotants et l\'avertisseur, eux, sont sur la sortie 12V : ils ne passent pas par la Zener.',
+      test30s: 'Multimètre sur l\'échelle alternative, Zener branchée et éclairage allumé : moteur tournant entre 3 000 et 4 500 tr/min, mesurez la tension aux bornes du phare : elle doit se stabiliser entre 6,5 V et 8 V. Si elle continue de monter au-delà, la Zener est très probablement hors service.',
       solution: '⚠️ Avant toute intervention : ne débranchez rien tant que vous n\'avez pas le schéma électrique exact de VOTRE faisceau (les variantes existent selon les années). Si le test ci-dessus confirme une Zener morte, remplacez-la par une pièce équivalente plutôt que de la supprimer purement et simplement.',
       actionTab: 'tab-electricite',
       actionText: 'Voir le schéma électrique et le protocole de test'
@@ -1698,7 +1698,7 @@ document.addEventListener('DOMContentLoaded', () => {
       keywords: ['plafonne', '45 km', 'vibre', 'vibrations', 'avance pas', 'mouline', 'silentbloc', 'en travers', 'vitesse max', 'ne depasse pas', 'hurle'],
       title: 'Moteur qui Mouline & Vitesse Insuffisante (sous ~40 km/h)',
       scoreBadgeClass: '',
-      cause: 'Plafonner vers 44-45 km/h est normal (vitesse homologuée 44 km/h à 4 700 tr/min en 12×54, PDF du Motobécane Club de France). Si la machine reste sous ~40 km/h avec un moteur qui mouline : courroie usée ou patinante, embrayage qui patine, variateur dont la joue mobile ne coulisse pas. La RTM précise qu\'une courroie trop tendue absorbe de la puissance et fatigue les roulements. Un lien avec des silentblocs de culasse n\'est pas sourcé.',
+      cause: 'Plafonner vers 44-45 km/h est normal : 45 km/h est la limite légale L1e (les 44 km/h à 4 700 tr/min viennent de la Fiche des Mines, non vérifiée ici). Si la machine reste sous ~40 km/h avec un moteur qui mouline : courroie usée ou patinante, embrayage qui patine, variateur dont la joue mobile ne coulisse pas. La RTM précise qu\'une courroie trop tendue absorbe de la puissance et fatigue les roulements. Un lien avec des silentblocs de culasse n\'est pas sourcé.',
       test30s: 'Roue arrière levée, accélérez progressivement : si le régime monte mais que la roue ne suit pas, l\'embrayage ou la courroie patine. Passez un chiffon sur les flancs de la courroie : noir et huileux = joues contaminées.',
       solution: 'Contrôler l\'état et la tension de la courroie (ni trop lâche, ni trop tendue), l\'état des garnitures d\'embrayage et le coulissement de la joue mobile du variateur.',
       actionTab: 'tab-embrayage',
@@ -1709,7 +1709,7 @@ document.addEventListener('DOMContentLoaded', () => {
       keywords: ['clignotant', 'clignotants', 'reste fixe', 'reste allume', 'ne clignote pas', 'clignote plus', 'centrale', 'comodo', 'clignotent pas'],
       title: 'Clignotants Allumés Fixes sans Aucun Clignotement',
       scoreBadgeClass: '',
-      cause: 'Les clignotants de la 50 VLC ont leur propre bobine 12V indépendante (pas liée au circuit 6V d\'éclairage). La centrale clignotante thermique a besoin d\'une intensité assez proche de celle prévue (ampoules 12V 21W) et d\'une masse franche pour chauffer et ouvrir le contact.',
+      cause: 'Les clignotants de la 50 VLC ont leur propre sortie 12V du volant (fil marron, partagée avec l\'avertisseur), indépendante du circuit 6V d\'éclairage. La centrale clignotante thermique a besoin d\'une intensité assez proche de celle prévue (ampoules 12V 21W) et d\'une masse franche pour chauffer et ouvrir le contact.',
       test30s: 'Vérifiez la puissance gravée sur le culot de vos ampoules de clignotants : des ampoules trop faibles (5W, 10W) ou une mauvaise masse peuvent empêcher la centrale de chauffer, donc de clignoter.',
       solution: 'Conservez des ampoules 12V 21W à filaments et vérifiez la masse (cosses propres, pas de rouille) entre la centrale, le comodo et le cadre.',
       actionTab: 'tab-electricite',
@@ -2814,12 +2814,14 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- Valeurs techniques confirmées (statique, honnête : uniquement ce qui est marqué ✅ ailleurs sur le site) ---
     html += `<div class="print-section"><h2>Valeurs techniques confirmées (✅ RTM)</h2>`;
     html += `<table><thead><tr><th>Élément</th><th>Valeur</th><th>Statut</th></tr></thead><tbody>`;
-    html += `<tr><td>Couple écrou de rotor du volant</td><td>5 m.kg (≈49 N·m)</td><td class="print-badge">✅ RTM</td></tr>`;
-    html += `<tr><td>Couple écrous de culasse</td><td>1,2 m.kg (≈11,8 N·m)</td><td class="print-badge">✅ RTM</td></tr>`;
-    html += `<tr><td>Couple écrous pipe d'admission</td><td>1 m.kg (≈9,8 N·m)</td><td class="print-badge">✅ RTM</td></tr>`;
+    html += `<tr><td>Couple écrou de rotor du volant</td><td>5 m.kg (≈49 N·m) + Loctite</td><td class="print-badge">✅ Manuel Motobécane + RTM</td></tr>`;
+    html += `<tr><td>Couple écrous de culasse</td><td>1,2 m.kg (≈11,8 N·m)</td><td class="print-badge">✅ Manuel Motobécane + RTM</td></tr>`;
+    html += `<tr><td>Couple écrous pipe d'admission</td><td>1 m.kg (≈9,8 N·m)</td><td class="print-badge">✅ Manuel Motobécane + RTM</td></tr>`;
     html += `<tr><td>Écartement bougie</td><td>0,4 mm</td><td class="print-badge">✅ Manuel Motobécane</td></tr>`;
     html += `<tr><td>Écrou du tambour d'embrayage (clé de 14)</td><td>3 m.kg (≈ 29 N·m) + frein-filet</td><td class="print-badge">✅ Manuel Motobécane</td></tr>`;
-    html += `<tr><td>Écartement rupteurs</td><td>0,35 mm</td><td class="print-badge">✅ RTM + 2 sources</td></tr>`;
+    html += `<tr><td>Écartement rupteurs</td><td>0,30–0,40 mm (réglé à 0,35)</td><td class="print-badge">✅ Manuel Motobécane</td></tr>`;
+    html += `<tr><td>Ampoules</td><td>12V 21W clignotants (+ avertisseur sur le 12V) ; 6V : phare 6W, feu AR 4W, stop 4W</td><td class="print-badge">✅ Schémas Motobécane</td></tr>`;
+    html += `<tr><td>Puissance maximale</td><td>1,85 ch à 5 000 tr/min</td><td class="print-badge">✅ RTM</td></tr>`;
     html += `<tr><td>Avance à l'allumage (origine)</td><td>2 mm avant PMH</td><td class="print-badge">✅ RTM</td></tr>`;
     html += `<tr><td>Avance à l'allumage (protocole recommandé)</td><td>Démarrer à 1,8 mm, ajuster 1,7–2 mm</td><td class="print-badge">⚠️ non confirmé, piste plausible</td></tr>`;
     html += `<tr><td>Couple moteur AV7, rapport de variateur réel, circonférence pneu exacte</td><td>Voir onglet Archives</td><td class="print-badge">❓ non confirmé — ne pas utiliser de chiffre précis</td></tr>`;
