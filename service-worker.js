@@ -13,7 +13,7 @@
  * styles.css pour forcer la mise à jour du cache chez les utilisateurs.
  */
 
-const CACHE_VERSION = 'v27'; // 11/12/2026 : fichiers PWA remis à la racine + nouveaux schémas du tutoriel variateur
+const CACHE_VERSION = 'v28'; // 11/12/2026 : schémas des 10 tutoriels au style vue de face + avant/après, lisibles sur mobile
 const CACHE_NAME = `mob50vlc-shell-${CACHE_VERSION}`;
 
 const SHELL_FILES = [

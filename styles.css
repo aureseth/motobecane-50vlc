@@ -2392,6 +2392,17 @@ body.theme-dark .vsch [fill="#CA3900"] { fill: var(--primary-orange) !important;
 body.theme-dark .vsch [stroke="#CA3900"] { stroke: var(--primary-orange) !important; }
 body.theme-dark .vsch circle[fill="#F8FAFC"] { fill: var(--surface-elec) !important; }
 body.theme-dark .vsch polygon[fill="#E2E8F0"] { fill: var(--border-color) !important; }
+body.theme-dark .vsch rect[fill="#0F172A"],
+body.theme-dark .vsch circle[fill="#0F172A"] { fill: var(--text-main) !important; }
+body.theme-dark .vsch [stroke="#166534"] { stroke: var(--ok-text) !important; }
+body.theme-dark .vsch [stroke="#991B1B"] { stroke: var(--danger-text) !important; }
+body.theme-dark .vsch rect[fill="#FFFFFF"],
+body.theme-dark .vsch circle[fill="#FFFFFF"] { fill: var(--bg-subtle) !important; }
+/* Mobile : les schémas gardent une largeur lisible et défilent dans leur cadre */
+@media (max-width: 600px) {
+  .tuto-svg-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .tuto-svg-wrap svg.vsch { min-width: 460px; }
+}
 body.theme-dark .vsch [fill="#0284C7"] { fill: var(--info-solid) !important; }
 body.theme-dark .vsch [stroke="#0284C7"] { stroke: var(--info-solid) !important; }
 
