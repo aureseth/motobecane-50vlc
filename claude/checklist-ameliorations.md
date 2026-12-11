@@ -1,6 +1,27 @@
 # Checklist de suivi — Guide Motobécane 50 VLC (AV7)
 
-Version du 7 novembre 2026. À cocher au fil du travail.
+Liste initiale du 7 novembre 2026, remise à jour le 11 décembre 2026.
+
+## État au 11/12/2026 (à lire en premier)
+- **Ce fichier est la liste de départ du 07/11.** Le suivi détaillé ultérieur cité dans `CLAUDE.md` (entrées A12–A23, F1–F6, G1–G5, H1–H2, I1) et le fichier `claude/audit-web-review-24-11-2026.md` **ne sont pas dans le dépôt** : ils vivaient dans le Projet claude.ai, aujourd'hui vide. Ne pas les rechercher ici.
+- Les sections A et B ci-dessous sont **traitées selon `CLAUDE.md` §5** (étapes 1 à 6 et brainstorm A-C faits entre le 10/11 et le 04/12). Elles n'ont pas été revérifiées ligne par ligne le 11/12 ; contrôles ponctuels faits ce jour : plus de « Certitude 98 % », de « Fiabilité 4,9/5 », de couple « M10 3,8 m.daN » ni de « 50 VCL » dans le site ; page « Règles d'or » présente.
+- Questions de la section C : réponses connues depuis (clignotants 12 V et ampoules → `CLAUDE.md` §3 ; pas de notice F.D.V. ; gicleur 68 ; graisseur en bout de vilebrequin, clé à pipe de 6).
+
+## Lot du 11/12/2026
+- [x] Tutoriel variateur : les 6 schémas refaits (classe `.vsch`) — vues de face pour les étapes où l'on tourne une pièce (sens de desserrage/serrage, clés 6/14/35), avant/après pour les étapes où l'on dépose une pièce. Faits validés respectés (graisseur avant tambour, écrou 35 pas à gauche, joue fixe pas à droite, couple ❓). Thème sombre remappé dans `styles.css` (bloc `.vsch`), impression A4 vérifiée (couleurs en attributs, donc figées correctement).
+- [x] PWA réparée : `service-worker.js` et `manifest.webmanifest` étaient dans `claude/` alors que `index.html`/`app.js` les appellent à la racine → 404 sur GitHub Pages, site non installable ni hors ligne. Remis à la racine, doublon `manifest.webmanifest.txt` supprimé, `CACHE_VERSION` → `v27` (la copie du dépôt était en `v17`, pas en `v26` comme l'indiquait `CLAUDE.md`). Test local : SW actif, cache `v27`, rechargement hors ligne OK.
+- [x] Notes renommées en `.md` propres : `mode-impression.md`, `sources-de-confiance.md`, `audit-web-2026-11-15.md`, `chantier-couleurs-css.md`.
+- [x] Libellé d'onglet « Tutoriels Imégés » → « Tutoriels Imagés ».
+
+## Points ouverts
+- [ ] Vérifier sur `https://aureseth.github.io/...` (de ton côté) que le site s'installe et fonctionne hors ligne après déploiement.
+- [ ] Sur mobile (390 px), les libellés des schémas du tutoriel variateur restent petits (≈ 7 px), comme les autres schémas du site : à agrandir si gênant.
+- [ ] « Moryama » apparaît encore une fois dans `index.html` et `app.js` : vérifier que la mention est bien présentée comme non validée (point A1).
+- [ ] Les autres tutoriels gardent l'ancien style de schéma : appliquer le style vue de face + avant/après si tu le souhaites.
+
+---
+
+# Historique — liste initiale du 07/11/2026
 
 Légende : ✅ confirmé par une source · ⚠️ contradiction à corriger · ❓ non vérifié, ne pas laisser tel quel sans source
 

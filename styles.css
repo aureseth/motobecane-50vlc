@@ -2382,6 +2382,19 @@ body.theme-dark svg line[stroke="#475569"] {
   stroke: var(--text-faint) !important;
 }
 
+/* Schémas du tutoriel variateur (.vsch, 11/12/2026) : couleurs en attributs
+   (l'impression A4 les fige telles quelles), remappées ici pour le thème sombre. */
+body.theme-dark .vsch [stroke="#0F172A"] { stroke: var(--text-main) !important; }
+body.theme-dark .vsch polygon[fill="#0F172A"],
+body.theme-dark .vsch path[fill="#0F172A"] { fill: var(--text-main) !important; }
+body.theme-dark .vsch path[stroke="#0F172A"][stroke-width="16"] { stroke: var(--text-muted) !important; }
+body.theme-dark .vsch [fill="#CA3900"] { fill: var(--primary-orange) !important; }
+body.theme-dark .vsch [stroke="#CA3900"] { stroke: var(--primary-orange) !important; }
+body.theme-dark .vsch circle[fill="#F8FAFC"] { fill: var(--surface-elec) !important; }
+body.theme-dark .vsch polygon[fill="#E2E8F0"] { fill: var(--border-color) !important; }
+body.theme-dark .vsch [fill="#0284C7"] { fill: var(--info-solid) !important; }
+body.theme-dark .vsch [stroke="#0284C7"] { stroke: var(--info-solid) !important; }
+
 /* ENCADRÉS ET ALERTES — couleurs via tokens sémantiques */
 
 /* ===================================================================
