@@ -18,7 +18,7 @@ Liste initiale du 7 novembre 2026, remise à jour le 11 décembre 2026.
 
 ## Points ouverts
 - [x] Site en ligne vérifié par l'utilisateur le 11/12 (nouveaux schémas visibles, site installable).
-- [ ] « Moryama » apparaît encore une fois dans `index.html` et `app.js` : vérifier que la mention est bien présentée comme non validée (point A1).
+- [x] « Moryama » (précisé par l'utilisateur le 11/12 : allumage électronique, passage du circuit en 12 V, ampoules à changer) : déjà présenté comme piste lourde et non indispensable dans l'onglet Électricité ; mention complétée dans le diagnostic, fiche ajoutée au glossaire, puissances d'ampoules 12 V non sourcées remplacées par « selon le kit ».
 
 ---
 

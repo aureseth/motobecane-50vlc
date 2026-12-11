@@ -1592,7 +1592,7 @@ document.addEventListener('DOMContentLoaded', () => {
       scoreBadgeClass: '',
       cause: 'L\'isolant interne du vieux condensateur d\'origine NOVI se dilate sous l\'effet de la chaleur du cylindre. Il perd sa capacité diélectrique et met brutalement l\'allumage à la masse. Une fois le moteur refroidi (10 à 15 minutes), l\'étincelle réapparaît mystérieusement.',
       test30s: 'Dès que le moteur s\'arrête net, démontez la bougie, posez son culot métallique contre les ailettes de la culasse et donnez un coup de pédale : AUCUNE étincelle ne jaillit. Attendez 10 minutes que le cylindre tiédisse : l\'étincelle bleue revient aussitôt.',
-      solution: 'Remplacer le condensateur par un neuf ; options commerciales possibles : condensateur électronique externe (type Fluky) ou allumage électronique 12V (Moryama), à comparer avant d\'acheter.',
+      solution: 'Remplacer le condensateur par un neuf ; options commerciales possibles : condensateur électronique externe (type Fluky) ou allumage électronique (Moryama, qui fait passer tout le circuit en 12 V : ampoules d\'éclairage à changer), à comparer avant d\'acheter.',
       actionTab: 'tab-sleeper',
       actionText: 'Voir la solution Allumage Électronique Furtif'
     },
