@@ -1867,31 +1867,37 @@ body.theme-dark .oil-ratio-btn.active {
     color: #000000;
   }
 
-  /* "Imprimer ce Mémo" : n'imprimer QUE la fiche mémo, pas le guide entier */
-  body.print-mode-memo .main-content,
-  body.print-mode-memo .tab-pane {
-    display: none !important;
+  /* "Imprimer ce Mémo" : n'imprimer QUE la fiche mémo (11/12/2026 : tout le reste
+     de la page est masqué, y compris l'en-tête et la fenêtre Profil Véhicule) */
+  body.print-mode-memo > *:not(#memo-modal) { display: none !important; }
+  body.print-mode-memo #memo-modal {
+    display: block !important; position: static !important; inset: auto !important;
+    background: none !important; backdrop-filter: none !important; padding: 0 !important;
+    opacity: 1 !important; visibility: visible !important; overflow: visible !important;
   }
-
-  body.print-mode-memo .memo-modal-backdrop {
-    display: block !important;
-    position: static !important;
-    background: none !important;
-    backdrop-filter: none !important;
-    padding: 0 !important;
+  body.print-mode-memo #memo-modal .memo-modal-card {
+    max-width: 100% !important; max-height: none !important; overflow: visible !important;
+    box-shadow: none !important; border: 0 !important; padding: 0 !important;
+    transform: none !important; background: #fff !important; color: #000 !important;
   }
-
-  body.print-mode-memo .memo-modal-card {
-    max-width: 100% !important;
-    box-shadow: none !important;
-    border: 1px solid #000000 !important;
-  }
-
-  body.print-mode-memo .memo-modal-footer,
-  body.print-mode-memo #btn-close-memo {
-    display: none !important;
-  }
+  body.print-mode-memo #memo-modal .memo-modal-header { border-bottom: 2pt solid #000; padding-bottom: 6pt; margin-bottom: 10pt; }
+  body.print-mode-memo #memo-modal h3 { font-size: 18pt; color: #000 !important; }
+  body.print-mode-memo #memo-modal .memo-list-grid { display: grid !important; grid-template-columns: 1fr 1fr; gap: 0 !important; border: 1pt solid #000; }
+  body.print-mode-memo #memo-modal .memo-list-item { border: 0.5pt solid #000 !important; padding: 6pt 8pt !important; background: #fff !important; break-inside: avoid; }
+  body.print-mode-memo #memo-modal .memo-list-item span { font-size: 8.5pt; text-transform: uppercase; color: #333 !important; }
+  body.print-mode-memo #memo-modal .memo-list-item strong { font-size: 11pt; color: #000 !important; }
+  body.print-mode-memo #memo-modal .pro-tip { border: 1pt solid #000 !important; background: #fff !important; color: #000 !important; font-size: 10pt; margin-top: 10pt; }
+  body.print-mode-memo .memo-actions-row,
+  body.print-mode-memo #btn-close-memo { display: none !important; }
+  body.print-mode-memo .memo-print-only { display: block !important; }
+  body.print-mode-memo .memo-print-meta { display: flex !important; }
 }
+
+.memo-print-only { display: none; }
+.memo-print-meta { display: flex; gap: 24pt; margin: 0 0 10pt; font-size: 10pt; }
+.memo-print-meta span { flex: 1; border-bottom: 0.5pt solid #000; padding-bottom: 2pt; }
+.memo-print-notes { margin-top: 12pt; font-size: 10pt; font-weight: 700; }
+.memo-print-notes i { display: block; height: 22pt; border-bottom: 0.5pt solid #777; }
 
 /* ===================================================================
    TUTORIELS IMAGÉS & SCHÉMAS TECHNIQUES PAS-À-PAS
@@ -5997,4 +6003,30 @@ body.theme-dark { --link-color: #7DD3FC; }
 
 @media (max-width: 600px) {
   .btn-print-tuto { width: 100%; justify-content: center; white-space: normal; }
+}
+
+/* ===================================================================
+   MOBILE — EN-TÊTE COMPACT & CIBLES TACTILES (audit du 11/12/2026, D2 + A1)
+   =================================================================== */
+@media (max-width: 768px) {
+  /* En faisant défiler vers le bas, seule la barre logo + menu reste collée ;
+     la ligne recherche / Mode Établi / Mémo / Imprimer revient en remontant
+     (classe posée par app.js, section « EN-TÊTE COMPACT »). */
+  body.header-compact .site-header .header-actions { display: none; }
+
+  /* Boutons utilisables avec le doigt (44 px recommandés) */
+  .tab-pane button,
+  .tab-pane a.btn,
+  .tab-pane label.step-validate-btn,
+  .site-header button,
+  .memo-modal-card button,
+  .nav-drawer button {
+    min-height: 44px;
+  }
+  .tab-pane button.btn,
+  .tab-pane a.btn,
+  .site-header .btn { display: inline-flex; align-items: center; justify-content: center; }
+  .btn-burger, .btn-close-nav, .btn-close-modal { min-width: 44px; }
+  /* Pastilles « Fiche ↗ » / « Réf. ↗ » insérées dans le texte : plus grandes sans casser la ligne */
+  .tab-pane button.ref-jump-pill { min-height: 32px; padding: 6px 10px; }
 }

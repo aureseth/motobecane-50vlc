@@ -678,7 +678,7 @@ document.addEventListener('DOMContentLoaded', () => {
     clearTimeout(showSearchFeedback._t);
     showSearchFeedback._t = setTimeout(() => {
       quickSearchFeedback.style.display = 'none';
-    }, 3000);
+    }, 4500);
   }
 
   if (quickSearchInput) {
@@ -705,15 +705,11 @@ document.addEventListener('DOMContentLoaded', () => {
           { keywords: ['reference', 'prix', 'marchand', 'achat', 'magasin', 'boutique', 'piece', 'catalogue', 'tarif'], tab: 'tab-references' }
         ].map(item => ({ ...item, keywords: item.keywords.map(normalizeSearch) }));
 
+        // Mot-clé connu : on retient l'onglet à privilégier, puis la recherche
+        // plein texte cherche d'abord dedans (ouvre aussi le bon tutoriel).
+        let preferredTab = null;
         for (const item of topicMap) {
-          if (item.keywords.some(k => query.includes(k))) {
-            const targetBtn = document.querySelector(`.nav-btn[data-tab="${item.tab}"]`);
-            if (targetBtn) {
-              targetBtn.click();
-              quickSearchInput.blur();
-              return;
-            }
-          }
+          if (item.keywords.some(k => query.includes(k))) { preferredTab = item.tab; break; }
         }
 
         // Noms des onglets et des groupes du menu (ex. « carnet », « glossaire »,
@@ -722,9 +718,10 @@ document.addEventListener('DOMContentLoaded', () => {
           const navLabel = (el) => normalizeSearch(el.textContent.replace(/[▾▼]/g, '').trim());
           const tabBtn = Array.from(document.querySelectorAll('.nav-btn[data-tab]'))
             .find(btn => navLabel(btn).includes(query));
-          if (tabBtn) {
+          if (tabBtn && !preferredTab) {
             tabBtn.click();
             quickSearchInput.blur();
+            showSearchFeedback('Onglet « ' + tabBtn.textContent.trim() + ' » ouvert.');
             return;
           }
           const groupBtn = Array.from(document.querySelectorAll('.nav-group-toggle'))
@@ -737,25 +734,69 @@ document.addEventListener('DOMContentLoaded', () => {
           }
         }
 
-        // Generic text search in active page (accents ignorés)
-        const contentArea = document.querySelector('.main-content');
-        if (contentArea) {
-          const walker = document.createTreeWalker(contentArea, NodeFilter.SHOW_TEXT);
+        // Recherche dans le texte (accents ignorés) : d'abord l'onglet affiché,
+        // puis tous les autres onglets (11/12/2026 : avant, seul l'onglet affiché
+        // était parcouru et une trouvaille ne donnait aucun message).
+        const tabName = (pane) => {
+          const b = pane && document.querySelector(`.nav-btn[data-tab="${pane.id}"]`);
+          return b ? b.textContent.trim() : '';
+        };
+        const words = query.split(/\s+/).filter(w => w.length >= 2);
+        const matches = (txt) => {
+          const t = normalizeSearch(txt);
+          return t.includes(query) || (words.length > 1 && words.every(w => t.includes(w)));
+        };
+        const findHit = (root) => {
+          const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
           let node;
           while ((node = walker.nextNode())) {
-            const hitEl = node.parentElement;
-            // Un résultat dans une section repliée (<details>) de l'onglet affiché compte aussi : on la déplie.
-            const closedParent = hitEl.closest('details:not([open])');
-            const inActiveTab = !!hitEl.closest('.tab-pane.active');
-            if (normalizeSearch(node.nodeValue).includes(query) && (hitEl.offsetParent !== null || (closedParent && inActiveTab))) {
-              let det = hitEl.closest('details');
-              while (det) { det.open = true; det = det.parentElement ? det.parentElement.closest('details') : null; }
-              node.parentElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
-              node.parentElement.style.outline = '3px solid #E65100';
-              setTimeout(() => { node.parentElement.style.outline = ''; }, 2500);
-              quickSearchInput.blur();
-              return;
-            }
+            const el = node.parentElement;
+            if (!el || el.closest('script, style, svg, .nav-drawer, button, .tutos-selector-bar, .tab-toc')) continue;
+            // un mot isolé : dans le nœud texte ; plusieurs mots : dans le bloc qui le contient
+            const block = el.closest('p, li, td, h2, h3, h4, .memo-list-item, .glossaire-item') || el;
+            if (matches(node.nodeValue) || (words.length > 1 && matches(block.textContent))) return el;
+          }
+          return null;
+        };
+        const showHit = (pane, el) => {
+          const btn = document.querySelector(`.nav-btn[data-tab="${pane.id}"]`);
+          if (btn && !pane.classList.contains('active')) btn.click();
+          const tp = el.closest('.tutorial-panel');
+          if (tp && !tp.classList.contains('active')) {
+            const pill = document.querySelector(`.tuto-pill-btn[data-tuto="${tp.id}"]`);
+            if (pill) pill.click();
+          }
+          setTimeout(() => {
+            let det = el.closest('details');
+            while (det) { det.open = true; det = det.parentElement ? det.parentElement.closest('details') : null; }
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            el.style.outline = '3px solid #E65100';
+            setTimeout(() => { el.style.outline = ''; }, 2500);
+          }, 200);
+        };
+        const activePane = document.querySelector('.tab-pane.active');
+        const raw = quickSearchInput.value.trim();
+        const panes = Array.from(document.querySelectorAll('.tab-pane'));
+        const rank = (p) => (p.id === preferredTab ? 2 : 0) + (p === activePane ? 1 : 0);
+        panes.sort((a, b) => rank(b) - rank(a));
+        const hits = panes.map(p => [p, findHit(p)]).filter(h => h[1]);
+        if (hits.length) {
+          const [pane, el] = hits[0];
+          const others = hits.slice(1).map(h => tabName(h[0]));
+          quickSearchInput.blur();
+          showHit(pane, el);
+          showSearchFeedback('« ' + raw + ' » trouvé ' + (pane === activePane ? 'dans cet onglet' : 'dans « ' + tabName(pane) + ' »') +
+            (others.length ? ' (aussi dans : ' + others.slice(0, 3).join(', ') + (others.length > 3 ? '…' : '') + ').' : '.'));
+          return;
+        }
+
+        if (preferredTab) {
+          const targetBtn = document.querySelector(`.nav-btn[data-tab="${preferredTab}"]`);
+          if (targetBtn) {
+            targetBtn.click();
+            quickSearchInput.blur();
+            showSearchFeedback('Onglet « ' + targetBtn.textContent.trim() + ' » ouvert.');
+            return;
           }
         }
 
@@ -1364,8 +1405,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (btnPrintMemo) {
     btnPrintMemo.addEventListener('click', () => {
+      document.body.classList.remove('print-mode-export', 'print-mode-tuto');
       document.body.classList.add('print-mode-memo');
-      window.print();
+      window.setTimeout(() => window.print(), 50);
     });
   }
 
@@ -3043,6 +3085,45 @@ document.addEventListener('DOMContentLoaded', () => {
       el.classList.add('value-pulse');
     }).observe(el, { childList: true, characterData: true, subtree: true });
   });
+
+  /* Compteur « références restant à acheter » (remplace l'ancien « 100 % compatibilité
+   * garantie », non vérifiable) : lu dans les cartes du catalogue, jamais en dur. */
+  (function () {
+    const el = document.getElementById('ref-stat-todo');
+    if (!el) return;
+    const cards = document.querySelectorAll('.ref-card');
+    const owned = document.querySelectorAll('.ref-card .ref-status-badge.status-achete, .ref-card .ref-status-badge.status-installe').length;
+    el.textContent = String(cards.length - owned);
+  })();
+
+  /* ----------------------------------------------------------------
+   * EN-TÊTE COMPACT SUR TÉLÉPHONE (audit du 11/12/2026)
+   * En dessous de 768 px, la ligne recherche / Mode Établi / Mémo / Imprimer
+   * se replie quand on descend dans la page et revient dès qu'on remonte
+   * (ou qu'on est en haut). CSS : bloc « MOBILE — EN-TÊTE COMPACT ».
+   * ---------------------------------------------------------------- */
+  (function () {
+    let lastY = window.scrollY;
+    let ticking = false;
+    const search = document.getElementById('quick-search');
+    const update = () => {
+      const y = window.scrollY;
+      const mobile = window.matchMedia('(max-width: 768px)').matches;
+      const typing = document.activeElement === search;
+      if (!mobile || y < 120 || typing) {
+        document.body.classList.remove('header-compact');
+      } else if (y > lastY + 6) {
+        document.body.classList.add('header-compact');
+      } else if (y < lastY - 6) {
+        document.body.classList.remove('header-compact');
+      }
+      lastY = y;
+      ticking = false;
+    };
+    window.addEventListener('scroll', () => {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+    }, { passive: true });
+  })();
 
   /* ----------------------------------------------------------------
    * ANIMATIONS DES SCHÉMAS (11/12/2026)
