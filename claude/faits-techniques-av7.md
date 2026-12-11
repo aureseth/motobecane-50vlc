@@ -10,7 +10,7 @@
   - Modification lourde ou coûteuse (ex. changement moteur) : vérifier freins et solidité du cadre, et rappeler l'interdiction de circuler sur la voie publique en cas de dépassement du cadre légal.
 - **RÈGLE STRICTE — Zéro invention :** Ne jamais inventer un chiffre (couple, gicleur, cote, intervalle). Si non sourcé : écrire « ❓ non confirmé ». Distinguer systématiquement un **calcul pur** (formule, géométrie, cinématique : intégrable avec légende explicite) d'une **donnée empirique** non vérifiable.
 - **Hiérarchie des sources :**
-  1. **Documents primaires (font foi) :** `RTM spéciale cyclomoteurs (36 p.)`, `Le Vario MBK`, `Fiche des Mines PDF MCF`. Ils l'emportent sur tout document IA ou forum.
+  1. **Documents primaires (font foi) :** `Manuel général des réparations cyclomoteurs` (Motobécane, constructeur, 57 p., prioritaire sur la RTM), `RTM spéciale cyclomoteurs (36 p.)`, `Le Vario MBK`, `Fiche des Mines PDF MCF`. Ils l'emportent sur tout document IA ou forum.
   2. **Documents d'autres IA / extraits de forums :** Hypothèses à évaluer, jamais des vérités. Croiser la cohérence interne avec les sources primaires et les valeurs déjà calculées sur le site. Une valeur identique entre deux documents IA déjà écartés = origine commune probable, pas une confirmation.
   3. **Certification :** Ne jamais étiqueter une valeur « Certifié Mines/RTM » sur la seule affirmation d'un document — vérifier directement dans le PDF source cité, sinon refuser explicitement et expliquer en direct.
 - **Questions utilisateur :** Non bloquantes → `claude/questions-utilisateur.md`. Bloquantes (danger, coût important, choix irréversible) → en direct, groupées, avec une option recommandée.
@@ -30,13 +30,13 @@
 ### Moteur, Cinématique & Simulateur
 - **Cylindrée & Régimes :** Moteur AV7 `49,93 cm³` (alésage `39,0 mm` × course `41,8 mm`). **Couple max à `~3 000 tr/min`, puissance max à `~4 700 tr/min`** (Fiche des Mines). Aucune valeur en N·m n'est fiable (`3,04 N·m` / `2,94 N·m` des forums/IA = non vérifié) → jamais de courbe de couple chiffrée.
 - **Poulies & Variateur :** Poulie réceptrice `207,5 mm`, diamètre primitif variateur `49,5 mm` (fermé) à `87,5 mm` (ouvert) selon RTM. Remplace l'ancien calcul `210 / 50–95 mm` (`4,20–2,21`).
-- **Circonférence pneu `2 1/4 × 17` :** Le site utilise `1,76 m` ; le PDF MCF donne `1,665 m` sous charge → écart `~6 %` non résolu, à trancher.
+- **Circonférence pneu `2 1/4 × 17` (revu 11/12/2026) :** `1,72 m` = calcul géométrique (diamètre nominal 17 + 2×2,25 = 21,5 pouces) — valeur par défaut du simulateur. `≈ 1,665 m` sous charge (option du simulateur) : redonne 44 km/h à 4 700 tr/min avec les démultiplications RTM, plausible mais estimée. L'ancien `1,76 m` (22 pouces) était trop grand. Le plus sûr : mesurer un tour de roue.
 - **Chaîne secondaire :** Flèche `~1 cm` (RTM), tolérée jusqu'à `1,5 cm` si étirée.
 
 ### Variateur, Embrayage & Couples de Serrage
 - **Graisseur de vilebrequin :** Situé en bout de vilebrequin, à retirer **avant** d'extraire le tambour avec une **clé à pipe de `6 mm`** (filetage `4×75` avant fin 1976, `5×80` après).
 - **Ordre de démontage du variateur :**
-  1. Tambour d'embrayage : **clé à pipe de `14 mm`**, pas à droite (après retrait du graisseur).
+  1. Tambour d'embrayage : **clé à pipe de `14 mm`**, pas à droite ; **ordre du manuel Motobécane : écrou du tambour, puis graisseur, puis extraction**. Repose : frein-filet et **`3 m.kg` (≈ 29 N·m)** ✅ manuel d'atelier Motobécane p. 30.
   2. Circlips et rondelles de calage.
   3. Écrou de joue fixe : **pas à gauche** (desserrage sens **HORAIRE**), **clé à œil ou plate de `35 mm`** (jamais une douille).
   4. Joue fixe : **pas à droite** (filetage classique).
@@ -44,12 +44,12 @@
 - **Blocage du canon de variateur :** Outil-support d'origine réf. `1322` (serré à l'étau) ou alternative maison : deux boulons `M8` dans les trous de fixation serrés à l'étau.
 - **Rotor du volant magnétique :** **Pas à gauche**, **clé carrée mâle de `10 mm`**, couple **`5 m.kg` (`≈ 49 N·m`)** (RTM).
 - **Couples RTM confirmés :** Culasse **`1,2 m.kg` (`≈ 11,8 N·m`)** en croix ; pipe d'admission **`1 m.kg` (`≈ 9,8 N·m`)**.
-- **Couples non sourcés :** Écrou de variateur, écrou d'embrayage, collerette d'échappement, collier de carburateur → indiquer un serrage ferme raisonnable, sans valeur chiffrée inventée.
+- **Couples non sourcés :** Écrou de joue fixe du variateur, collerette d'échappement, collier de carburateur → indiquer un serrage ferme raisonnable, sans valeur chiffrée inventée. (L'écrou d'embrayage est sourcé depuis le 11/12/2026 : 3 m.kg.)
 
 ### Allumage, Carburation & Mélange
 - **Avance à l'allumage :** Valeur constructeur **`2 mm` avant PMH** (RTM). Protocole du site : démarrer à `1,8 mm` et ajuster entre `1,7` et `2 mm` selon comportement (piste plausible pour SHA 15 + carburant moderne, non confirmée). Ne pas descendre à `1,5 mm` (valeur d'infographie IA erronée pour l'AV7).
 - **Rupteurs :** Écartement **`0,35 mm`** (RTM).
-- **Bougie & Antiparasite :** Bougie **NGK B6HS**, écartement électrodes **`0,6 mm`** (RTM — ne pas confondre avec les rupteurs) ; antiparasite **NGK LB05E** (`0,3–0,4 mm`) ; clé à bougie de `21 mm`.
+- **Bougie (revu 11/12/2026) :** écartement électrodes **`0,4 mm`** ✅ manuel d'atelier Motobécane p. 22 (« 4/10 mm ») et texte RTM p. 6 (« 3 à 4/10 ») ; le tableau RTM p. 3 indique `0,6 mm` → contradiction interne de la RTM, le manuel constructeur tranche. Indice thermique 175, culot court 14 mm, clé de `21 mm`. Ne pas confondre avec les rupteurs (`0,35–0,40 mm`).
 - **Gicleur :** Pas de chiffre universel → relever l'existant (`68` sur le SHA 15 actuel), varier d'un seul cran à la fois, relire la bougie. Gain de section `Ø12 → Ø15` : `+56 %` (calcul géométrique pur, pas une mesure de puissance).
 - **Mélange & Carburant :** Huile 100 % synthèse moderne **`2–3 %`** (PDF MCF), `3 %` en rodage ; huile minérale d'époque **`5 %`** (RTM, BP Zoom) ; `1,5 %` = risque de serrage. `SP98` conseillé (protection des joints anciens contre l'éthanol).
 

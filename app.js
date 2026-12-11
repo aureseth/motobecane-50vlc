@@ -978,7 +978,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // --- Cinématique (constantes RTM partagées : PULLEY_DIAM_MM / VARIO_MIN_MM / VARIO_MAX_MM) ---
     const transRatio = parseFloat(simTrans.value) || transmissionProfileRatio;
-    const tireCirc = parseFloat(simTire.value) || 1.76;
+    const tireCirc = parseFloat(simTire.value) || 1.72;
     const currentVarioPct = parseInt(simVario.value, 10);
     const currentRpm = parseInt(simRpm.value, 10);
 
@@ -2817,7 +2817,8 @@ document.addEventListener('DOMContentLoaded', () => {
     html += `<tr><td>Couple écrou de rotor du volant</td><td>5 m.kg (≈49 N·m)</td><td class="print-badge">✅ RTM</td></tr>`;
     html += `<tr><td>Couple écrous de culasse</td><td>1,2 m.kg (≈11,8 N·m)</td><td class="print-badge">✅ RTM</td></tr>`;
     html += `<tr><td>Couple écrous pipe d'admission</td><td>1 m.kg (≈9,8 N·m)</td><td class="print-badge">✅ RTM</td></tr>`;
-    html += `<tr><td>Écartement bougie</td><td>0,6 mm</td><td class="print-badge">✅ RTM</td></tr>`;
+    html += `<tr><td>Écartement bougie</td><td>0,4 mm</td><td class="print-badge">✅ Manuel Motobécane</td></tr>`;
+    html += `<tr><td>Écrou du tambour d'embrayage (clé de 14)</td><td>3 m.kg (≈ 29 N·m) + frein-filet</td><td class="print-badge">✅ Manuel Motobécane</td></tr>`;
     html += `<tr><td>Écartement rupteurs</td><td>0,35 mm</td><td class="print-badge">✅ RTM + 2 sources</td></tr>`;
     html += `<tr><td>Avance à l'allumage (origine)</td><td>2 mm avant PMH</td><td class="print-badge">✅ RTM</td></tr>`;
     html += `<tr><td>Avance à l'allumage (protocole recommandé)</td><td>Démarrer à 1,8 mm, ajuster 1,7–2 mm</td><td class="print-badge">⚠️ non confirmé, piste plausible</td></tr>`;

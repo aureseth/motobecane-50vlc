@@ -13,7 +13,7 @@
  * styles.css pour forcer la mise à jour du cache chez les utilisateurs.
  */
 
-const CACHE_VERSION = 'v31'; // 11/12/2026 : corrections de l'audit (mémo imprimé, recherche, en-tête mobile, cibles tactiles)
+const CACHE_VERSION = 'v32'; // 11/12/2026 : vérification des sources (bougie 0,4 mm, couple tambour 3 m.kg, pneu 1,72 m)
 const CACHE_NAME = `mob50vlc-shell-${CACHE_VERSION}`;
 
 const SHELL_FILES = [
