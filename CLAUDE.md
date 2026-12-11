@@ -4,7 +4,7 @@
 > **Démarrage de session (ordre strict) :**
 > 1. Lire `claude/questions-utilisateur.md` : appliquer les réponses de la section « En attente », puis les déplacer vers « Journal » (`- [JJ/MM/AAAA] question : action`).
 > 2. Lire `claude/checklist-ameliorations.md` pour l'état du chantier en cours (section « État au 11/12/2026 » en tête ; `claude/audit-web-review-24-11-2026.md` et le suivi détaillé A12–I1 ne sont PAS dans le dépôt).
-> 3. **Référence des sources (11/12/2026) :** pour toute question technique, de pièces, d'électricité ou de réglementation, lire `claude/reference-ia-motobecane-50vlc.md` (synthèse des 18 PDF du Projet claude.ai, chaque valeur avec source, page et niveau de confiance ; hiérarchie : manuel Motobécane > RTM > catalogue/MRP > articles > rapports IA). Sa section 6 liste 22 écarts à corriger sur le site (non encore appliqués).
+> 3. **Référence des sources (11/12/2026) :** pour toute question technique, de pièces, d'électricité ou de réglementation, lire `claude/reference-ia-motobecane-50vlc.md` (synthèse des 18 PDF du Projet claude.ai, chaque valeur avec source, page et niveau de confiance ; hiérarchie : manuel Motobécane > RTM > catalogue/MRP > articles > rapports IA). Sa section 6 liste 22 écarts, appliqués au site le 11/12/2026 (`v33`).
 > 4. **Appel référentiel mécanique :** Pour toute tâche touchant au contenu technique, aux réglages, au simulateur ou aux sources, charger impérativement `claude/faits-techniques-av7.md` (`@claude/faits-techniques-av7.md`).
 
 ## 1. Projet
