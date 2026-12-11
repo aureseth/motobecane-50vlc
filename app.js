@@ -3107,9 +3107,10 @@ document.addEventListener('DOMContentLoaded', () => {
     let lastY = window.scrollY;
     let ticking = false;
     const search = document.getElementById('quick-search');
+    const mobileMq = window.matchMedia('(max-width: 768px)');
     const update = () => {
       const y = window.scrollY;
-      const mobile = window.matchMedia('(max-width: 768px)').matches;
+      const mobile = mobileMq.matches;
       const typing = document.activeElement === search;
       if (!mobile || y < 120 || typing) {
         document.body.classList.remove('header-compact');

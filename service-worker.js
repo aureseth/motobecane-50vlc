@@ -6,14 +6,14 @@
  *  - Les pages (navigation) : réseau en priorité, cache en secours si hors ligne.
  *  - Les fichiers statiques du site : cache en priorité (réponse immédiate),
  *    avec une mise à jour en arrière-plan (stale-while-revalidate).
- *  - Tout le reste (polices Google Fonts, etc.) : laissé au réseau normal,
- *    sans bloquer l'installation si une ressource externe est inaccessible.
+ *  - Les polices sont hébergées dans fonts/ et mises en cache avec le shell.
+ *  - Tout le reste (externe) : laissé au réseau normal.
  *
  * Incrémenter CACHE_VERSION à chaque changement notable de index.html/app.js/
  * styles.css pour forcer la mise à jour du cache chez les utilisateurs.
  */
 
-const CACHE_VERSION = 'v32'; // 11/12/2026 : vérification des sources (bougie 0,4 mm, couple tambour 3 m.kg, pneu 1,72 m)
+const CACHE_VERSION = 'v33'; // 11/12/2026 : polices locales (fonts/), favicon en fichier, icônes compressées
 const CACHE_NAME = `mob50vlc-shell-${CACHE_VERSION}`;
 
 const SHELL_FILES = [
@@ -24,7 +24,12 @@ const SHELL_FILES = [
   './manifest.webmanifest',
   './icons/icon-192.png',
   './icons/icon-512.png',
-  './icons/icon-512-maskable.png'
+  './icons/icon-512-maskable.png',
+  './icons/favicon-48.png',
+  './icons/apple-touch-icon.png',
+  './fonts/plus-jakarta-sans-latin.woff2',
+  './fonts/space-grotesk-latin.woff2',
+  './fonts/jetbrains-mono-latin.woff2'
 ];
 
 self.addEventListener('install', (event) => {
@@ -83,8 +88,14 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy));
+          // Ne remplacer la copie hors ligne que par une vraie page d'accueil :
+          // une 404 ou une autre page ne doit pas écraser index.html en cache.
+          const path = url.pathname;
+          const isShellPage = path.endsWith('/') || path.endsWith('/index.html');
+          if (response.ok && isShellPage) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy));
+          }
           return response;
         })
         .catch(() => caches.match('./index.html'))
@@ -92,7 +103,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Fichiers du site (CSS/JS/icônes/manifest) : cache d'abord pour la rapidité
+  // Fichiers du site (CSS/JS/icônes/polices/manifest) : cache d'abord pour la rapidité
   // et le hors-ligne, avec rafraîchissement silencieux en arrière-plan.
   if (isSameOrigin) {
     event.respondWith(
@@ -112,5 +123,5 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Ressources externes (polices Google Fonts, etc.) : comportement réseau normal.
+  // Ressources externes : comportement réseau normal (le site n'en charge plus).
 });
