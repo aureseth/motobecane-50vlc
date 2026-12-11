@@ -3045,6 +3045,37 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   /* ----------------------------------------------------------------
+   * ANIMATIONS DES SCHÉMAS (11/12/2026)
+   * Un bouton « Voir le geste » sous chaque schéma .vsch qui contient des
+   * éléments [data-anim] ; l'animation ne se joue qu'au clic (CSS dans
+   * styles.css, bloc « Animations des gestes »). Générique : aucun code
+   * par schéma, il suffit d'ajouter data-anim (+ style --d / transform-origin).
+   * ---------------------------------------------------------------- */
+  document.querySelectorAll('.tuto-svg-wrap svg.vsch').forEach(svg => {
+    const parts = svg.querySelectorAll('[data-anim]');
+    if (!parts.length) return;
+    let end = 0;
+    parts.forEach(p => {
+      const d = parseFloat(getComputedStyle(p).getPropertyValue('--d')) || 0;
+      end = Math.max(end, d + 1.8);
+    });
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'vsch-play';
+    btn.textContent = '▶ Voir le geste';
+    let timer = null;
+    btn.addEventListener('click', () => {
+      svg.classList.remove('is-playing');
+      void svg.getBoundingClientRect(); // relance l'animation si on reclique
+      svg.classList.add('is-playing');
+      btn.textContent = '↻ Revoir le geste';
+      clearTimeout(timer);
+      timer = setTimeout(() => svg.classList.remove('is-playing'), end * 1000 + 200);
+    });
+    svg.insertAdjacentElement('afterend', btn);
+  });
+
+  /* ----------------------------------------------------------------
    * SOMMAIRES D'ONGLET & SECTIONS REPLIABLES (UX-05)
    * ---------------------------------------------------------------- */
   document.querySelectorAll('.tab-toc a[href^="#"]').forEach(link => {

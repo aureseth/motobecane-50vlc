@@ -16,6 +16,7 @@ Liste initiale du 7 novembre 2026, remise à jour le 11 décembre 2026.
 - [x] (2e lot) Les 43 schémas des 9 autres tutoriels refaits dans le même style (vue de face pour ce qui se tourne, avant/après ou mauvais/bon pour ce qui se dépose ou se contrôle, listes numérotées pour les ordres d'opération). Seuls les chiffres déjà écrits dans les étapes sont repris. Légendes réécrites ; tutoriel « Broute » renuméroté FIG 7.x (il portait par erreur FIG 10.x comme « Mélange pauvre »).
 - [x] (2e lot) Mobile : texte des schémas plus grand (15-16 px dans le dessin) et largeur minimale de 460 px sous 600 px d'écran, avec défilement horizontal dans le cadre du schéma (la page, elle, ne déborde pas). `CACHE_VERSION` → `v28`.
 
+- [x] (3e lot) Animations des gestes : bouton « ▶ Voir le geste » sous 48 schémas (rotation dans le bon sens pour ce qui se visse/dévisse, pièce qui sort ou se pose, étapes qui s'allument dans l'ordre, cadre « Après » qui apparaît). Jouées au clic seulement ; statiques à l'impression et si l'appareil demande moins d'animations. `CACHE_VERSION` → `v30`.
 ## Points ouverts
 - [x] Site en ligne vérifié par l'utilisateur le 11/12 (nouveaux schémas visibles, site installable).
 - [x] « Moryama » (précisé par l'utilisateur le 11/12 : allumage électronique, passage du circuit en 12 V, ampoules à changer) : déjà présenté comme piste lourde et non indispensable dans l'onglet Électricité ; mention complétée dans le diagnostic, fiche ajoutée au glossaire, puissances d'ampoules 12 V non sourcées remplacées par « selon le kit ».

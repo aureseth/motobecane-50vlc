@@ -2398,6 +2398,41 @@ body.theme-dark .vsch [stroke="#166534"] { stroke: var(--ok-text) !important; }
 body.theme-dark .vsch [stroke="#991B1B"] { stroke: var(--danger-text) !important; }
 body.theme-dark .vsch rect[fill="#FFFFFF"],
 body.theme-dark .vsch circle[fill="#FFFFFF"] { fill: var(--bg-subtle) !important; }
+/* Animations des gestes (11/12/2026) : jouées uniquement au clic sur « Voir le geste »
+   (classe .is-playing posée par app.js, section « ANIMATIONS DES SCHÉMAS »).
+   Au repos et à l'impression, le schéma reste statique et complet. */
+.vsch [data-anim] { transform-box: view-box; }
+.vsch.is-playing [data-anim] { animation-duration: 1.2s; animation-delay: var(--d, 0s); animation-fill-mode: both; animation-timing-function: ease-in-out; }
+.vsch.is-playing [data-anim="rot-ccw"] { animation-name: vsch-rot-ccw; animation-duration: 1.6s; }
+.vsch.is-playing [data-anim="rot-cw"]  { animation-name: vsch-rot-cw;  animation-duration: 1.6s; }
+.vsch.is-playing [data-anim="out-r"]   { animation-name: vsch-out-r; }
+.vsch.is-playing [data-anim="out-up"]  { animation-name: vsch-out-up; }
+.vsch.is-playing [data-anim="pop"]     { animation-name: vsch-pop; animation-duration: .5s; }
+.vsch.is-playing [data-anim="pulse"]   { animation-name: vsch-pulse; animation-duration: .8s; animation-iteration-count: 2; }
+.vsch.is-playing [data-anim="seq"]     { animation-name: vsch-seq; animation-duration: .6s; }
+.vsch.is-playing [data-anim="flash"]   { animation-name: vsch-flash; animation-duration: .9s; }
+.vsch.is-playing [data-anim="reveal"]  { animation-name: vsch-reveal; animation-duration: .9s; }
+.vsch [data-anim="flash"] { opacity: 0; }
+@keyframes vsch-rot-ccw { 0%, 15% { transform: rotate(0); } 100% { transform: rotate(-120deg); } }
+@keyframes vsch-rot-cw  { 0%, 15% { transform: rotate(0); } 100% { transform: rotate(120deg); } }
+@keyframes vsch-out-r   { 0% { transform: translateX(0); opacity: 1; } 100% { transform: translateX(70px); opacity: 0; } }
+@keyframes vsch-out-up  { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(-50px); opacity: 0; } }
+@keyframes vsch-pop     { 0% { transform: scale(0); opacity: 0; } 70% { transform: scale(1.25); opacity: 1; } 100% { transform: scale(1); } }
+@keyframes vsch-pulse   { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+@keyframes vsch-seq     { 0% { opacity: .15; transform: translateX(-10px); } 100% { opacity: 1; transform: none; } }
+@keyframes vsch-reveal  { 0% { opacity: 0; transform: translateY(8px); } 100% { opacity: 1; transform: none; } }
+@keyframes vsch-flash   { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+.vsch-play { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 6px 14px;
+  border: 1px solid var(--border-color); border-radius: var(--radius-sm); background: var(--surface, #fff); color: var(--text-main);
+  font: inherit; font-size: .88rem; font-weight: 600; cursor: pointer; }
+.vsch-play:hover { border-color: var(--primary-orange); color: var(--primary-orange); }
+.vsch-play:focus-visible { outline: 3px solid var(--primary-orange); outline-offset: 2px; }
+body.theme-dark .vsch-play { background: var(--bg-subtle); }
+@media (prefers-reduced-motion: reduce) {
+  .vsch.is-playing [data-anim] { animation: none !important; }
+  .vsch-play { display: none; }
+}
+@media print { .vsch-play { display: none !important; } }
 /* Mobile : les schémas gardent une largeur lisible et défilent dans leur cadre */
 @media (max-width: 600px) {
   .tuto-svg-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
