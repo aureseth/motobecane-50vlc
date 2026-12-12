@@ -720,6 +720,7 @@ document.addEventListener('DOMContentLoaded', () => {
           { keywords: ['gicleur', 'polini', 'sha', 'carbu', 'carburateur', 'dellorto'], tab: 'tab-carburation' },
           { keywords: ['melange', 'huile', 'essence', 'plein', 'bidon', 'sp98', 'synthese', 'dosette', 'beaker', '5.2', '5,2'], tab: 'tab-melangeur' },
           { keywords: ['masselotte', 'transval', 'courroie', 'hutchinson', 'silentbloc', 'embrayage'], tab: 'tab-embrayage' },
+          { keywords: ['piege', 'astuce', 'cuivre', 'recuit', 'joint', 'risque'], tab: 'tab-tips' },
           { keywords: ['reference', 'prix', 'marchand', 'achat', 'magasin', 'boutique', 'piece', 'catalogue', 'tarif'], tab: 'tab-references' }
         ].map(item => ({ ...item, keywords: item.keywords.map(normalizeSearch) }));
 
@@ -2789,6 +2790,27 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       if (glossaireEmptyMsg) {
         glossaireEmptyMsg.style.display = visibleCount === 0 ? '' : 'none';
+      }
+    });
+  }
+
+  /* Registre des risques (onglet Pièges & Astuces, 12/12/2026) : même filtre
+   * que le glossaire, insensible à la casse et aux accents. */
+  const risquesSearch = document.getElementById('risques-search');
+  const risquesList = document.getElementById('risques-list');
+  const risquesEmptyMsg = document.getElementById('risques-empty-msg');
+  if (risquesSearch && risquesList) {
+    const risquesItems = Array.from(risquesList.querySelectorAll('.risque-item'));
+    risquesSearch.addEventListener('input', () => {
+      const query = normalizeForSearch(risquesSearch.value.trim());
+      let visibleCount = 0;
+      risquesItems.forEach((item) => {
+        const match = query === '' || normalizeForSearch(item.textContent || '').includes(query);
+        item.style.display = match ? '' : 'none';
+        if (match) visibleCount += 1;
+      });
+      if (risquesEmptyMsg) {
+        risquesEmptyMsg.style.display = visibleCount === 0 ? '' : 'none';
       }
     });
   }

@@ -13,7 +13,7 @@
  * styles.css pour forcer la mise à jour du cache chez les utilisateurs.
  */
 
-const CACHE_VERSION = 'v37'; // 12/12/2026 : audit UX lots 2-3 (onglet Sources, sauvegarde, en-tête mobile, sources des fiches A4, accessibilité)
+const CACHE_VERSION = 'v38'; // 12/12/2026 : onglet Pièges & Astuces (registre des risques), joints cuivre, corrections culasse et pot
 const CACHE_NAME = `mob50vlc-shell-${CACHE_VERSION}`;
 
 const SHELL_FILES = [
