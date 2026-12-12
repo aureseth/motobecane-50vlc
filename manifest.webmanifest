@@ -1,7 +1,7 @@
 {
   "name": "Guide Motobécane 50 VLC — Atelier AV7",
   "short_name": "Mob 50 VLC",
-  "description": "Guide technique, didactique et interactif pour l'entretien et l'optimisation discrète d'une Motobécane 50 VLC (moteur AV7).",
+  "description": "Guide d'atelier pour restaurer et entretenir une Motobécane 50 VLC (moteur AV7), valeurs sourcées.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

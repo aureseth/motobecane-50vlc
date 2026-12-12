@@ -565,7 +565,17 @@ document.addEventListener('DOMContentLoaded', () => {
       h += '</div></section>';
     });
 
-    h += '<footer class="pt-foot"><p><strong>Repères :</strong> ✅ confirmé par une source citée sur le site · ⚠️ danger ou risque de casse · ❓ non confirmé, ne jamais inventer une valeur.</p>';
+    // Sources citées dans la fiche (audit UX 12/12/2026, R11) : relevées dans le texte du tutoriel
+    const srcText = (panel.textContent || '').replace(/\s+/g, ' ');
+    const srcRe = /(manuel d'atelier Motobécane|manuel Motobécane|manuel d'atelier|Revue Technique Motocycliste|RTM|classeur électri\w+(?: Motobécane)?|plan(?: de câblage)? 10133|catalogue(?: de pièces)?|MAN|ELEC|SCH|CAT)\s*(?:\(|,)?\s*(?:PDF|p\.)\s*\d+(?:\s*(?:,|et|à|-)\s*\d+)*/gi;
+    const srcSet = [];
+    (srcText.match(srcRe) || []).forEach((m) => {
+      const t = m.replace(/\s*[(,]\s*(PDF|p\.)/i, ' $1').replace(/\s+/g, ' ').trim();
+      if (!srcSet.some((x) => x.toLowerCase() === t.toLowerCase())) srcSet.push(t);
+    });
+    h += '<footer class="pt-foot">';
+    h += '<p><strong>Sources citées dans cette fiche :</strong> ' + (srcSet.length ? ptEsc(srcSet.join(' · ')) : 'voir l\'onglet « Sources & Inconnues » du site') + '.</p>';
+    h += '<p><strong>Repères :</strong> ✅ confirmé par une source citée · ⚠️ danger, risque de casse ou valeur non issue du constructeur · ❓ non confirmé, ne jamais inventer une valeur.</p>';
     h += '<p>Guide Motobécane 50 VLC (moteur AV7) — fiche imprimée le ' + ptEsc(today) + '.</p></footer>';
     h += '</article>';
 
@@ -597,6 +607,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     document.body.classList.remove('print-mode-memo', 'print-mode-export');
     document.body.classList.add('print-mode-tuto');
+    // Audit UX 12/12/2026 (R11) : Firefox imprime ses propres en-têtes et pieds de page
+    showToast('Astuce : dans la fenêtre d\'impression, décochez « En-têtes et pieds de page » pour une fiche propre.', { type: 'info', duration: 6000 });
     // Laisse le navigateur appliquer le style avant d'ouvrir l'aperçu
     // (même délai que l'export PDF).
     window.setTimeout(() => window.print(), 50);
@@ -2416,7 +2428,9 @@ document.addEventListener('DOMContentLoaded', () => {
   function loadOdo() {
     try {
       const raw = store.get(ODO_KEY);
-      return raw ? JSON.parse(raw) : null;
+      const odo = raw ? JSON.parse(raw) : null;
+      // Donnée abîmée ou importée d'un autre format : ignorée plutôt que de bloquer la page
+      return odo && typeof odo.km === 'number' && isFinite(odo.km) ? odo : null;
     } catch (e) { return null; }
   }
 
@@ -3033,7 +3047,7 @@ document.addEventListener('DOMContentLoaded', () => {
       store.set(THEME_HINT_KEY, '1');
       showToast('En atelier ? Le Mode Établi (fond sombre) se lit mieux avec des mains sales et peu de lumière.', {
         type: 'info',
-        duration: 0,
+        duration: 9000, // audit UX 12/12/2026 (R10) : ne reste plus posée sur le contenu
         actionLabel: 'Activer 🌙',
         onAction: () => setTheme(true)
       });
@@ -3290,4 +3304,67 @@ document.addEventListener('DOMContentLoaded', () => {
       if (open && document.activeElement && open.contains(document.activeElement)) document.activeElement.blur();
     }
   });
+
+  /* -----------------------------------------------------------------
+   * SAUVEGARDE / RESTAURATION DES DONNÉES LOCALES (audit UX 12/12/2026, R6)
+   * Exporte toutes les clés « motobecane_50vcl_* » dans un fichier JSON ;
+   * l'import vérifie le format, demande confirmation, puis recharge la page.
+   * ----------------------------------------------------------------- */
+  const BACKUP_PREFIX = 'motobecane_50vcl_';
+  function collectBackup() {
+    const data = {};
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && k.indexOf(BACKUP_PREFIX) === 0) data[k] = localStorage.getItem(k);
+      }
+    } catch (e) { /* stockage indisponible */ }
+    return { app: 'motobecane-50vlc', version: 1, exporteLe: new Date().toISOString(), data };
+  }
+  function parseBackup(text) {
+    let obj;
+    try { obj = JSON.parse(text); } catch (e) { return { ok: false, erreur: 'Fichier illisible (JSON invalide).' }; }
+    if (!obj || obj.app !== 'motobecane-50vlc' || obj.version !== 1 || typeof obj.data !== 'object' || obj.data === null || Array.isArray(obj.data)) {
+      return { ok: false, erreur: 'Ce fichier n\'est pas une sauvegarde de ce site.' };
+    }
+    const entries = Object.entries(obj.data).filter(([k, v]) => k.indexOf(BACKUP_PREFIX) === 0 && typeof v === 'string');
+    if (!entries.length) return { ok: false, erreur: 'La sauvegarde est vide.' };
+    return { ok: true, entries, date: obj.exporteLe };
+  }
+  const btnBackupExport = document.getElementById('btn-backup-export');
+  if (btnBackupExport) {
+    btnBackupExport.addEventListener('click', () => {
+      const backup = collectBackup();
+      const n = Object.keys(backup.data).length;
+      const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `sauvegarde-50vlc-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      showToast(n ? `Sauvegarde téléchargée (${n} élément${n > 1 ? 's' : ''}).` : 'Rien à sauvegarder pour l\'instant : aucune donnée saisie.', { type: 'info', duration: 4000 });
+    });
+  }
+  const backupInput = document.getElementById('backup-import-input');
+  if (backupInput) {
+    backupInput.addEventListener('change', () => {
+      const file = backupInput.files && backupInput.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const res = parseBackup(String(reader.result || ''));
+        backupInput.value = '';
+        if (!res.ok) { showToast(res.erreur, { type: 'warning', duration: 5000 }); return; }
+        const when = res.date ? ` du ${new Date(res.date).toLocaleDateString('fr-FR')}` : '';
+        showToast(`Restaurer la sauvegarde${when} (${res.entries.length} éléments) ? Les données actuelles de ce navigateur seront remplacées.`, {
+          type: 'warning', duration: 0, actionLabel: 'Restaurer',
+          onAction: () => {
+            res.entries.forEach(([k, v]) => store.set(k, v));
+            window.location.reload();
+          }
+        });
+      };
+      reader.readAsText(file);
+    });
+  }
 });

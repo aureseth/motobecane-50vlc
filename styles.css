@@ -6121,3 +6121,25 @@ body.theme-dark .info-tip-bubble strong { color: #9A3412; }
 .tip-wrap:hover .info-tip-bubble,
 .info-tip:focus-visible + .info-tip-bubble,
 .tip-wrap.is-open .info-tip-bubble { display: block; }
+
+/* Audit UX 12/12/2026 (R6) : carnet de référence + sauvegarde */
+.carnet-hub-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.carnet-hub-actions label.btn { cursor: pointer; }
+.visually-hidden-input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.carnet-hub-actions label.btn:focus-within { box-shadow: 0 0 0 3px rgba(202, 57, 0, 0.35); }
+
+/* Audit UX 12/12/2026 (R10) : sur téléphone, recherche + trois boutons-icônes sur une seule ligne */
+@media (max-width: 768px) {
+  .site-header .header-actions { display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; width: 100%; }
+  .site-header .header-actions .search-wrap { flex: 1 1 auto; min-width: 0; }
+  .site-header .header-actions .search-input { width: 100%; min-width: 0; }
+  .site-header .header-actions .btn { flex: 0 0 44px; width: 44px; height: 44px; padding: 0; gap: 0; }
+  .site-header .header-actions .btn-label,
+  .site-header .header-actions .theme-text { display: none; }
+}
+@media (max-width: 768px) {
+  .site-header .header-actions #btn-theme-toggle .theme-text { display: none !important; }
+}
+@media (max-width: 768px) {
+  .specs-ribbon-left { flex-wrap: wrap; row-gap: 4px; }
+}
