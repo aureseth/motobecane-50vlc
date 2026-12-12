@@ -46,7 +46,7 @@
 - **Couples non sourcés :** Écrou de joue fixe du variateur, collerette d'échappement, collier de carburateur → indiquer un serrage ferme raisonnable, sans valeur chiffrée inventée. (L'écrou d'embrayage est sourcé depuis le 11/12/2026 : 3 m.kg.)
 
 ### Allumage, Carburation & Mélange
-- **Avance à l'allumage :** Valeur constructeur **`2 mm` avant PMH** (RTM). Protocole du site : démarrer à `1,8 mm` et ajuster entre `1,7` et `2 mm` selon comportement (piste plausible pour SHA 15 + carburant moderne, non confirmée). Ne pas descendre à `1,5 mm` (valeur d'infographie IA erronée pour l'AV7).
+- **Avance à l'allumage (décision du propriétaire, 12/12/2026) :** **`1,8 mm` avant PMH recommandé en 2026** (essence et huile actuelles, ⚠️ non issu du constructeur) ; **`2 mm` = valeur d'origine** ✅ (manuel PDF 20, 32 ; RTM PDF 3, 20). Sur le site : afficher 1,8 mm avec une info-bulle « i » qui donne les deux valeurs. Revenir vers 2 mm en cas de cliquetis ou d'essoufflement. Ne pas descendre à `1,5 mm` (valeur d'infographie IA erronée pour l'AV7).
 - **Rupteurs :** Écartement **`0,30–0,40 mm`, réglé à `0,35`** (manuel p. 22).
 - **Bougie (revu 11/12/2026) :** écartement électrodes **`0,4 mm`** ✅ manuel d'atelier Motobécane p. 22 (« 4/10 mm ») et texte RTM p. 6 (« 3 à 4/10 ») ; le tableau RTM p. 3 indique `0,6 mm` → contradiction interne de la RTM, le manuel constructeur tranche. Indice thermique 175, culot court 14 mm, clé de `21 mm`. Ne pas confondre avec les rupteurs (`0,35–0,40 mm`).
 - **Gicleur :** Pas de chiffre universel → relever l'existant (`68` sur le SHA 15 actuel), varier d'un seul cran à la fois, relire la bougie. Gain de section `Ø12 → Ø15` : `+56 %` (calcul géométrique pur, pas une mesure de puissance).

@@ -6054,3 +6054,70 @@ body.theme-dark { --link-color: #7DD3FC; }
   white-space: nowrap;
 }
 @media print { .ribbon-pill-conf, .specs-ribbon-legend { color: inherit; } }
+
+/* =================================================================
+   INFO-BULLE « i » (12/12/2026) — composant générique.
+   Règle du site : toute valeur qui a une valeur d'origine et une valeur
+   recommandée/retenue différentes (ou deux sources en désaccord) porte
+   un « i » ; l'explication s'affiche au survol, au focus clavier et au
+   toucher (app.js, section « INFO-BULLES »). À l'impression, l'explication
+   est imprimée en clair à la place du « i ».
+   ================================================================= */
+.tip-wrap { position: relative; display: inline-block; vertical-align: baseline; }
+.info-tip {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 1.15em; height: 1.15em; min-width: 18px; min-height: 18px;
+  margin: 0 0.15em; padding: 0;
+  border-radius: 50%; border: 1.5px solid var(--primary-orange);
+  background: transparent; color: var(--primary-orange);
+  font: italic 700 0.78em/1 Georgia, 'Times New Roman', serif;
+  cursor: help; vertical-align: 0.1em;
+}
+.info-tip::after { content: ''; position: absolute; inset: -12px; } /* cible tactile ≈ 44 px */
+.info-tip:hover, .info-tip:focus-visible, .tip-wrap.is-open .info-tip {
+  background: var(--primary-orange); color: #fff; outline: none;
+}
+.info-tip:focus-visible { box-shadow: 0 0 0 3px rgba(202, 57, 0, 0.35); }
+.info-tip-bubble {
+  position: absolute; z-index: 60; bottom: calc(100% + 8px); left: 50%;
+  transform: translateX(calc(-50% + var(--tip-shift, 0px)));
+  width: max-content; max-width: min(320px, calc(100vw - 24px));
+  padding: 10px 12px; border-radius: 8px;
+  background: #0F172A; color: #F8FAFC; border: 1px solid #334155;
+  font: 400 0.82rem/1.45 var(--font-body, system-ui, sans-serif);
+  font-style: normal; text-align: left; white-space: normal;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.28);
+  visibility: hidden; opacity: 0; pointer-events: none;
+  transition: opacity 0.12s ease, visibility 0.12s;
+}
+.info-tip-bubble strong { color: #FDBA74; }
+.tip-wrap.tip-below .info-tip-bubble { bottom: auto; top: calc(100% + 8px); }
+.tip-wrap:hover .info-tip-bubble,
+.info-tip:focus-visible + .info-tip-bubble,
+.tip-wrap.is-open .info-tip-bubble { visibility: visible; opacity: 1; pointer-events: auto; }
+body.theme-dark .info-tip-bubble { background: #F8FAFC; color: #0F172A; border-color: #CBD5E1; }
+body.theme-dark .info-tip-bubble strong { color: #9A3412; }
+@media (prefers-reduced-motion: reduce) { .info-tip-bubble { transition: none; } }
+@media print {
+  .info-tip { display: none !important; }
+  .tip-wrap { display: inline; position: static; }
+  .info-tip-bubble {
+    position: static !important; visibility: visible !important; opacity: 1 !important;
+    transform: none !important; display: inline; max-width: none; width: auto;
+    padding: 0; border: 0; box-shadow: none; background: none !important; color: inherit !important;
+    font-size: 0.9em; font-style: italic;
+  }
+  .info-tip-bubble strong { color: inherit !important; }
+  .info-tip-bubble::before { content: ' ('; }
+  .info-tip-bubble::after { content: ')'; }
+}
+/* L'info-bulle garde sa taille de pastille sur mobile : la zone tactile de 44 px
+   est fournie par .info-tip::after (inset -12px), pas par min-height. */
+.info-tip, body .info-tip { width: 18px !important; height: 18px !important; min-width: 18px !important; min-height: 18px !important; padding: 0 !important; line-height: 1 !important; }
+.info-tip-bubble strong, .step-box-alert .info-tip-bubble strong { display: inline !important; margin: 0 !important; }
+.meta-badge .tip-wrap, .step-box-alert strong .tip-wrap { font-weight: 400; }
+/* Bulle fermée = display:none (une bulle seulement invisible élargissait la page sur mobile). */
+.info-tip-bubble { display: none; }
+.tip-wrap:hover .info-tip-bubble,
+.info-tip:focus-visible + .info-tip-bubble,
+.tip-wrap.is-open .info-tip-bubble { display: block; }

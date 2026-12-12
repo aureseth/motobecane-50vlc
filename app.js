@@ -513,7 +513,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const kicker = ov.querySelector('.sub-heading');
     const titleEl = ov.querySelector('.tuto-overview-title');
     const title = titleEl ? ptPlain(titleEl) : 'Tutoriel';
-    const badges = Array.from(ov.querySelectorAll('.meta-badge')).map(b => ptStripLeadEmoji(ptPlain(b)));
+    const badges = Array.from(ov.querySelectorAll('.meta-badge')).map(b => { const c = b.cloneNode(true); c.querySelectorAll('.tip-wrap').forEach(n => n.remove()); return ptStripLeadEmoji(ptPlain(c)); }); // info-bulle retirée du badge : l'explication est imprimée dans l'encadré d'alerte
     const tools = Array.from(ov.querySelectorAll('.tool-tag')).map(t => ptPlain(t));
     const ovAlerts = Array.from(ov.querySelectorAll('.step-box-alert')).map(ptBoxHtml);
     const today = new Date().toLocaleDateString('fr-FR');
@@ -3231,4 +3231,63 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('popstate', openTabFromHash);
   window.addEventListener('hashchange', openTabFromHash);
   setTimeout(openTabFromHash, 0);
+
+  /* -----------------------------------------------------------------
+   * INFO-BULLES « i » (12/12/2026) — générique, aucun code par valeur.
+   * Survol et focus clavier : CSS. Toucher / clic : bascule .is-open.
+   * Échap ou clic ailleurs : ferme. La bulle est recalée pour rester
+   * dans l'écran (variable --tip-shift) et passe sous le « i » si elle
+   * manque de place au-dessus.
+   * ----------------------------------------------------------------- */
+  function placeTip(wrap) {
+    const bubble = wrap.querySelector('.info-tip-bubble');
+    if (!bubble) return;
+    wrap.style.setProperty('--tip-shift', '0px');
+    wrap.classList.remove('tip-below');
+    const r = bubble.getBoundingClientRect();
+    const margin = 12;
+    let shift = 0;
+    if (r.left < margin) shift = margin - r.left;
+    const vv = window.visualViewport;
+    const vw = Math.min(document.documentElement.clientWidth || window.innerWidth, vv ? vv.width + vv.offsetLeft : window.innerWidth);
+    if (r.right > vw - margin) shift = (vw - margin) - r.right;
+    wrap.style.setProperty('--tip-shift', `${Math.round(shift)}px`);
+    if (r.top < margin) wrap.classList.add('tip-below');
+  }
+  function closeTips(except) {
+    document.querySelectorAll('.tip-wrap.is-open').forEach((w) => {
+      if (w === except) return;
+      w.classList.remove('is-open');
+      const b = w.querySelector('.info-tip');
+      if (b) b.setAttribute('aria-expanded', 'false');
+    });
+  }
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest && e.target.closest('.info-tip');
+    if (!btn) { if (!(e.target.closest && e.target.closest('.info-tip-bubble'))) closeTips(null); return; }
+    e.preventDefault();
+    e.stopPropagation();
+    const wrap = btn.closest('.tip-wrap');
+    if (!wrap) return;
+    const open = !wrap.classList.contains('is-open');
+    closeTips(wrap);
+    wrap.classList.toggle('is-open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) placeTip(wrap);
+  }, true); // phase de capture : certaines cartes (étapes de tutoriel) arrêtent la propagation du clic
+  document.addEventListener('mouseover', (e) => {
+    const wrap = e.target.closest && e.target.closest('.tip-wrap');
+    if (wrap) placeTip(wrap);
+  });
+  document.addEventListener('focusin', (e) => {
+    const wrap = e.target.closest && e.target.closest('.tip-wrap');
+    if (wrap) placeTip(wrap);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      const open = document.querySelector('.tip-wrap.is-open, .tip-wrap:focus-within');
+      closeTips(null);
+      if (open && document.activeElement && open.contains(document.activeElement)) document.activeElement.blur();
+    }
+  });
 });
