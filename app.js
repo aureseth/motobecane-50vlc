@@ -55,6 +55,12 @@ document.addEventListener('DOMContentLoaded', () => {
     button.addEventListener('click', () => {
       const targetTabId = button.getAttribute('data-tab');
 
+      // Lien direct (audit 12/12/2026, R9) : l'adresse suit l'onglet ouvert (#tab-…),
+      // pour partager un onglet ou y revenir avec le bouton Retour.
+      if (targetTabId && location.hash !== '#' + targetTabId) {
+        try { history.pushState(null, '', '#' + targetTabId); } catch (e) { /* file:// ou contexte restreint */ }
+      }
+
       // Update button states
       navButtons.forEach(btn => btn.classList.remove('active'));
       button.classList.add('active');
@@ -888,8 +894,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const speedKmH = (wheelRpm * tireCirc * 60) / 1000;
     const speedGpsStr = speedKmH.toFixed(1);
 
-    // 5. Compteur mécanique Huret vintage (+7% d'optimisme mécanique d'époque) :
-    const huretSpeed = Math.round(speedKmH * 1.07);
+    // 5. Compteur d'époque : écart aiguille / vitesse réelle non sourcé (❓, audit 12/12/2026) :
+    //    aucun facteur appliqué, le cadran affiche « ❓ ».
+    const huretSpeed = '❓';
 
     if (simSpeedGps) simSpeedGps.textContent = speedGpsStr;
     if (simSpeedHuret) simSpeedHuret.textContent = huretSpeed;
@@ -900,7 +907,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const simSpeedAlert = document.getElementById('sim-speed-alert');
     const simSpeedAlertText = document.getElementById('sim-speed-alert-text');
     if (simSpeedAlert && simSpeedAlertText) {
-      if (speedKmH >= 60) {
+      if (speedKmH > 45 && speedKmH < 50) {
+        simSpeedAlert.style.display = 'block';
+        simSpeedAlertText.textContent = "Au-delà de 45 km/h, la machine sort du cadre légal d'un cyclomoteur : contrôle technique et déclaration à l'assureur sous 15 jours en cas de modification (voir l'onglet Sécurité & Légalité). Réglage réservé au circuit fermé.";
+      } else if (speedKmH >= 60) {
         simSpeedAlert.style.display = 'block';
         simSpeedAlertText.textContent = "Au-delà de 60 km/h simulés, le cadre, la fourche, les roulements de direction et la transmission d'origine (plus de 50 ans) sont sollicités bien au-delà de leur usage prévu. Avant d'y viser en conditions réelles : freins (état des mâchoires/câbles), pneus (pression, usure, âge de la gomme) et jeux de direction/roues à vérifier sérieusement. Cette vitesse dépasse aussi largement le cadre légal d'un cyclomoteur (voir l'onglet Archives & Mines).";
       } else if (speedKmH >= 50) {
@@ -3204,4 +3214,21 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+
+  /* -----------------------------------------------------------------
+   * LIENS DIRECTS VERS LES ONGLETS (audit 12/12/2026, R9)
+   * Ouvre l'onglet indiqué par l'adresse (#tab-…) au chargement et lors
+   * d'un Retour / Suivant du navigateur.
+   * ----------------------------------------------------------------- */
+  function openTabFromHash() {
+    const id = decodeURIComponent((location.hash || '').slice(1));
+    if (!/^tab-[a-z0-9-]+$/.test(id)) return;
+    const btn = document.querySelector(`.nav-btn[data-tab="${id}"]`);
+    const pane = document.getElementById(id);
+    if (!btn || !pane || pane.classList.contains('active')) return;
+    btn.click();
+  }
+  window.addEventListener('popstate', openTabFromHash);
+  window.addEventListener('hashchange', openTabFromHash);
+  setTimeout(openTabFromHash, 0);
 });

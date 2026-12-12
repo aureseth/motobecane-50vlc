@@ -13,7 +13,7 @@
  * styles.css pour forcer la mise à jour du cache chez les utilisateurs.
  */
 
-const CACHE_VERSION = 'v34'; // 11/12/2026 : 22 corrections de la référence (stop 6V 4W, 1,85 ch RTM, jeux, CT 2024…)
+const CACHE_VERSION = 'v35'; // 12/12/2026 : audit UX lot 1 (réf. Zener 21465, bandeau badgé, simulateur 5 000 tr/min sans +7 %, voix neutre, liens #tab-…)
 const CACHE_NAME = `mob50vlc-shell-${CACHE_VERSION}`;
 
 const SHELL_FILES = [

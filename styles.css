@@ -6037,3 +6037,20 @@ body.theme-dark { --link-color: #7DD3FC; }
   /* Pastilles « Fiche ↗ » / « Réf. ↗ » insérées dans le texte : plus grandes sans casser la ligne */
   .tab-pane button.ref-jump-pill { min-height: 32px; padding: 6px 10px; }
 }
+
+/* Audit 12/12/2026 (R4) : badge de confiance sur le bandeau machine */
+.ribbon-pill-conf {
+  font-size: 0.7rem;
+  line-height: 1;
+  cursor: help;
+}
+.specs-ribbon-legend {
+  font-size: 0.68rem;
+  color: var(--on-dark-faint);
+  border: 1px dashed var(--overlay-3);
+  border-radius: var(--radius-full);
+  padding: 1px 8px;
+  cursor: help;
+  white-space: nowrap;
+}
+@media print { .ribbon-pill-conf, .specs-ribbon-legend { color: inherit; } }
