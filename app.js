@@ -416,8 +416,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* -----------------------------------------------------------------
    * 6. IMPRESSION DE LA FICHE D'ÉTABLI
-   * (le bouton générique « Imprimer » a été retiré le 06/12 : doublon de Ctrl+P ;
-   * l'impression utile = « Imprimer la fiche A4 de ce tutoriel », section 6b)
+   * (bouton « Imprimer » de l'en-tête : section 6b, après printActiveTuto)
    * ----------------------------------------------------------------- */
   // Illustration de l'onglet Archives : réutilise l'image de la bannière
   // « Première visite » pour ne pas dupliquer ~20 Ko de données base64.
@@ -614,6 +613,23 @@ document.addEventListener('DOMContentLoaded', () => {
     window.setTimeout(() => window.print(), 50);
   }
   if (btnPrintTuto) btnPrintTuto.addEventListener('click', printActiveTuto);
+
+  // Bouton « Imprimer » de l'en-tête (17/12/2026) : il était resté dans l'en-tête
+  // sans aucun code depuis le 06/12 (clic sans effet). Onglet Tutoriels : fiche A4
+  // du tutoriel affiché ; ailleurs : l'onglet affiché seul, sans l'interface
+  // (règles @media print par défaut de styles.css).
+  const btnPrintHeader = document.getElementById('btn-print');
+  if (btnPrintHeader) {
+    btnPrintHeader.addEventListener('click', () => {
+      const activeTab = document.querySelector('.tab-pane.active');
+      if (activeTab && activeTab.id === 'tab-tutos' && document.querySelector('.tutorial-panel.active')) {
+        printActiveTuto();
+        return;
+      }
+      document.body.classList.remove('print-mode-memo', 'print-mode-export', 'print-mode-tuto');
+      window.setTimeout(() => window.print(), 50);
+    });
+  }
 
   // Deuxième bouton en bas de chaque tutoriel (générique : ajouté par JS, rien à
   // recopier dans index.html quand un tutoriel est ajouté).
@@ -2858,7 +2874,7 @@ document.addEventListener('DOMContentLoaded', () => {
     html += `</div>`;
 
     // --- Valeurs techniques confirmées (statique, honnête : uniquement ce qui est marqué ✅ ailleurs sur le site) ---
-    html += `<div class="print-section"><h2>Valeurs techniques confirmées (✅ RTM)</h2>`;
+    html += `<div class="print-section"><h2>Valeurs techniques (✅ manuel Motobécane / RTM, sauf mention)</h2>`;
     html += `<table><thead><tr><th>Élément</th><th>Valeur</th><th>Statut</th></tr></thead><tbody>`;
     html += `<tr><td>Couple écrou de rotor du volant</td><td>5 m.kg (≈49 N·m) + Loctite</td><td class="print-badge">✅ Manuel Motobécane + RTM</td></tr>`;
     html += `<tr><td>Couple écrous de culasse</td><td>1,2 m.kg (≈11,8 N·m)</td><td class="print-badge">✅ Manuel Motobécane + RTM</td></tr>`;
@@ -2868,9 +2884,9 @@ document.addEventListener('DOMContentLoaded', () => {
     html += `<tr><td>Écartement rupteurs</td><td>0,30–0,40 mm (réglé à 0,35)</td><td class="print-badge">✅ Manuel Motobécane</td></tr>`;
     html += `<tr><td>Ampoules</td><td>12V 21W clignotants (+ avertisseur sur le 12V) ; 6V : phare 6W, feu AR 4W, stop 4W</td><td class="print-badge">✅ Schémas Motobécane</td></tr>`;
     html += `<tr><td>Puissance maximale</td><td>1,85 ch à 5 000 tr/min</td><td class="print-badge">✅ RTM</td></tr>`;
-    html += `<tr><td>Avance à l'allumage (origine)</td><td>2 mm avant PMH</td><td class="print-badge">✅ RTM</td></tr>`;
-    html += `<tr><td>Avance à l'allumage (protocole recommandé)</td><td>Démarrer à 1,8 mm, ajuster 1,7–2 mm</td><td class="print-badge">⚠️ non confirmé, piste plausible</td></tr>`;
-    html += `<tr><td>Couple moteur AV7, rapport de variateur réel, circonférence pneu exacte</td><td>Voir onglet Archives</td><td class="print-badge">❓ non confirmé — ne pas utiliser de chiffre précis</td></tr>`;
+    html += `<tr><td>Avance à l'allumage (origine)</td><td>2 mm avant PMH</td><td class="print-badge">✅ Manuel Motobécane + RTM</td></tr>`;
+    html += `<tr><td>Avance à l'allumage (recommandée en 2026)</td><td>1,8 mm avant PMH ; revenir vers 2 mm en cas de cliquetis</td><td class="print-badge">⚠️ non issue du constructeur (choix du propriétaire)</td></tr>`;
+    html += `<tr><td>Couple moteur AV7, rapport de variateur réel, circonférence pneu exacte</td><td>Voir onglet Sources &amp; Inconnues</td><td class="print-badge">❓ non confirmé — ne pas utiliser de chiffre précis</td></tr>`;
     html += `</tbody></table></div>`;
 
     // --- Kilométrage et rappels ---
@@ -3230,6 +3246,27 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('afterprint', () => {
     detailsClosedBeforePrint.forEach(d => { d.open = false; });
     detailsClosedBeforePrint = [];
+  });
+
+  /* ----------------------------------------------------------------
+   * TABLEAUX DÉFILANTS ACCESSIBLES AU CLAVIER (audit 11/12, A10 — 17/12/2026)
+   * Sur téléphone, .table-responsive défile horizontalement : sans tabindex,
+   * on ne peut pas le faire défiler au clavier (règle axe scrollable-region-focusable).
+   * Générique : nom lu dans la légende du tableau ou dans le titre qui précède.
+   * ---------------------------------------------------------------- */
+  document.querySelectorAll('.table-responsive').forEach((wrap) => {
+    if (wrap.hasAttribute('tabindex')) return;
+    const caption = wrap.querySelector('caption');
+    let name = caption ? caption.textContent : '';
+    if (!name) {
+      const card = wrap.closest('.card, section, .tab-pane');
+      const heading = card ? card.querySelector('h2, h3, h4') : null;
+      name = heading ? heading.textContent : '';
+    }
+    name = name.replace(/\s+/g, ' ').trim();
+    wrap.setAttribute('tabindex', '0');
+    wrap.setAttribute('role', 'region');
+    wrap.setAttribute('aria-label', name ? 'Tableau : ' + name : 'Tableau');
   });
 
   /* ----------------------------------------------------------------

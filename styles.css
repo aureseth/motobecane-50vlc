@@ -620,6 +620,7 @@ h4 { font-size: 1rem; font-weight: 600; }
   margin: 16px 0;
   position: relative;
 }
+.table-responsive:focus-visible { outline: 3px solid var(--primary-orange); outline-offset: 2px; }
 .table-responsive::after {
   content: '';
   position: absolute;
@@ -5423,6 +5424,12 @@ body.theme-dark .btn-export-pdf:hover {
   padding: 3px 10px;
 }
 .collapsible[open] > summary::after { content: '− Masquer'; }
+/* Impression d'un onglet (bouton « Imprimer » de l'en-tête, 17/12/2026) : pas de
+   sommaire cliquable, de libellé « Masquer » ni de bandeau d'écran sur le papier. */
+@media print {
+  .tab-toc, .specs-ribbon, .btn-scroll-top, #btn-scroll-top, .vsch-play { display: none !important; }
+  .collapsible > summary::after { content: none !important; }
+}
 .collapsible > summary:focus-visible {
   outline: 3px solid var(--border-focus);
   outline-offset: 3px;
@@ -6156,6 +6163,7 @@ body.theme-dark .info-tip-bubble strong { color: #9A3412; }
 .carnet-hub-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
 .carnet-hub-actions label.btn { cursor: pointer; }
 .visually-hidden-input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .carnet-hub-actions label.btn:focus-within { box-shadow: 0 0 0 3px rgba(202, 57, 0, 0.35); }
 
 /* Audit UX 12/12/2026 (R10) : sur téléphone, recherche + trois boutons-icônes sur une seule ligne */
