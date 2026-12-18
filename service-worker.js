@@ -13,7 +13,7 @@
  * styles.css pour forcer la mise à jour du cache chez les utilisateurs.
  */
 
-const CACHE_VERSION = 'v39'; // 13/12/2026 : polices locales (fonts/), favicon en fichier, icônes compressées, correctif du cache hors ligne (une 404 n'écrase plus index.html)
+const CACHE_VERSION = 'v42'; // 18/12/2026 : fiche courte d'une page pour chaque tutoriel (audit A7)
 const CACHE_NAME = `mob50vlc-shell-${CACHE_VERSION}`;
 
 const SHELL_FILES = [

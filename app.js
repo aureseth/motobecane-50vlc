@@ -416,8 +416,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* -----------------------------------------------------------------
    * 6. IMPRESSION DE LA FICHE D'ÉTABLI
-   * (le bouton générique « Imprimer » a été retiré le 06/12 : doublon de Ctrl+P ;
-   * l'impression utile = « Imprimer la fiche A4 de ce tutoriel », section 6b)
+   * (bouton « Imprimer » de l'en-tête : section 6b, après printActiveTuto)
    * ----------------------------------------------------------------- */
   // Illustration de l'onglet Archives : réutilise l'image de la bannière
   // « Première visite » pour ne pas dupliquer ~20 Ko de données base64.
@@ -504,7 +503,37 @@ document.addEventListener('DOMContentLoaded', () => {
     return clone.outerHTML;
   }
 
-  function buildPrintTutoView(panel) {
+  // Fiche courte (A7, 18/12/2026) : phrases d'une étape qui portent un ✅ ET un chiffre
+  // (valeur sourcée). Rien n'est résumé ni réécrit : les phrases sont reprises telles
+  // quelles, sans l'info-bulle « i » (sa valeur retenue reste dans la phrase).
+  function ptKeyValues(instrEl) {
+    if (!instrEl) return [];
+    const c = instrEl.cloneNode(true);
+    c.querySelectorAll('button, .ref-jump-pill, .info-tip-bubble').forEach(n => n.remove());
+    const tmp = document.createElement('div');
+    const out = [];
+    c.innerHTML.split(/<br\s*\/?>/i).forEach(part => {
+      tmp.innerHTML = part;
+      const txt = ptTidy(tmp.textContent).replace(/^\d+\s*[.)]\s*/, '');
+      txt.split(/(?<=[.;])\s+(?=[A-ZÉÈÀÂÊÎÔÙÇ])/).forEach(s => {
+        s = s.trim();
+        if (/✅/.test(s) && /\d/.test(s) && !out.includes(s)) out.push(s);
+      });
+    });
+    return out;
+  }
+  // Titre d'un encadré d'alerte (premier <strong>), sinon sa première phrase.
+  function ptAlertHead(el) {
+    const c = el.cloneNode(true);
+    c.querySelectorAll('button, .ref-jump-pill, .info-tip-bubble').forEach(n => n.remove());
+    const first = c.querySelector('strong');
+    let s = first ? first.textContent : c.textContent;
+    s = ptStripLeadEmoji(ptTidy(s)).replace(/\s*:$/, '');
+    if (!first) s = s.split(/(?<=[.;])\s+/)[0];
+    return s;
+  }
+
+  function buildPrintTutoView(panel, short) {
     if (!printTutoView || !panel) return false;
     const ov = panel.querySelector('.tuto-overview-card');
     const steps = Array.from(panel.querySelectorAll('.tuto-step-card'));
@@ -518,7 +547,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const ovAlerts = Array.from(ov.querySelectorAll('.step-box-alert')).map(ptBoxHtml);
     const today = new Date().toLocaleDateString('fr-FR');
 
-    let h = '<article class="pt-doc">';
+    let h = '<article class="pt-doc' + (short ? ' pt-short' : '') + '">';
     h += '<header class="pt-head"><div class="pt-head-main">';
     if (kicker) h += '<p class="pt-kicker">' + ptEsc(ptPlain(kicker)) + '</p>';
     h += '<h1 class="pt-title">' + ptEsc(title) + '</h1>';
@@ -535,6 +564,29 @@ document.addEventListener('DOMContentLoaded', () => {
       h += tools.map(t => '<li><span class="pt-box"></span><span>' + ptEsc(t) + '</span></li>').join('');
       h += '</ul></section>';
     }
+    if (short) {
+      // Une ligne par étape + valeurs ✅ ; alertes réduites à leur titre, regroupées.
+      const heads = Array.from(ov.querySelectorAll('.step-box-alert')).map(ptAlertHead);
+      h += '<section class="pts-steps"><h2 class="pt-h2">Ordre des étapes</h2><ol class="pts-list">';
+      steps.forEach((card, i) => {
+        const num = card.querySelector('.step-circle');
+        const h3 = card.querySelector('h3');
+        const sub = card.querySelector('.tuto-step-header small');
+        const cb = card.querySelector('input[data-tuto-task]');
+        const vals = ptKeyValues(card.querySelector('.step-instruction'));
+        card.querySelectorAll('.tuto-step-details .step-box-alert').forEach(a => {
+          heads.push('Étape ' + (num ? ptPlain(num) : i + 1) + ' — ' + ptAlertHead(a));
+        });
+        h += '<li class="pts-row"><span class="pt-step-n">' + ptEsc(num ? ptPlain(num) : String(i + 1)) + '</span><div class="pts-txt">';
+        h += '<p class="pts-title">' + ptEsc(h3 ? ptPlain(h3) : 'Étape ' + (i + 1)) + (sub ? ' <span class="pts-sub">— ' + ptEsc(ptPlain(sub)) + '</span>' : '') + '</p>';
+        if (vals.length) h += '<ul class="pts-vals">' + vals.map(v => '<li>' + ptEsc(v) + '</li>').join('') + '</ul>';
+        h += '</div><span class="pt-box' + (cb && cb.checked ? ' pt-box-on' : '') + '"></span></li>';
+      });
+      h += '</ol></section>';
+      if (heads.length) {
+        h += '<section class="pts-alerts"><h2 class="pt-h2">⚠️ Alertes (détail sur la fiche complète)</h2><ul>' + heads.map(a => '<li>' + ptEsc(a) + '</li>').join('') + '</ul></section>';
+      }
+    } else {
     ovAlerts.forEach(a => { h += '<div class="pt-alert pt-alert-band">' + a + '</div>'; });
 
     steps.forEach((card, i) => {
@@ -564,6 +616,7 @@ document.addEventListener('DOMContentLoaded', () => {
       h += '<p class="pt-check"><span class="pt-box' + (done ? ' pt-box-on' : '') + '"></span> Étape faite</p>';
       h += '</div></section>';
     });
+    }
 
     // Sources citées dans la fiche (audit UX 12/12/2026, R11) : relevées dans le texte du tutoriel
     const srcText = (panel.textContent || '').replace(/\s+/g, ' ');
@@ -573,6 +626,19 @@ document.addEventListener('DOMContentLoaded', () => {
       const t = m.replace(/\s*[(,]\s*(PDF|p\.)/i, ' $1').replace(/\s+/g, ' ').trim();
       if (!srcSet.some((x) => x.toLowerCase() === t.toLowerCase())) srcSet.push(t);
     });
+    // Zone « Notes d'atelier » à remplir à la main (audit 11/12, A6 — 18/12/2026) :
+    // lignes vides uniquement, aucune valeur pré-remplie (le site n'invente pas de chiffre).
+    const ptLines = (n) => '<i></i>'.repeat(n);
+    if (!short) {
+    h += '<section class="pt-notes" aria-hidden="true"><h2 class="pt-h2">Notes d\'atelier</h2>';
+    h += '<div class="pt-note"><span>Pièces posées (marque, référence)</span>' + ptLines(2) + '</div>';
+    h += '<div class="pt-note"><span>Valeurs relevées, couples réellement appliqués</span>' + ptLines(2) + '</div>';
+    h += '<div class="pt-note"><span>Observations, à refaire ou à surveiller</span>' + ptLines(3) + '</div>';
+    h += '</section>';
+    } else {
+      h += '<p class="pts-full">Fiche courte : outils, ordre, valeurs ✅ et titres des alertes. Schémas, gestes détaillés et notes d\'atelier : imprimer la fiche complète.</p>';
+    }
+
     h += '<footer class="pt-foot">';
     h += '<p><strong>Sources citées dans cette fiche :</strong> ' + (srcSet.length ? ptEsc(srcSet.join(' · ')) : 'voir l\'onglet « Sources & Inconnues » du site') + '.</p>';
     h += '<p><strong>Repères :</strong> ✅ confirmé par une source citée · ⚠️ danger, risque de casse ou valeur non issue du constructeur · ❓ non confirmé, ne jamais inventer une valeur.</p>';
@@ -599,9 +665,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (printTutoStyleEl) { printTutoStyleEl.remove(); printTutoStyleEl = null; }
   }
 
-  function printActiveTuto() {
+  function printActiveTuto(short) {
     const panel = document.querySelector('.tutorial-panel.active');
-    if (!buildPrintTutoView(panel)) {
+    if (!buildPrintTutoView(panel, short === true)) {
       showToast('Aucun tutoriel à imprimer.', { type: 'info' });
       return;
     }
@@ -613,7 +679,26 @@ document.addEventListener('DOMContentLoaded', () => {
     // (même délai que l'export PDF).
     window.setTimeout(() => window.print(), 50);
   }
-  if (btnPrintTuto) btnPrintTuto.addEventListener('click', printActiveTuto);
+  if (btnPrintTuto) btnPrintTuto.addEventListener('click', () => printActiveTuto(false));
+  const btnPrintTutoShort = document.getElementById('btn-print-tuto-short');
+  if (btnPrintTutoShort) btnPrintTutoShort.addEventListener('click', () => printActiveTuto(true));
+
+  // Bouton « Imprimer » de l'en-tête (17/12/2026) : il était resté dans l'en-tête
+  // sans aucun code depuis le 06/12 (clic sans effet). Onglet Tutoriels : fiche A4
+  // du tutoriel affiché ; ailleurs : l'onglet affiché seul, sans l'interface
+  // (règles @media print par défaut de styles.css).
+  const btnPrintHeader = document.getElementById('btn-print');
+  if (btnPrintHeader) {
+    btnPrintHeader.addEventListener('click', () => {
+      const activeTab = document.querySelector('.tab-pane.active');
+      if (activeTab && activeTab.id === 'tab-tutos' && document.querySelector('.tutorial-panel.active')) {
+        printActiveTuto(false);
+        return;
+      }
+      document.body.classList.remove('print-mode-memo', 'print-mode-export', 'print-mode-tuto');
+      window.setTimeout(() => window.print(), 50);
+    });
+  }
 
   // Deuxième bouton en bas de chaque tutoriel (générique : ajouté par JS, rien à
   // recopier dans index.html quand un tutoriel est ajouté).
@@ -622,8 +707,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const end = document.createElement('div');
     end.className = 'tuto-print-end';
     end.innerHTML = '<span>Tutoriel terminé ? Gardez la fiche papier pour l\'atelier ou pour le carnet.</span>' +
-      '<button type="button" class="btn btn-primary btn-print-tuto"><span aria-hidden="true">🖨️</span> Imprimer la fiche A4 de ce tutoriel</button>';
-    end.querySelector('button').addEventListener('click', printActiveTuto);
+      '<button type="button" class="btn btn-primary btn-print-tuto"><span aria-hidden="true">🖨️</span> Imprimer la fiche A4 de ce tutoriel</button>' +
+      '<button type="button" class="btn btn-outline btn-print-tuto btn-print-tuto-short"><span aria-hidden="true">📄</span> Fiche courte (1 page)</button>';
+    const [bFull, bShort] = end.querySelectorAll('button');
+    bFull.addEventListener('click', () => printActiveTuto(false));
+    bShort.addEventListener('click', () => printActiveTuto(true));
     panel.appendChild(end);
   });
   // Titre de la carte d'impression : tutoriel affiché au chargement
@@ -2858,7 +2946,7 @@ document.addEventListener('DOMContentLoaded', () => {
     html += `</div>`;
 
     // --- Valeurs techniques confirmées (statique, honnête : uniquement ce qui est marqué ✅ ailleurs sur le site) ---
-    html += `<div class="print-section"><h2>Valeurs techniques confirmées (✅ RTM)</h2>`;
+    html += `<div class="print-section"><h2>Valeurs techniques (✅ manuel Motobécane / RTM, sauf mention)</h2>`;
     html += `<table><thead><tr><th>Élément</th><th>Valeur</th><th>Statut</th></tr></thead><tbody>`;
     html += `<tr><td>Couple écrou de rotor du volant</td><td>5 m.kg (≈49 N·m) + Loctite</td><td class="print-badge">✅ Manuel Motobécane + RTM</td></tr>`;
     html += `<tr><td>Couple écrous de culasse</td><td>1,2 m.kg (≈11,8 N·m)</td><td class="print-badge">✅ Manuel Motobécane + RTM</td></tr>`;
@@ -2868,9 +2956,9 @@ document.addEventListener('DOMContentLoaded', () => {
     html += `<tr><td>Écartement rupteurs</td><td>0,30–0,40 mm (réglé à 0,35)</td><td class="print-badge">✅ Manuel Motobécane</td></tr>`;
     html += `<tr><td>Ampoules</td><td>12V 21W clignotants (+ avertisseur sur le 12V) ; 6V : phare 6W, feu AR 4W, stop 4W</td><td class="print-badge">✅ Schémas Motobécane</td></tr>`;
     html += `<tr><td>Puissance maximale</td><td>1,85 ch à 5 000 tr/min</td><td class="print-badge">✅ RTM</td></tr>`;
-    html += `<tr><td>Avance à l'allumage (origine)</td><td>2 mm avant PMH</td><td class="print-badge">✅ RTM</td></tr>`;
-    html += `<tr><td>Avance à l'allumage (protocole recommandé)</td><td>Démarrer à 1,8 mm, ajuster 1,7–2 mm</td><td class="print-badge">⚠️ non confirmé, piste plausible</td></tr>`;
-    html += `<tr><td>Couple moteur AV7, rapport de variateur réel, circonférence pneu exacte</td><td>Voir onglet Archives</td><td class="print-badge">❓ non confirmé — ne pas utiliser de chiffre précis</td></tr>`;
+    html += `<tr><td>Avance à l'allumage (origine)</td><td>2 mm avant PMH</td><td class="print-badge">✅ Manuel Motobécane + RTM</td></tr>`;
+    html += `<tr><td>Avance à l'allumage (recommandée en 2026)</td><td>1,8 mm avant PMH ; revenir vers 2 mm en cas de cliquetis</td><td class="print-badge">⚠️ non issue du constructeur (choix du propriétaire)</td></tr>`;
+    html += `<tr><td>Couple moteur AV7, rapport de variateur réel, circonférence pneu exacte</td><td>Voir onglet Sources &amp; Inconnues</td><td class="print-badge">❓ non confirmé — ne pas utiliser de chiffre précis</td></tr>`;
     html += `</tbody></table></div>`;
 
     // --- Kilométrage et rappels ---
@@ -3230,6 +3318,27 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('afterprint', () => {
     detailsClosedBeforePrint.forEach(d => { d.open = false; });
     detailsClosedBeforePrint = [];
+  });
+
+  /* ----------------------------------------------------------------
+   * TABLEAUX DÉFILANTS ACCESSIBLES AU CLAVIER (audit 11/12, A10 — 17/12/2026)
+   * Sur téléphone, .table-responsive défile horizontalement : sans tabindex,
+   * on ne peut pas le faire défiler au clavier (règle axe scrollable-region-focusable).
+   * Générique : nom lu dans la légende du tableau ou dans le titre qui précède.
+   * ---------------------------------------------------------------- */
+  document.querySelectorAll('.table-responsive').forEach((wrap) => {
+    if (wrap.hasAttribute('tabindex')) return;
+    const caption = wrap.querySelector('caption');
+    let name = caption ? caption.textContent : '';
+    if (!name) {
+      const card = wrap.closest('.card, section, .tab-pane');
+      const heading = card ? card.querySelector('h2, h3, h4') : null;
+      name = heading ? heading.textContent : '';
+    }
+    name = name.replace(/\s+/g, ' ').trim();
+    wrap.setAttribute('tabindex', '0');
+    wrap.setAttribute('role', 'region');
+    wrap.setAttribute('aria-label', name ? 'Tableau : ' + name : 'Tableau');
   });
 
   /* ----------------------------------------------------------------
