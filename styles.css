@@ -5685,9 +5685,9 @@ body.theme-dark { --link-color: #7DD3FC; }
 .tuto-print-bar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   flex-wrap: wrap;
-  gap: 12px 20px;
+  gap: 12px 12px;
   margin: 0 0 20px;
   padding: 16px 20px;
   background: var(--bg-card);
@@ -6034,6 +6034,33 @@ body.theme-dark { --link-color: #7DD3FC; }
     font-weight: 700;
   }
   .pt-check .pt-box { margin-top: 0; }
+
+  /* Fiche courte d'une page (A7, 18/12/2026) : une ligne par étape + valeurs ✅ */
+  .pt-short .pt-tools { margin-bottom: 2mm; }
+  .pt-short .pt-tools-grid { grid-template-columns: 1fr 1fr 1fr; gap: 1mm 2mm; }
+  .pt-short .pt-tools-grid li { padding: 0.9mm 1.5mm; font-size: 7.6pt; line-height: 1.25; }
+  .pt-short .pt-badges { margin-bottom: 2mm; }
+  .pts-list { list-style: none; margin: 0; padding: 0; }
+  .pts-row {
+    display: grid;
+    grid-template-columns: 7mm 1fr 5mm;
+    gap: 2.5mm;
+    align-items: start;
+    padding: 1.2mm 0;
+    border-bottom: 0.5pt solid #C5CDD5;
+    break-inside: avoid;
+  }
+  .pts-row .pt-step-n { font-size: 13pt; min-width: 0; line-height: 1; }
+  .pts-txt { min-width: 0; }
+  .pts-title { font-size: 9.5pt; font-weight: 700; line-height: 1.25; margin: 0; }
+  .pts-sub { font-weight: 400; color: #4B5A66; font-size: 8pt; }
+  .pts-vals { margin: 0.6mm 0 0; padding-left: 4mm; font-size: 7.5pt; line-height: 1.25; color: #1F2D3A; }
+  .pts-vals li { margin-top: 0.3mm; }
+  .pts-row .pt-box { margin-top: 0.8mm; }
+  .pts-alerts { margin-top: 3mm; padding: 2mm 3mm; border: 0.8pt solid #CA3900; border-radius: 1.5mm; break-inside: avoid; }
+  .pts-alerts .pt-h2 { margin: 0 0 1mm; }
+  .pts-alerts ul { margin: 0; padding-left: 4mm; font-size: 7.8pt; line-height: 1.25; columns: 2; column-gap: 6mm; }
+  .pts-full { margin-top: 2.5mm; font-size: 7.6pt; color: #4B5A66; font-style: italic; }
 
   /* Notes d'atelier à remplir à la main (A6, 18/12/2026) */
   .pt-notes {
