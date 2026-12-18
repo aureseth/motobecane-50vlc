@@ -13,7 +13,7 @@
  * styles.css pour forcer la mise à jour du cache chez les utilisateurs.
  */
 
-const CACHE_VERSION = 'v44'; // 18/12/2026 : audit visuel lot B (en-tête d'une ligne, menu Imprimer ou exporter, sommaires et sections repliables, Références compactes)
+const CACHE_VERSION = 'v45'; // 18/12/2026 : audit visuel lots C (palette 19 couleurs, 6 tailles, 3 encadrés, 3 badges, emojis retirés) et D (numéros sur les pièces, case « Étape faite » en fin d'étape)
 const CACHE_NAME = `mob50vlc-shell-${CACHE_VERSION}`;
 
 const SHELL_FILES = [

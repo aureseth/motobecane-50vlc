@@ -712,8 +712,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const end = document.createElement('div');
     end.className = 'tuto-print-end';
     end.innerHTML = '<span>Tutoriel terminé ? Gardez la fiche papier pour l\'atelier ou pour le carnet.</span>' +
-      '<button type="button" class="btn btn-primary btn-print-tuto"><span aria-hidden="true">🖨️</span> Imprimer la fiche A4 de ce tutoriel</button>' +
-      '<button type="button" class="btn btn-outline btn-print-tuto btn-print-tuto-short"><span aria-hidden="true">📄</span> Fiche courte (1 page)</button>';
+      '<button type="button" class="btn btn-primary btn-print-tuto">Imprimer la fiche A4 de ce tutoriel</button>' +
+      '<button type="button" class="btn btn-outline btn-print-tuto btn-print-tuto-short">Fiche courte (1 page)</button>';
     const [bFull, bShort] = end.querySelectorAll('button');
     bFull.addEventListener('click', () => printActiveTuto(false));
     bShort.addEventListener('click', () => printActiveTuto(true));
@@ -1516,7 +1516,7 @@ document.addEventListener('DOMContentLoaded', () => {
       navigator.clipboard.writeText(memoText).then(() => {
         btnCopyMemo.textContent = '✓ Copié dans le presse-papier !';
         setTimeout(() => {
-          btnCopyMemo.textContent = '📋 Copier le résumé';
+          btnCopyMemo.textContent = 'Copier le résumé';
         }, 2500);
       }).catch(err => {
         console.error('Erreur copie', err);
@@ -1906,7 +1906,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!mecanoResultsArea) return;
     mecanoResultsArea.innerHTML = `
       <div class="mecano-empty-state">
-        <span class="mecano-empty-icon">🔧</span>
+        
         <p>Tapez votre problème ci-dessus ou cliquez sur une suggestion pour lancer le diagnostic instantané.</p>
       </div>
     `;
@@ -1926,7 +1926,6 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="mecano-result-card">
           <div class="result-card-header">
             <span class="result-score-badge ${badgeClass}">
-              <span>🎯</span>
               <span>${isTop ? 'Piste la plus probable (mots-clés les plus proches)' : 'Autre piste possible'}</span>
             </span>
           </div>
@@ -1939,7 +1938,7 @@ document.addEventListener('DOMContentLoaded', () => {
           </div>
 
           <div class="test-30s-box">
-            <strong>⏱️ Le Test Rapide de 30 Secondes (Sans Outil) :</strong>
+            <strong>Le Test Rapide de 30 Secondes (Sans Outil) :</strong>
             ${item.test30s}
           </div>
 
@@ -1981,7 +1980,6 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="mecano-result-card" style="border-color: #F59E0B;">
         <div class="result-card-header">
           <span class="result-score-badge score-medium">
-            <span>🔍</span>
             <span>Diagnostic Général (Termes non discriminants : "${query}")</span>
           </span>
         </div>
@@ -2114,13 +2112,13 @@ document.addEventListener('DOMContentLoaded', () => {
     // Conseils techniques dynamiques
     if (oilAdviceBanner) {
       if (currentOilRatio === 1.5) {
-        oilAdviceBanner.innerHTML = '🚨 <strong style="color: #EF4444;">DANGER SERRAGE :</strong> Dosage trop faible pour un AV7 refroidi par air ! Risque d\'échauffement destructeur.';
+        oilAdviceBanner.innerHTML = '<strong>Danger de serrage :</strong> Dosage trop faible pour un AV7 refroidi par air ! Risque d\'échauffement destructeur.';
       } else if (currentOilRatio === 2.0) {
-        oilAdviceBanner.innerHTML = '✨ <strong style="color: #10B981;">DOSAGE PARFAIT :</strong> Ratio optimal avec de l\'huile 100% synthèse. Zéro fumée, lubrification impeccable du pied de bielle.';
+        oilAdviceBanner.innerHTML = '<strong>Dosage conseillé :</strong> Ratio optimal avec de l\'huile 100% synthèse. Zéro fumée, lubrification impeccable du pied de bielle.';
       } else if (currentOilRatio === 2.5) {
-        oilAdviceBanner.innerHTML = '👍 <strong>Standard Motobécane :</strong> Idéal si vous utilisez de l\'huile semi-synthèse standard de station-service.';
+        oilAdviceBanner.innerHTML = '<strong>Standard Motobécane :</strong> Idéal si vous utilisez de l\'huile semi-synthèse standard de station-service.';
       } else if (currentOilRatio === 3.0) {
-        oilAdviceBanner.innerHTML = '🔧 <strong>Plein de Rodage :</strong> Recommandé pendant les 100 premiers kilomètres après changement de piston, segments ou cylindre.';
+        oilAdviceBanner.innerHTML = '<strong>Plein de Rodage :</strong> Recommandé pendant les 100 premiers kilomètres après changement de piston, segments ou cylindre.';
       }
     }
   }
@@ -2608,7 +2606,7 @@ document.addEventListener('DOMContentLoaded', () => {
       return `
         <div class="rappel-item${isDue ? ' rappel-due' : ''}" data-rappel-id="${r.id}">
           <div class="rappel-item-main">
-            <strong>${isDue ? '🔴 ' : ''}${r.label}</strong>
+            <strong>${isDue ? 'Échu : ' : ''}${r.label}</strong>
             <span class="rappel-item-sub">Intervalle : ${r.intervalKm.toLocaleString('fr-FR')} km — ${statusText}</span>
           </div>
           <div style="display:flex; gap:4px; flex-shrink:0;">
