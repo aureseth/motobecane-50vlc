@@ -7,6 +7,15 @@ Liste initiale du 7 novembre 2026, remise à jour le 11 décembre 2026.
 - Les sections A et B ci-dessous sont **traitées selon `CLAUDE.md` §5** (étapes 1 à 6 et brainstorm A-C faits entre le 10/11 et le 04/12). Elles n'ont pas été revérifiées ligne par ligne le 11/12 ; contrôles ponctuels faits ce jour : plus de « Certitude 98 % », de « Fiabilité 4,9/5 », de couple « M10 3,8 m.daN » ni de « 50 VCL » dans le site ; page « Règles d'or » présente.
 - Questions de la section C : réponses connues depuis (clignotants 12 V et ampoules → `CLAUDE.md` §3 ; pas de notice F.D.V. ; gicleur 68 ; graisseur en bout de vilebrequin, clé à pipe de 6).
 
+## Lot du 18/12/2026 (`v44`) — audit visuel, lot B (navigation)
+- [x] En-tête : sur téléphone une seule ligne (logo, titre, loupe, Mode Établi, menu, burger), 140 → 59 px ; la recherche s'ouvre sous l'en-tête par la loupe (`#btn-search-toggle`, `body.search-open`). Tablette et ordinateur : deux lignes (marque + actions, puis menu).
+- [x] Menu « Imprimer ou exporter » (`#btn-tools` / `#tools-menu`) : Imprimer, Exporter le résumé PDF, Mémo réglages ; les boutons gardent leurs id (`#btn-print`, `#btn-export-pdf`, `#btn-memo`). Flèches, Échap, clic ailleurs ; le focus revient au bouton du menu à la fermeture du mémo.
+- [x] Bandeau machine (`.specs-ribbon`) seulement sur l'accueil et le simulateur (`body[data-tab]`, posé par app.js).
+- [x] Générique, aucun code par onglet : `[data-fold]` → carte repliable fermée ; `.tab-pane[data-auto-toc]` → sommaire « Dans cet onglet » construit à partir des blocs `[data-toc="Libellé"]`. Appliqué à Sources (18,3 → 3,8 écrans), Pannes & Pièges (18,0 → 7,7 ; la liste des pièges s'ouvre dès qu'on la filtre), Sécurité (7,2 → 5,2), Atelier (sommaire seul), Références. La recherche rapide et l'impression rouvrent les sections.
+- [x] Références (19,7 → 8,4 écrans) : barre de recherche réparée (280 px vides sur téléphone), filtres de catégorie sur une ligne défilante, chiffres clés en 2 × 2, chaque carte montre statut, prix, nom et références (le reste dans « Détails et marchands »), Budget et Annuaire des marchands repliés.
+- Non traité volontairement : Tutoriels (13,9 écrans, un tutoriel à la fois, étapes à lire dans l'ordre) et Glossaire (7,8, déjà filtrable).
+- Contrôle : axe-core 0 violation (390 et 1280 px, clair et sombre), console sans erreur, pas de débordement horizontal, budget 18 pièces / 241,30 €, filtres, sommaires, mémo, fiche A4 OK.
+
 ## Lot du 18/12/2026 (`v43`) — audit visuel, lot A + fusion d'onglets (validé par le propriétaire le 18/12)
 - [x] ⚠️ réservé au danger : 82 marques de source « ⚠️ » remplacées par une pastille grise « Avis » (`.conf-avis`, source secondaire, non issue du constructeur) dans index.html, et libellés « avis : … » dans app.js (fiche A4, résumé PDF, légende). L'amiante et les autres risques gardent ⚠️.
 - [x] Tutoriel 2 renommé « Pot Tromblon : Décalaminage & Remontage » (plus de « Débridage Furtif ») ; encadré en tête : étapes 3-4 (raccourcir le tube, percer la chicane) = débridage, interdit sur route, circuit fermé ; titres des étapes 3-4 préfixés « Hors route : ».

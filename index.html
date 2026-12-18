@@ -46,10 +46,6 @@
         </div>
       </div>
 
-      <button id="btn-export-pdf" class="btn-export-pdf" type="button" aria-label="Exporter PDF" title="Résumé en PDF : profil, valeurs confirmées, carnet, budget">
-        <span aria-hidden="true">📄</span> <span class="btn-export-pdf-label">Exporter PDF</span>
-      </button>
-
       <!-- BURGER BUTTON (mobile only) -->
       <button id="btn-burger" class="btn-burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="main-nav-menu">
         <span class="burger-line"></span>
@@ -111,21 +107,28 @@
       </nav>
 
       <div class="header-actions">
+        <button type="button" id="btn-search-toggle" class="btn btn-outline btn-sm btn-search-toggle" aria-label="Rechercher" aria-expanded="false" aria-controls="quick-search">
+          <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
         <div class="search-wrap">
           <svg class="search-icon-svg" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="search" id="quick-search" class="search-input" placeholder="Rechercher (zener, galet…)" aria-label="Rechercher dans le guide">
+          <input type="search" id="quick-search" class="search-input" placeholder="Rechercher…" aria-label="Rechercher dans le guide">
           <div id="quick-search-feedback" class="quick-search-feedback" style="display:none;" role="status"></div>
         </div>
         <button id="btn-theme-toggle" class="btn btn-outline btn-sm" title="Basculer le mode sombre atelier" aria-label="Mode Établi (fond sombre)">
           <span id="theme-icon">🌙</span> <span class="theme-text">Mode Établi</span>
         </button>
-        <button id="btn-memo" class="btn btn-sm btn-memo-export" title="Fiche mémo réglages personnalisés" aria-label="Mémo Réglages">
-          <span aria-hidden="true">📋</span> <span class="btn-label">Mémo Réglages</span>
-        </button>
-        <button id="btn-print" class="btn btn-outline btn-sm" aria-label="Imprimer" title="Imprimer la page">
-          <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
-          <span class="btn-label">Imprimer</span>
-        </button>
+        <div class="tools-menu-wrap">
+          <button type="button" id="btn-tools" class="btn btn-outline btn-sm btn-tools" aria-haspopup="true" aria-expanded="false" aria-controls="tools-menu" title="Imprimer la page, exporter un résumé PDF ou afficher le mémo">
+            <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/><path d="M6 14h12v8H6z"/></svg>
+            <span class="btn-label">Imprimer ou exporter</span>
+          </button>
+          <div id="tools-menu" class="tools-menu" hidden>
+            <button id="btn-print" type="button" class="tools-menu-item" title="Imprimer l'onglet affiché (ou la fiche A4 du tutoriel ouvert)">Imprimer cette page</button>
+            <button id="btn-export-pdf" type="button" class="tools-menu-item" title="Résumé en PDF : profil, valeurs confirmées, carnet, budget">Exporter le résumé PDF</button>
+            <button id="btn-memo" type="button" class="tools-menu-item" title="Fiche mémo réglages personnalisés">Mémo réglages</button>
+          </div>
+        </div>
       </div>
     </div>
   </header>
@@ -3545,7 +3548,7 @@
     <!-- ========================================== -->
     <!-- TAB 9 : DIAGNOSTIC & PANNES AV7            -->
     <!-- ========================================== -->
-    <div id="tab-diagnostic" class="tab-pane">
+    <div id="tab-diagnostic" class="tab-pane" data-auto-toc>
       <div class="section-intro">
         <span class="sub-heading">Recherche de Panne Pas-à-Pas</span>
         <h2>Arbre de Diagnostic & Dépannage Interactif</h2>
@@ -3555,7 +3558,7 @@
       </div>
 
       <!-- ASSISTANT MÉCANO VIRTUEL IA (DIAGNOSTIC EN LANGAGE NATUREL) -->
-      <div class="mecano-ai-box">
+      <div class="mecano-ai-box" data-toc="Assistant">
         <div class="mecano-header">
           <div class="mecano-title-wrap">
             <span class="mecano-badge">🔎 Assistant de Diagnostic</span>
@@ -3610,7 +3613,7 @@
       </div>
 
       <!-- GRILLE DES CAS DE PANNES -->
-      <div class="diag-tree-grid">
+      <div class="diag-tree-grid" data-toc="Symptômes">
         
         <!-- PANNE 1 -->
         <div class="diag-symptom-card" data-diag-cat="allumage">
@@ -3756,7 +3759,7 @@
         <strong>⚠️ Sécurité :</strong> chauffer une pièce au chalumeau (recuit d'un joint, carter, écrou grippé) se fait réservoir vidé et robinet fermé, essence et chiffons gras loin de la flamme, lunettes, pièce tenue à la pince. Anciennes garnitures de frein : pas de ponçage à sec, masque FFP3.
       </div>
 
-      <div class="card" style="margin-bottom: 16px;">
+      <div class="card" style="margin-bottom: 16px;" data-toc="Joint cuivre" data-fold>
         <h3>Joint cuivre : neuf ou « retouché » ?</h3>
         <p class="text-sm"><strong>Réponse courte : neuf.</strong> Pour le pot et la culasse, le manuel Motobécane l'impose ✅ : « il est impératif de remplacer les joints de culasse et d'échappement » à chaque remontage (PDF 18), et « remonter un joint neuf » à la repose du pot (PDF 19). Un joint coûte quelques euros ; une fuite oblige à tout redémonter. <span class="tip-wrap"><button type="button" class="info-tip" aria-describedby="tip-pieges-5" aria-label="Pourquoi neuf et pas recuit ?" aria-expanded="false">i</button><span class="info-tip-bubble" role="tooltip" id="tip-pieges-5"><strong>Retenu : neuf.</strong> ✅ Pot et culasse : le manuel Motobécane l'impose (PDF 18 et 19). <strong>Autre pratique :</strong> recuire un joint plat en cuivre massif et en bon état, en dépannage (<span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span> forums, MotoIQ, Kitplanes). Les fabricants de bougies (Champion, TCM) disent de ne pas réutiliser les joints (<span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span>). En cas de doute, joint neuf.</span></span></p>
         <p class="text-sm"><strong>Pourquoi :</strong> le cuivre neuf est mou et s'écrase dans les rayures des deux surfaces. En s'écrasant, il durcit (écrouissage). Au remontage il ne s'adapte plus aux mêmes marques : il faut serrer davantage pour une étanchéité moindre (<span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span> article technique MotoIQ, cohérent avec la métallurgie).</p>
@@ -3771,7 +3774,7 @@
         <p class="text-sm text-muted">La rondelle de bougie est sertie sur la bougie : on la change avec elle, ou on applique l'angle de serrage prévu pour un joint déjà écrasé (⚠️ NGK).</p>
       </div>
 
-      <div class="card" style="margin-bottom: 16px;">
+      <div class="card" style="margin-bottom: 16px;" data-toc="Filetage du pot" data-fold>
         <h3>Pot d'échappement : le filetage M32 est le point faible</h3>
         <ul class="bullet-list text-sm">
           <li><strong>Joint neuf à chaque repose</strong> ✅ (manuel PDF 18 et 19). Retirer l'ancien joint resté au fond du cylindre (<span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span> forum).</li>
@@ -3784,7 +3787,7 @@
         </ul>
       </div>
 
-      <div class="card" style="margin-bottom: 16px;">
+      <div class="card" style="margin-bottom: 16px;" data-toc="Gestes oubliés" data-fold>
         <h3>Gestes du manuel qu'on oublie ✅</h3>
         <ul class="bullet-list text-sm">
           <li>Au démontage, <strong>repérer le sens des rondelles de calage</strong> du vilebrequin (PDF 12).</li>
@@ -3809,7 +3812,7 @@
         <input type="search" id="risques-search" class="form-input" placeholder="Ex : joint, pot, culasse, variateur..." autocomplete="off">
       </div>
 
-      <div id="risques-list" class="glossaire-list">
+      <div id="risques-list" class="glossaire-list" data-toc="Les 24 pièges" data-fold data-fold-title="Les 24 pièges de remontage (liste filtrable)">
         <div class="glossaire-item card risque-item">
           <h3 class="glossaire-term">Pot d'échappement : remettre l'ancien joint cuivre</h3>
           <p class="text-sm"><strong>Si on le rate :</strong> Fuite à l'échappement, pot qui se desserre, filetage du cylindre abîmé.</p>
@@ -3933,7 +3936,7 @@
       </div>
       <p class="text-sm text-muted" id="risques-empty-msg" style="display: none;">Aucun piège ne correspond à votre recherche.</p>
 
-      <div class="card" style="margin-top: 24px;">
+      <div class="card" style="margin-top: 24px;" data-toc="Non trouvé" data-fold>
         <h3>❓ Pas trouvé dans les sources</h3>
         <ul class="bullet-list text-sm">
           <li>Couple de l'écrou du pot d'échappement.</li>
@@ -3946,7 +3949,7 @@
         </ul>
       </div>
 
-      <div class="card" style="margin-top: 16px;">
+      <div class="card" style="margin-top: 16px;" data-toc="Sources" data-fold>
         <h3>Sources de cette page</h3>
         <p class="text-sm"><strong>Constructeur ✅ :</strong> Motobécane, « Manuel général des réparations cyclomoteurs » (fichier du projet), pages PDF 12, 15, 16, 17, 18, 19, 22, 23, 30, 56 relues sur image le 12/12/2026 ; RTM spéciale cyclomoteurs, PDF 16.</p>
         <p class="text-sm"><strong>Fabricants et presse technique (<span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span>) :</strong></p>
@@ -3976,7 +3979,7 @@
     <!-- ========================================== -->
     <!-- TAB 11 : RÉFÉRENCES, PRIX & MARCHANDS      -->
     <!-- ========================================== -->
-    <div id="tab-references" class="tab-pane">
+    <div id="tab-references" class="tab-pane" data-auto-toc>
       <div class="section-intro">
         <span class="sub-heading">Guide d'Achat, Nomenclature & Tarifs</span>
         <h2>Catalogue des Références, Pièces & Marchands Spécialisés</h2>
@@ -4006,7 +4009,7 @@
       </div>
 
       <!-- CALCULATEUR DE BUDGET -->
-      <div class="card budget-card mb-3">
+      <div class="card budget-card mb-3" data-toc="Budget" data-fold>
         <h3>💰 Calculateur de Budget</h3>
         <p class="text-sm text-muted">
           Construit automatiquement à partir du catalogue ci-dessous (aucun prix saisi séparément) : cochez ce que vous avez déjà en main pour suivre ce qu'il vous reste à dépenser. Votre sélection est mémorisée dans ce navigateur. Les pièces déjà marquées « Déjà Acheté/Installé » dans le catalogue sont pré-cochées.
@@ -4031,7 +4034,7 @@
       </div>
 
       <!-- FILTERS & TOOLBAR -->
-      <div class="ref-toolbar-card card">
+      <div class="ref-toolbar-card card" data-toc="Catalogue des pièces">
         <div class="ref-search-row">
           <div class="ref-search-wrap">
             <span class="ref-search-icon">🔍</span>
@@ -5147,7 +5150,7 @@
       </div>
 
       <!-- MARCHANDS SPECIALISES SHOWCASE -->
-      <div class="card mt-4">
+      <div class="card mt-4" data-toc="Marchands" data-fold>
         <h3>L'Annuaire des 6 Marchands Spécialisés Recommandés</h3>
         <p class="text-muted">Ces boutiques en ligne françaises ont été rigoureusement sélectionnées pour la qualité de leurs refabrications conformes et leur stock d'époque pour Motobécane série 50 / AV7 :</p>
         
@@ -5236,7 +5239,7 @@
     <!-- ========================================== -->
     <!-- TAB : SOURCES & CONFIANCE (audit UX 12/12/2026, R8) -->
     <!-- ========================================== -->
-    <div id="tab-sources" class="tab-pane">
+    <div id="tab-sources" class="tab-pane" data-auto-toc>
       <!-- ======================================================== -->
       <!-- SOURCES ET NIVEAU DE CONFIANCE                           -->
       <!-- ======================================================== -->
@@ -5248,7 +5251,7 @@
         </p>
       </div>
 
-      <div class="card sleeper-card" style="margin-bottom: 16px;">
+      <div class="card sleeper-card" style="margin-bottom: 16px;" data-toc="Sources fiables" data-fold>
         <div class="sleeper-header">
           <span class="step-badge step-badge-ok">✅</span>
           <h3>Sources fiables — documents techniques d'époque</h3>
@@ -5262,7 +5265,7 @@
         </ul>
       </div>
 
-      <div class="card sleeper-card" style="margin-bottom: 16px;">
+      <div class="card sleeper-card" style="margin-bottom: 16px;" data-toc="Infographies IA" data-fold>
         <div class="sleeper-header">
           <span class="step-badge step-badge-warn">⚠️</span>
           <h3>Sources utiles mais à vérifier — infographies générées par IA</h3>
@@ -5278,7 +5281,7 @@
         </ul>
       </div>
 
-      <div class="card sleeper-card" style="margin-bottom: 16px;">
+      <div class="card sleeper-card" style="margin-bottom: 16px;" data-toc="Rapport du 13/11" data-fold>
         <div class="sleeper-header">
           <span class="step-badge step-badge-warn">⚠️</span>
           <h3>Nouveau rapport reçu le 13/11 — évalué, en grande partie écarté</h3>
@@ -5298,7 +5301,7 @@
         </div>
       </div>
 
-      <div class="card sleeper-card" style="margin-bottom: 16px;">
+      <div class="card sleeper-card" style="margin-bottom: 16px;" data-toc="Accessibilité" data-fold>
         <div class="sleeper-header">
           <span class="step-badge step-badge-ok">♿</span>
           <h3>Audit d'accessibilité (13/11)</h3>
@@ -5316,7 +5319,7 @@
         </ul>
       </div>
 
-      <div class="card sleeper-card" style="margin-bottom: 16px;">
+      <div class="card sleeper-card" style="margin-bottom: 16px;" data-toc="Document « Certifié Mines »" data-fold>
         <div class="sleeper-header">
           <span class="step-badge step-badge-danger">❌</span>
           <h3>Second document reçu le 13/11 — étiquette « Certifié Mines/RTM » explicitement refusée</h3>
@@ -5335,7 +5338,7 @@
         </div>
       </div>
 
-      <div class="card sleeper-card" style="margin-bottom: 16px;">
+      <div class="card sleeper-card" style="margin-bottom: 16px;" data-toc="Zones grises" data-fold>
         <div class="sleeper-header">
           <span class="step-badge step-badge-danger">❓</span>
           <h3>Zones grises assumées — pas de source fiable trouvée</h3>
@@ -5359,7 +5362,7 @@
       </div>
 
       <!-- RECHERCHE WEB 12/12/2026 : JOINTS ET PIÈGES DE REMONTAGE -->
-      <div class="card sleeper-card" style="margin-bottom: 16px;">
+      <div class="card sleeper-card" style="margin-bottom: 16px;" data-toc="Recherche joints" data-fold>
         <div class="sleeper-header">
           <span class="step-badge step-badge-warn">⚠️</span>
           <h3>Recherche web du 12/12/2026 : joints et pièges de remontage</h3>
@@ -5377,7 +5380,7 @@
       </div>
 
       <!-- CE QU'ON NE SAIT PAS (audit UX 12/12/2026, R8) -->
-      <div class="card" id="ce-quon-ne-sait-pas" style="margin-top: 24px;">
+      <div class="card" id="ce-quon-ne-sait-pas" style="margin-top: 24px;" data-toc="Ce qu'on ne sait pas">
         <h3>❓ Ce qu'on ne sait pas</h3>
         <p class="text-sm">Ces valeurs ne figurent dans aucun des 18 documents du projet (manuel d'atelier Motobécane, classeur électrique, RTM, catalogue de pièces…). Le site ne les invente pas : quand l'une d'elles apparaît ailleurs, elle porte ❓ ou ⚠️, ou c'est à vous de la saisir.</p>
         <ul class="bullet-list text-sm">
@@ -5407,7 +5410,7 @@
       </div>
 
       <!-- FEUILLE DES MINES HISTORIQUE (reconstitution, non officielle) -->
-      <div class="mines-sheet-container">
+      <div class="mines-sheet-container" data-toc="Fiche des Mines" data-fold>
         <div class="mines-header">
           <div>
             <h3>Reconstitution — style notice descriptive d'époque</h3>
@@ -5477,7 +5480,7 @@
       </div>
 
       <!-- CATALOGUE OFFICIEL PIÈCES DÉTACHÉES -->
-      <div class="card">
+      <div class="card" data-toc="Références d'origine" data-fold>
         <h3>Catalogue Officiel des Références Motobécane (Série 50)</h3>
         <p class="text-muted">Tableau de correspondance des références d'usine pour les pièces de votre projet :</p>
         
@@ -5538,7 +5541,7 @@
     <!-- ========================================== -->
     <!-- TAB : SÉCURITÉ & LÉGALITÉ                   -->
     <!-- ========================================== -->
-    <div id="tab-securite" class="tab-pane">
+    <div id="tab-securite" class="tab-pane" data-auto-toc>
       <div class="section-intro">
         <span class="sub-heading">Cadre Légal & Rappel Sécurité</span>
         <h2>Sécurité & Légalité du Cyclomoteur</h2>
@@ -5547,7 +5550,7 @@
         </p>
       </div>
 
-      <div class="card">
+      <div class="card" data-toc="Catégorie L1e">
         <h3>Catégorie légale : cyclomoteur (L1e)</h3>
         <div class="mines-specs-grid">
           <div class="mines-spec-box">
@@ -5581,7 +5584,7 @@
       </div>
 
       <div class="grid-2col">
-        <div class="card">
+        <div class="card" data-toc="Documents">
           <h3>Documents à avoir sur vous en circulation</h3>
           <ul class="bullet-list">
             <li><strong>Certificat d'immatriculation (carte grise)</strong> de la 50 VLC — doit concorder avec la plaque et l'assureur.</li>
@@ -5594,7 +5597,7 @@
           </div>
         </div>
 
-        <div class="card">
+        <div class="card" data-toc="Contrôle technique">
           <h3>Contrôle technique 2 roues (obligatoire depuis 2024)</h3>
           <p>
             Le contrôle technique est obligatoire pour tous les véhicules de <strong>catégorie L</strong>, cyclomoteurs compris (carte grise CL ou CYCL), depuis le <strong>15 avril 2024</strong>. Pour un véhicule mis en circulation <strong>avant 2017</strong>, comme la 50 VLC, le premier contrôle était dû <strong>avant le 31 décembre 2024</strong>, puis tous les <strong>3 ans</strong>.
@@ -5615,7 +5618,7 @@
         </div>
       </div>
 
-      <div class="card mt-4">
+      <div class="card mt-4" data-toc="Débridage" data-fold>
         <h3>Débridage : ce que dit la loi, et pourquoi ce site reste dans les réglages d'origine</h3>
         <p>
           Le « débridage » consiste à modifier un cyclomoteur pour dépasser sa vitesse ou sa puissance homologuées (45 km/h / 4 kW). C'est distinct des réglages déjà prévus par le constructeur à l'intérieur de sa plage d'origine (choix du gicleur dans une fourchette donnée, poids des galets du variateur, masselottes d'embrayage) : ce site documente ces derniers, pas un débridage.
@@ -5631,7 +5634,7 @@
         </ul>
       </div>
 
-      <div class="card mt-4">
+      <div class="card mt-4" data-toc="Rappel sécurité">
         <h3>⚠️ Rappel sécurité avant toute intervention</h3>
         <p class="text-sm" style="margin-bottom: 10px;">
           Ce rappel regroupe les avertissements déjà présents ailleurs sur le site (variateur, embrayage, carburation...) : avant de faire évoluer quoi que ce soit sur une machine de plus de 50 ans, vérifiez que les organes de sécurité suivent.
@@ -5647,7 +5650,7 @@
         </div>
       </div>
 
-      <div class="card mt-4">
+      <div class="card mt-4" data-toc="Sources" data-fold>
         <h3>Sources</h3>
         <ul class="bullet-list text-sm">
           <li><a class="source-link" href="https://www.service-public.gouv.fr/particuliers/vosdroits/F37538" target="_blank" rel="noopener">Contrôle technique d'un 2, 3 roues ou quadricycle à moteur (catégorie L) — service-public.gouv.fr</a></li>
@@ -5662,7 +5665,7 @@
       </div>
     </div>
 
-    <div id="tab-atelier" class="tab-pane">
+    <div id="tab-atelier" class="tab-pane" data-auto-toc>
       <div class="section-intro">
         <span class="sub-heading">Guide Pratique Pas-à-Pas</span>
         <h2>Feuille de Route d'Atelier & Ordre Logique de Montage</h2>
@@ -5672,7 +5675,7 @@
       </div>
 
       <!-- RÈGLES D'OR D'ATELIER -->
-      <div class="card card-accent mb-3">
+      <div class="card card-accent mb-3" data-toc="Règles d'or">
         <h3>🦺 Règles d'or avant de mettre les mains dans le cambouis</h3>
         <div class="grid-3col" style="margin-top: 10px;">
           <div class="cycle-box">
@@ -5719,7 +5722,7 @@
       </div>
 
       <!-- PHASES INTERACTIVES -->
-      <div class="workshop-phases">
+      <div class="workshop-phases" data-toc="Phases de travaux">
 
         <!-- PHASE 1 -->
         <div class="phase-card card">
@@ -5860,7 +5863,7 @@
       </div>
 
       <!-- TABLEAU DES COUPLES DE SERRAGE & TOLÉRANCES -->
-      <div class="card mt-4">
+      <div class="card mt-4" data-toc="Couples de serrage">
         <h3>Tableau des Couples de Serrage & Tolérances (AV7)</h3>
         <div class="step-box-alert" style="margin-bottom: 12px;">
           <strong>⚠️ Seules les lignes marquées « ✅ RTM confirmé » viennent d'un manuel d'atelier officiel</strong> (relu en novembre 2026 — Revue Technique Motocycliste, spéciale cyclomoteurs Motobécane). Les autres restent marquées « ❓ Non confirmé » : ce tableau contenait auparavant des chiffres présentés à tort comme « officiels », avec le sens de filetage de l'écrou de variateur inversé par rapport à la documentation réelle (corrigée ci-dessous, voir tutoriel 1). Pour les lignes non confirmées, utilisez un serrage ferme raisonnable, pas une valeur exacte à appliquer sans vérification.

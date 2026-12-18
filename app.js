@@ -49,6 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
    * 1. GESTION DES ONGLETS (NAVIGATION)
    * ----------------------------------------------------------------- */
   const navButtons = document.querySelectorAll('.nav-btn');
+  { const firstPane = document.querySelector('.tab-pane.active'); if (firstPane) document.body.dataset.tab = firstPane.id; }
   const tabPanes = document.querySelectorAll('.tab-pane');
 
   navButtons.forEach(button => {
@@ -60,6 +61,10 @@ document.addEventListener('DOMContentLoaded', () => {
       if (targetTabId && location.hash !== '#' + targetTabId) {
         try { history.pushState(null, '', '#' + targetTabId); } catch (e) { /* file:// ou contexte restreint */ }
       }
+
+      // Audit visuel 18/12/2026 (lot B) : l'onglet ouvert est noté sur <body>,
+      // le bandeau machine ne s'affiche que sur l'accueil et le simulateur (CSS).
+      if (targetTabId) document.body.dataset.tab = targetTabId;
 
       // Update button states
       navButtons.forEach(btn => btn.classList.remove('active'));
@@ -1405,7 +1410,7 @@ document.addEventListener('DOMContentLoaded', () => {
     backdropEl.classList.add('active');
 
     // Mémoriser le déclencheur pour restaurer le focus à la fermeture
-    const previousFocus = document.activeElement;
+    let previousFocus = document.activeElement;
 
     // Sélecteur des éléments focalisables standard
     const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -1448,6 +1453,11 @@ document.addEventListener('DOMContentLoaded', () => {
       document.removeEventListener('keydown', trapTab);
       backdropEl.classList.remove('active');
       // Restaurer le focus sur le déclencheur
+      // Déclencheur rangé dans un menu fermé (lot B, 18/12/2026) : rendre le focus au bouton du menu.
+      if (previousFocus && previousFocus.closest && previousFocus.closest('[hidden]')) {
+        const holder = previousFocus.closest('.tools-menu-wrap');
+        previousFocus = holder ? holder.querySelector('#btn-tools') : null;
+      }
       if (previousFocus && typeof previousFocus.focus === 'function') {
         previousFocus.focus();
       }
@@ -2342,6 +2352,8 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       if (targetCard) {
+        const more = targetCard.querySelector('.ref-card-more');
+        if (more) more.open = true;
         targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
         targetCard.classList.add('ref-highlight-pulse');
         setTimeout(() => {
@@ -3307,16 +3319,85 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ----------------------------------------------------------------
    * SOMMAIRES D'ONGLET & SECTIONS REPLIABLES (UX-05)
    * ---------------------------------------------------------------- */
-  document.querySelectorAll('.tab-toc a[href^="#"]').forEach(link => {
-    link.addEventListener('click', (e) => {
-      const target = document.getElementById(link.getAttribute('href').slice(1));
-      if (!target) return;
-      e.preventDefault();
-      // Si la cible est une carte repliable, on la déplie avant de s'y rendre
-      const det = target.querySelector(':scope > details.collapsible');
-      if (det) det.open = true;
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  /* Audit visuel 18/12/2026 (lot B) — générique, aucun code par onglet :
+   * - [data-fold] : le bloc devient une carte repliable fermée (titre = son premier
+   *   h2/h3, ou data-fold-title) ; la recherche rapide et l'impression la rouvrent ;
+   * - [data-auto-toc] sur un onglet : sommaire « Dans cet onglet » construit à partir
+   *   des blocs [data-toc="Libellé"], placé sous l'introduction de l'onglet. */
+  // Catalogue des Références : chaque carte montre statut, prix, nom et références ;
+  // description, conseil, marchands et liens passent dans « Détails » (repliés).
+  document.querySelectorAll('#ref-cards-grid .ref-card').forEach(card => {
+    if (card.querySelector('.ref-card-more')) return;
+    const keep = new Set(['ref-card-header', 'ref-card-title', 'ref-badges-row']);
+    const toFold = Array.from(card.children).filter(el => !Array.from(el.classList).some(c => keep.has(c)));
+    if (!toFold.length) return;
+    const details = document.createElement('details');
+    details.className = 'collapsible collapsible-inline ref-card-more';
+    const summary = document.createElement('summary');
+    summary.textContent = 'Détails et marchands';
+    const body = document.createElement('div');
+    body.className = 'collapsible-body';
+    toFold.forEach(el => body.appendChild(el));
+    details.append(summary, body);
+    card.appendChild(details);
+  });
+
+  let autoTocSeq = 0;
+  document.querySelectorAll('[data-fold]').forEach(block => {
+    if (block.querySelector(':scope > details.collapsible')) return;
+    const details = document.createElement('details');
+    details.className = 'collapsible collapsible-card';
+    const summary = document.createElement('summary');
+    let head = block.querySelector(':scope > h2, :scope > h3');
+    if (!head) {
+      head = document.createElement('h3');
+      head.textContent = block.dataset.foldTitle || block.dataset.toc || 'Détails';
+    }
+    summary.appendChild(head);
+    const body = document.createElement('div');
+    body.className = 'collapsible-body';
+    while (block.firstChild) body.appendChild(block.firstChild);
+    details.append(summary, body);
+    block.appendChild(details);
+    if (!block.classList.contains('card')) block.classList.add('fold-box');
+  });
+  document.querySelectorAll('.tab-pane[data-auto-toc]').forEach(pane => {
+    const targets = pane.querySelectorAll('[data-toc]');
+    if (targets.length < 2 || pane.querySelector('.tab-toc')) return;
+    const nav = document.createElement('nav');
+    nav.className = 'tab-toc';
+    nav.setAttribute('aria-label', 'Sommaire de cet onglet');
+    const label = document.createElement('span');
+    label.className = 'tab-toc-label';
+    label.textContent = 'Dans cet onglet :';
+    nav.appendChild(label);
+    targets.forEach(t => {
+      if (!t.id) t.id = 'sec-' + pane.id.replace(/^tab-/, '') + '-' + (++autoTocSeq);
+      const a = document.createElement('a');
+      a.href = '#' + t.id;
+      a.textContent = t.dataset.toc;
+      nav.appendChild(a);
     });
+    const intro = pane.querySelector(':scope > .section-intro');
+    if (intro) intro.after(nav); else pane.prepend(nav);
+  });
+  // Ouvrir la liste des pièges dès qu'on la filtre
+  const risquesSearchBox = document.getElementById('risques-search');
+  if (risquesSearchBox) risquesSearchBox.addEventListener('input', () => {
+    const det = document.querySelector('#risques-list > details.collapsible');
+    if (det && risquesSearchBox.value.trim()) det.open = true;
+  });
+
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('.tab-toc a[href^="#"]');
+    if (!link) return;
+    const target = document.getElementById(link.getAttribute('href').slice(1));
+    if (!target) return;
+    e.preventDefault();
+    // Si la cible est une carte repliable, on la déplie avant de s'y rendre
+    const det = target.querySelector(':scope > details.collapsible');
+    if (det) det.open = true;
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 
   // Impression : tout déplier pour ne rien perdre, puis restaurer l'état d'avant
@@ -3370,6 +3451,70 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+
+  /* -----------------------------------------------------------------
+   * MENU « IMPRIMER OU EXPORTER » ET RECHERCHE REPLIABLE (audit visuel
+   * 18/12/2026, lot B) : Imprimer, Exporter PDF et Mémo sont réunis dans
+   * un seul menu ; sur téléphone la recherche s'ouvre par une loupe.
+   * Les boutons gardent leurs id : leurs actions restent celles d'avant.
+   * ----------------------------------------------------------------- */
+  (function () {
+    const btn = document.getElementById('btn-tools');
+    const menu = document.getElementById('tools-menu');
+    if (btn && menu) {
+      const items = () => Array.from(menu.querySelectorAll('.tools-menu-item'));
+      const close = (focusBtn) => {
+        if (menu.hidden) return;
+        menu.hidden = true;
+        btn.setAttribute('aria-expanded', 'false');
+        if (focusBtn) btn.focus();
+      };
+      const open = () => {
+        menu.hidden = false;
+        btn.setAttribute('aria-expanded', 'true');
+        const first = items()[0];
+        if (first) first.focus();
+      };
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (menu.hidden) open(); else close(false);
+      });
+      // Un choix ferme le menu ; l'action du bouton (impression, export, mémo) part ensuite.
+      menu.addEventListener('click', (e) => {
+        if (e.target.closest('.tools-menu-item')) close(false);
+      });
+      menu.addEventListener('keydown', (e) => {
+        const list = items();
+        const i = list.indexOf(document.activeElement);
+        if (e.key === 'ArrowDown') { e.preventDefault(); list[(i + 1) % list.length].focus(); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); list[(i - 1 + list.length) % list.length].focus(); }
+        else if (e.key === 'Home') { e.preventDefault(); list[0].focus(); }
+        else if (e.key === 'End') { e.preventDefault(); list[list.length - 1].focus(); }
+      });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(true); });
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.tools-menu-wrap')) close(false);
+      });
+    }
+
+    const searchBtn = document.getElementById('btn-search-toggle');
+    const searchInput = document.getElementById('quick-search');
+    if (searchBtn && searchInput) {
+      searchBtn.addEventListener('click', () => {
+        const openNow = !document.body.classList.contains('search-open');
+        document.body.classList.toggle('search-open', openNow);
+        searchBtn.setAttribute('aria-expanded', openNow ? 'true' : 'false');
+        if (openNow) searchInput.focus();
+      });
+      searchInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && document.body.classList.contains('search-open')) {
+          document.body.classList.remove('search-open');
+          searchBtn.setAttribute('aria-expanded', 'false');
+          searchBtn.focus();
+        }
+      });
+    }
+  })();
 
   /* -----------------------------------------------------------------
    * LIENS DIRECTS VERS LES ONGLETS (audit 12/12/2026, R9)
