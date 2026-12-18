@@ -7,5 +7,11 @@
   "assets": {
     "directory": "."
   },
+  // Domaine personnalisé (18/12/2026) : Cloudflare crée lui-même l'enregistrement DNS
+  // et le certificat au déploiement. L'adresse workers.dev reste disponible.
+  "routes": [
+    { "pattern": "mob.aurelien-rodier.fr", "custom_domain": true }
+  ],
+  "workers_dev": true,
   "previews": {}
 }
