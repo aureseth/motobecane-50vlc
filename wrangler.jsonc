@@ -1,0 +1,11 @@
+// Hébergement Cloudflare (Workers, fichiers statiques seuls) — 18/12/2026.
+// Le site est servi tel quel depuis la racine du dépôt ; .assetsignore écarte
+// les notes et fichiers internes. « previews » (vide) est exigé par `npx wrangler preview`.
+{
+  "name": "motobecane-50vlc",
+  "compatibility_date": "2026-12-18",
+  "assets": {
+    "directory": "."
+  },
+  "previews": {}
+}
