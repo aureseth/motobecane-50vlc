@@ -6035,6 +6035,19 @@ body.theme-dark { --link-color: #7DD3FC; }
   }
   .pt-check .pt-box { margin-top: 0; }
 
+  /* Notes d'atelier à remplir à la main (A6, 18/12/2026) */
+  .pt-notes {
+    margin-top: 4mm;
+    padding: 2.5mm 3mm 3mm;
+    border: 0.8pt solid #0E2841;
+    border-radius: 1.5mm;
+    break-inside: avoid;
+  }
+  .pt-notes .pt-h2 { margin: 0 0 1mm; }
+  .pt-note { margin-top: 1.5mm; }
+  .pt-note span { display: block; font-size: 7.5pt; color: #4B5A66; }
+  .pt-note i { display: block; height: 6.5mm; border-bottom: 0.6pt solid #8A97A3; }
+
   .pt-foot {
     margin-top: 3mm;
     padding-top: 2mm;

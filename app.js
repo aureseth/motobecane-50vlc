@@ -572,6 +572,15 @@ document.addEventListener('DOMContentLoaded', () => {
       const t = m.replace(/\s*[(,]\s*(PDF|p\.)/i, ' $1').replace(/\s+/g, ' ').trim();
       if (!srcSet.some((x) => x.toLowerCase() === t.toLowerCase())) srcSet.push(t);
     });
+    // Zone « Notes d'atelier » à remplir à la main (audit 11/12, A6 — 18/12/2026) :
+    // lignes vides uniquement, aucune valeur pré-remplie (le site n'invente pas de chiffre).
+    const ptLines = (n) => '<i></i>'.repeat(n);
+    h += '<section class="pt-notes" aria-hidden="true"><h2 class="pt-h2">Notes d\'atelier</h2>';
+    h += '<div class="pt-note"><span>Pièces posées (marque, référence)</span>' + ptLines(2) + '</div>';
+    h += '<div class="pt-note"><span>Valeurs relevées, couples réellement appliqués</span>' + ptLines(2) + '</div>';
+    h += '<div class="pt-note"><span>Observations, à refaire ou à surveiller</span>' + ptLines(3) + '</div>';
+    h += '</section>';
+
     h += '<footer class="pt-foot">';
     h += '<p><strong>Sources citées dans cette fiche :</strong> ' + (srcSet.length ? ptEsc(srcSet.join(' · ')) : 'voir l\'onglet « Sources & Inconnues » du site') + '.</p>';
     h += '<p><strong>Repères :</strong> ✅ confirmé par une source citée · ⚠️ danger, risque de casse ou valeur non issue du constructeur · ❓ non confirmé, ne jamais inventer une valeur.</p>';

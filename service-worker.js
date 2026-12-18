@@ -13,7 +13,7 @@
  * styles.css pour forcer la mise à jour du cache chez les utilisateurs.
  */
 
-const CACHE_VERSION = 'v40'; // 17/12/2026 : bouton Imprimer de l'en-tête réparé, tableaux au clavier, titres du glossaire, résumé PDF à jour
+const CACHE_VERSION = 'v41'; // 18/12/2026 : zone « Notes d'atelier » à remplir à la main sur les fiches A4 des tutoriels
 const CACHE_NAME = `mob50vlc-shell-${CACHE_VERSION}`;
 
 const SHELL_FILES = [
