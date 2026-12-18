@@ -187,7 +187,7 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     'cage-galets': {
       title: 'Cage à 3 Galets Mobymatic (F.D.V. Bleus 12x15)',
-      desc: 'Remplace les 4 billes d\'origine. Règle retenue : variateur à galets = sans graisse (⚠️ consigne du fabricant à confirmer) ; variateur à billes = graissage RTM. Masse recommandée : 5,5 g par galet.'
+      desc: 'Remplace les 4 billes d\'origine. Règle retenue : variateur à galets = sans graisse (avis : consigne du fabricant à confirmer) ; variateur à billes = graissage RTM. Masse recommandée : 5,5 g par galet.'
     },
     'fermeture': {
       title: 'Coupelle d\'arrêt & Circlip de fermeture',
@@ -195,7 +195,7 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     'cloche': {
       title: 'Tambour Dimoby & Masselottes Allégées 36g',
-      desc: 'Embrayage centrifuge d\'accroche moteur. Déglacer le tambour au papier grain 120 et toiler les garnitures 36g. Collage plus haut en régime qu\'avec les masselottes d\'origine (valeur non confirmée par la RTM ⚠️).'
+      desc: 'Embrayage centrifuge d\'accroche moteur. Déglacer le tambour au papier grain 120 et toiler les garnitures 36g. Collage plus haut en régime qu\'avec les masselottes d\'origine (avis : valeur non confirmée par la RTM).'
     }
   };
 
@@ -418,7 +418,7 @@ document.addEventListener('DOMContentLoaded', () => {
    * 6. IMPRESSION DE LA FICHE D'ÉTABLI
    * (bouton « Imprimer » de l'en-tête : section 6b, après printActiveTuto)
    * ----------------------------------------------------------------- */
-  // Illustration de l'onglet Archives : réutilise l'image de la bannière
+  // Illustration de la section Archives & Mines (onglet Sources depuis le 18/12/2026) : réutilise l'image de la bannière
   // « Première visite » pour ne pas dupliquer ~20 Ko de données base64.
   (function () {
     const art = document.querySelector('.archives-art');
@@ -640,8 +640,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     h += '<footer class="pt-foot">';
-    h += '<p><strong>Sources citées dans cette fiche :</strong> ' + (srcSet.length ? ptEsc(srcSet.join(' · ')) : 'voir l\'onglet « Sources & Inconnues » du site') + '.</p>';
-    h += '<p><strong>Repères :</strong> ✅ confirmé par une source citée · ⚠️ danger, risque de casse ou valeur non issue du constructeur · ❓ non confirmé, ne jamais inventer une valeur.</p>';
+    h += '<p><strong>Sources citées dans cette fiche :</strong> ' + (srcSet.length ? ptEsc(srcSet.join(' · ')) : 'voir l\'onglet « Sources, Inconnues & Mines » du site') + '.</p>';
+    h += '<p><strong>Repères :</strong> ✅ confirmé par le constructeur ou la RTM · « Avis » : source secondaire, non issue du constructeur · ⚠️ danger ou risque de casse uniquement · ❓ non confirmé, ne jamais inventer une valeur.</p>';
     h += '<p>Guide Motobécane 50 VLC (moteur AV7) — fiche imprimée le ' + ptEsc(today) + '.</p></footer>';
     h += '</article>';
 
@@ -802,13 +802,13 @@ document.addEventListener('DOMContentLoaded', () => {
           { keywords: ['vitesse', 'chrono', 'huret', 'cinematique', 'compteur', 'regime', 'rpm', 'simulateur', 'developpe'], tab: 'tab-simulateur' },
           { keywords: ['zener', 'clignotant', 'moryama', 'bobine', 'faisceau', 'masse', 'phare', 'ampoule', 'centrale', 'electricite'], tab: 'tab-electricite' },
           { keywords: ['panne', 'diagnostic', 'broute', '4 temps', '10 minutes', 'cale', 'castagnette', 'emballe', 'fumee'], tab: 'tab-diagnostic' },
-          { keywords: ['mine', 'mines', 'ants', 'pantin', 'pv', 'carte grise', 'homologation', 'chassis', 'reference'], tab: 'tab-archives' },
+          { keywords: ['mine', 'mines', 'ants', 'pantin', 'pv', 'carte grise', 'homologation', 'chassis', 'reference'], tab: 'tab-sources' },
           { keywords: ['tuto', 'tutoriel', 'arrache', 'pot', 'tromblon', 'squish', 'rabotage', 'marbre', 'decalaminage', 'calamine', 'frein', 'freins', 'garniture', 'cable'], tab: 'tab-tutos' },
           { keywords: ['galet', 'bille', 'dimoby', 'vario', 'variateur', 'joue'], tab: 'tab-variateur' },
           { keywords: ['gicleur', 'polini', 'sha', 'carbu', 'carburateur', 'dellorto'], tab: 'tab-carburation' },
           { keywords: ['melange', 'huile', 'essence', 'plein', 'bidon', 'sp98', 'synthese', 'dosette', 'beaker', '5.2', '5,2'], tab: 'tab-melangeur' },
           { keywords: ['masselotte', 'transval', 'courroie', 'hutchinson', 'silentbloc', 'embrayage'], tab: 'tab-embrayage' },
-          { keywords: ['piege', 'astuce', 'cuivre', 'recuit', 'joint', 'risque'], tab: 'tab-tips' },
+          { keywords: ['piege', 'astuce', 'cuivre', 'recuit', 'joint', 'risque'], tab: 'tab-diagnostic' },
           { keywords: ['reference', 'prix', 'marchand', 'achat', 'magasin', 'boutique', 'piece', 'catalogue', 'tarif'], tab: 'tab-references' }
         ].map(item => ({ ...item, keywords: item.keywords.map(normalizeSearch) }));
 
@@ -1493,7 +1493,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const ratio = (p.couronne / p.pignon).toFixed(2).replace('.', ',');
       const memoText = `--- FICHE MÉMO MOTOBÉCANE 50 VLC (AV7) ---
 • Transmission : Pignon ${p.pignon} dents / Couronne ${p.couronne} dents (Rapport ${ratio})
-• Variateur : ${p.variateur} (cible ${formatDecimal(p.galetsMin)} à ${formatDecimal(p.galetsMax)} g ; galets = sans graisse ⚠️ à confirmer, billes = graissage RTM)
+• Variateur : ${p.variateur} (cible ${formatDecimal(p.galetsMin)} à ${formatDecimal(p.galetsMax)} g ; galets = sans graisse (avis, à confirmer), billes = graissage RTM)
 • Embrayage : Masselottes ${p.masselottes} g
 • Cage de guidage : RSM 15x19x22.5, un peu de graisse haute température (type RTM)
 • Courroie : Hutchinson Crantée 822x14x8 mm
@@ -1603,7 +1603,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const elGicleur = document.getElementById('memo-val-gicleur');
     const ratio = (profile.couronne / profile.pignon).toFixed(2).replace('.', ',');
     if (elTransmission) elTransmission.textContent = `${profile.pignon} x ${profile.couronne} dents (Rapport ${ratio})`;
-    if (elVariateur) elVariateur.textContent = `${profile.variateur} — cible ${formatDecimal(profile.galetsMin)} à ${formatDecimal(profile.galetsMax)} g (galets : sans graisse ⚠️ à confirmer)`;
+    if (elVariateur) elVariateur.textContent = `${profile.variateur} — cible ${formatDecimal(profile.galetsMin)} à ${formatDecimal(profile.galetsMax)} g (galets : sans graisse, avis à confirmer)`;
     if (elEmbrayage) elEmbrayage.textContent = `Masselottes ${profile.masselottes}g (Accroche selon réglage d'origine)`;
     if (elGicleur) elGicleur.textContent = `Gicleur ${profile.gicleur} (déclaré par vous sur le SHA 15 — relevez la bougie si vous changez de cran)`;
   }
@@ -1767,7 +1767,7 @@ document.addEventListener('DOMContentLoaded', () => {
       scoreBadgeClass: '',
       cause: 'Hypothèse : les masselottes d\'embrayage d\'origine (poids ~45 g, valeur non confirmée par la RTM) collent trop tôt en régime (estimation ~2 100 tr/min). À ce régime bas, le moteur AV7 peut ne pas avoir assez de couple pour entraîner la mobylette.',
       test30s: 'À l\'arrêt sur sol plat, ouvrez les gaz en grand d\'un coup sans pédaler : si le moteur s\'assied immédiatement dans un son étouffé avant de prendre laborieusement ses tours au bout de 15 mètres, l\'embrayage colle peut-être trop tôt.',
-      solution: 'Option : masselottes Transval 36g, qui engagent plus haut en régime (valeur non mesurée ⚠️). Attention : plus légères, elles peuvent aussi patiner à pleine charge. Voir le tutoriel Embrayage, y compris le remontage et le test d\'accroche.',
+      solution: 'Option : masselottes Transval 36g, qui engagent plus haut en régime (avis : valeur non mesurée). Attention : plus légères, elles peuvent aussi patiner à pleine charge. Voir le tutoriel Embrayage, y compris le remontage et le test d\'accroche.',
       actionTab: 'tab-tutos',
       actionText: 'Voir le tutoriel de pose des masselottes 36g'
     },
@@ -1833,7 +1833,7 @@ document.addEventListener('DOMContentLoaded', () => {
       scoreBadgeClass: '',
       cause: 'Graisse liquide projetée sur les flancs de la courroie (souvent suite à un graissage excessif du variateur) ou ressorts moteur détendus ne maintenant pas assez la contre-pression.',
       test30s: 'Passez un chiffon blanc propre sur les flancs intérieurs en biseau de votre courroie : si le chiffon ressort noir et huileux, vos joues de variateur sont contaminées.',
-      solution: 'Dégraisser intégralement les joues du variateur et de la poulie au nettoyant frein. Rappel : un variateur à galets se monte sans graisse (⚠️ consigne du fabricant à confirmer). Poser vos ressorts moteur zingués neufs si besoin.',
+      solution: 'Dégraisser intégralement les joues du variateur et de la poulie au nettoyant frein. Rappel : un variateur à galets se monte sans graisse (avis : consigne du fabricant à confirmer). Poser vos ressorts moteur zingués neufs si besoin.',
       actionTab: 'tab-variateur',
       actionText: 'Voir les consignes de montage du variateur'
     }
@@ -2882,7 +2882,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* Registre des risques (onglet Pièges & Astuces, 12/12/2026) : même filtre
+  /* Registre des risques (section Pièges, onglet Pannes & Pièges depuis le 18/12/2026) : même filtre
    * que le glossaire, insensible à la casse et aux accents. */
   const risquesSearch = document.getElementById('risques-search');
   const risquesList = document.getElementById('risques-list');
@@ -2928,7 +2928,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     let html = '';
     html += `<div class="print-section"><h1>Motobécane 50 VLC (AV7) — Résumé d'atelier</h1>`;
-    html += `<p>Généré le ${esc(todayStr)} depuis le guide d'atelier interactif. Les valeurs marquées ⚠️ ne sont pas confirmées par une source fiable — voir l'onglet Archives du site pour le détail.</p></div>`;
+    html += `<p>Généré le ${esc(todayStr)} depuis le guide d'atelier interactif. Les valeurs marquées « Avis » ne viennent pas du constructeur ; ⚠️ signale uniquement un danger — voir l'onglet « Sources, Inconnues & Mines » du site pour le détail.</p></div>`;
 
     // --- Profil véhicule ---
     html += `<div class="print-section"><h2>Profil véhicule</h2>`;
@@ -2957,8 +2957,8 @@ document.addEventListener('DOMContentLoaded', () => {
     html += `<tr><td>Ampoules</td><td>12V 21W clignotants (+ avertisseur sur le 12V) ; 6V : phare 6W, feu AR 4W, stop 4W</td><td class="print-badge">✅ Schémas Motobécane</td></tr>`;
     html += `<tr><td>Puissance maximale</td><td>1,85 ch à 5 000 tr/min</td><td class="print-badge">✅ RTM</td></tr>`;
     html += `<tr><td>Avance à l'allumage (origine)</td><td>2 mm avant PMH</td><td class="print-badge">✅ Manuel Motobécane + RTM</td></tr>`;
-    html += `<tr><td>Avance à l'allumage (recommandée en 2026)</td><td>1,8 mm avant PMH ; revenir vers 2 mm en cas de cliquetis</td><td class="print-badge">⚠️ non issue du constructeur (choix du propriétaire)</td></tr>`;
-    html += `<tr><td>Couple moteur AV7, rapport de variateur réel, circonférence pneu exacte</td><td>Voir onglet Sources &amp; Inconnues</td><td class="print-badge">❓ non confirmé — ne pas utiliser de chiffre précis</td></tr>`;
+    html += `<tr><td>Avance à l'allumage (recommandée en 2026)</td><td>1,8 mm avant PMH ; revenir vers 2 mm en cas de cliquetis</td><td class="print-badge">Avis : non issue du constructeur (choix du propriétaire)</td></tr>`;
+    html += `<tr><td>Couple moteur AV7, rapport de variateur réel, circonférence pneu exacte</td><td>Voir onglet Sources, Inconnues &amp; Mines</td><td class="print-badge">❓ non confirmé — ne pas utiliser de chiffre précis</td></tr>`;
     html += `</tbody></table></div>`;
 
     // --- Kilométrage et rappels ---
@@ -3153,15 +3153,25 @@ document.addEventListener('DOMContentLoaded', () => {
   // UX-09 : à la première visite, signaler le Mode Établi (une seule fois)
   const THEME_HINT_KEY = 'motobecane_50vcl_theme_hint_seen';
   if (!store.get(THEME_KEY) && !store.get(THEME_HINT_KEY) && btnThemeToggle) {
-    setTimeout(() => {
-      store.set(THEME_HINT_KEY, '1');
-      showToast('En atelier ? Le Mode Établi (fond sombre) se lit mieux avec des mains sales et peu de lumière.', {
-        type: 'info',
-        duration: 9000, // audit UX 12/12/2026 (R10) : ne reste plus posée sur le contenu
-        actionLabel: 'Activer 🌙',
-        onAction: () => setTheme(true)
-      });
-    }, 2500);
+    // Audit visuel 18/12/2026 (lot A) : ligne discrète dans la page, sous le bandeau,
+    // au lieu d'une bulle posée sur le contenu (elle cachait l'encadré Sécurité).
+    // Reste affichée tant qu'on n'a pas répondu (« Activer » ou « Plus tard ») :
+    // marquée « vue » au clic seulement, car la 1re installation du service worker recharge la page.
+    const hintBar = document.createElement('div');
+    hintBar.className = 'theme-hint-bar';
+    hintBar.setAttribute('role', 'note');
+    const hintText = document.createElement('span');
+    hintText.textContent = 'En atelier ? Le Mode Établi (fond sombre) se lit mieux avec des mains sales et peu de lumière.';
+    const hintOn = document.createElement('button');
+    hintOn.type = 'button'; hintOn.className = 'theme-hint-on'; hintOn.textContent = 'Activer';
+    const hintClose = document.createElement('button');
+    hintClose.type = 'button'; hintClose.className = 'theme-hint-close'; hintClose.textContent = 'Plus tard';
+    hintOn.addEventListener('click', () => { store.set(THEME_HINT_KEY, '1'); setTheme(true); hintBar.remove(); });
+    hintClose.addEventListener('click', () => { store.set(THEME_HINT_KEY, '1'); hintBar.remove(); });
+    if (btnThemeToggle) btnThemeToggle.addEventListener('click', () => { store.set(THEME_HINT_KEY, '1'); hintBar.remove(); });
+    hintBar.append(hintText, hintOn, hintClose);
+    const hintMain = document.getElementById('main-content');
+    if (hintMain) hintMain.insertBefore(hintBar, hintMain.firstChild);
   }
 
   // UX-10 : confirmations après les actions clés
@@ -3366,9 +3376,24 @@ document.addEventListener('DOMContentLoaded', () => {
    * Ouvre l'onglet indiqué par l'adresse (#tab-…) au chargement et lors
    * d'un Retour / Suivant du navigateur.
    * ----------------------------------------------------------------- */
+  // Onglets fusionnés (audit visuel 18/12/2026) : les anciens liens restent valides.
+  const TAB_ALIASES = { 'tab-tips': ['tab-diagnostic', 'pieges'], 'tab-archives': ['tab-sources', 'archives-mines'] };
   function openTabFromHash() {
-    const id = decodeURIComponent((location.hash || '').slice(1));
+    let id = decodeURIComponent((location.hash || '').slice(1));
     if (!/^tab-[a-z0-9-]+$/.test(id)) return;
+    const alias = TAB_ALIASES[id];
+    if (alias) {
+      id = alias[0];
+      try { history.replaceState(null, '', '#' + id); } catch (e) { /* file:// */ }
+      const openAndScroll = () => {
+        const btnA = document.querySelector(`.nav-btn[data-tab="${id}"]`);
+        if (btnA && !document.getElementById(id).classList.contains('active')) btnA.click();
+        const sec = document.getElementById(alias[1]);
+        if (sec) setTimeout(() => sec.scrollIntoView({ block: 'start', behavior: 'instant' }), 700);
+      };
+      openAndScroll();
+      return;
+    }
     const btn = document.querySelector(`.nav-btn[data-tab="${id}"]`);
     const pane = document.getElementById(id);
     if (!btn || !pane || pane.classList.contains('active')) return;

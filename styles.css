@@ -6221,3 +6221,48 @@ body.theme-dark .info-tip-bubble strong { color: #9A3412; }
 @media (max-width: 768px) {
   .specs-ribbon-left { flex-wrap: wrap; row-gap: 4px; }
 }
+
+/* =================================================================
+   AUDIT VISUEL 18/12/2026 (lot A) — étiquette « Avis »
+   ⚠️ est réservé au danger. Une source secondaire (forum, revendeur,
+   fabricant d'autres pièces, pratique d'atelier, estimation) porte
+   cette petite étiquette grise, jamais un pictogramme d'alerte.
+   ================================================================= */
+.conf-avis {
+  display: inline-block;
+  padding: 0 6px;
+  border: 1px solid #94A3B8;
+  border-radius: 999px;
+  background: #F1F5F9;
+  color: #334155;
+  font-size: 0.72em;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  vertical-align: 0.1em;
+  white-space: nowrap;
+  cursor: help;
+}
+body.theme-dark .conf-avis { background: #1E293B; border-color: #64748B; color: #CBD5E1; }
+@media print { .conf-avis { background: none !important; color: #000 !important; border-color: #666 !important; } }
+
+/* Audit visuel 18/12/2026 (lot A) : proposition du Mode Établi dans le flux de la page */
+.theme-hint-bar {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+  margin: 0 0 16px; padding: 8px 14px;
+  border: 1px solid #CBD5E1; border-radius: 8px; background: #F8FAFC;
+  color: #334155; font-size: 0.9rem;
+}
+.theme-hint-bar span { flex: 1 1 240px; }
+.theme-hint-bar button { min-height: 36px; padding: 4px 12px; border-radius: 6px; font: inherit; font-weight: 600; cursor: pointer; }
+.theme-hint-on { background: #CA3900; color: #fff; border: 1px solid #CA3900; }
+.theme-hint-close { background: transparent; color: #334155; border: 1px solid #CBD5E1; }
+body.theme-dark .theme-hint-bar { background: #1E293B; border-color: #334155; color: #CBD5E1; }
+body.theme-dark .theme-hint-close { color: #E2E8F0; border-color: #64748B; }
+@media (max-width: 768px) { .theme-hint-bar { margin: 0 0 12px; padding: 8px 12px; font-size: 0.85rem; } .theme-hint-bar span { flex-basis: 100%; } }
+@media print { .theme-hint-bar { display: none !important; } }
+
+/* Audit visuel 18/12/2026 : liens de texte lisibles dans les deux thèmes
+   (le bleu par défaut du navigateur tombait à ~2:1 sur le fond sombre). */
+a:not([class]) { color: #0369A1; }
+body.theme-dark a:not([class]) { color: #7DD3FC; }

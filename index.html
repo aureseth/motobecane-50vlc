@@ -71,17 +71,16 @@
             <div class="nav-group-menu" id="nav-menu-0">
               <button class="nav-btn active" data-tab="tab-overview">Vue d'ensemble</button>
               <button class="nav-btn" data-tab="tab-securite">S&#233;curit&#233; &amp; L&#233;galit&#233;</button>
-              <button class="nav-btn" data-tab="tab-sources">Sources &amp; Inconnues</button>
+              <button class="nav-btn" data-tab="tab-sources">Sources, Inconnues &amp; Mines</button>
               <button class="nav-btn" data-tab="tab-glossaire">Glossaire</button>
             </div>
           </div>
           <div class="nav-group">
             <button type="button" class="nav-group-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="nav-menu-1">Je répare<span class="nav-group-chevron" aria-hidden="true">&#9662;</span></button>
             <div class="nav-group-menu" id="nav-menu-1">
-              <button class="nav-btn" data-tab="tab-diagnostic">Diagnostic Pannes</button>
+              <button class="nav-btn" data-tab="tab-diagnostic">Pannes &amp; Pièges</button>
               <button class="nav-btn" data-tab="tab-tutos">Tutoriels Imag&#233;s</button>
               <button class="nav-btn" data-tab="tab-atelier">Checklist Atelier</button>
-              <button class="nav-btn" data-tab="tab-tips">Pièges &amp; Astuces</button>
             </div>
           </div>
           <div class="nav-group">
@@ -92,13 +91,13 @@
               <button class="nav-btn" data-tab="tab-carburation">Carburation</button>
               <button class="nav-btn" data-tab="tab-melangeur">M&#233;langeur 2T</button>
               <button class="nav-btn" data-tab="tab-electricite">&#201;lectricit&#233; &amp; Clignotants</button>
+              <button class="nav-btn" data-tab="tab-simulateur">Simulateur Vitesse</button>
             </div>
           </div>
           <div class="nav-group">
-            <button type="button" class="nav-group-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="nav-menu-3">J'améliore<span class="nav-group-chevron" aria-hidden="true">&#9662;</span></button>
+            <button type="button" class="nav-group-toggle" aria-haspopup="true" aria-expanded="false" aria-controls="nav-menu-3">Hors route<span class="nav-group-chevron" aria-hidden="true">&#9662;</span></button>
             <div class="nav-group-menu" id="nav-menu-3">
-              <button class="nav-btn" data-tab="tab-sleeper">Am&#233;liorations Invisibles</button>
-              <button class="nav-btn" data-tab="tab-simulateur">Simulateur Vitesse</button>
+              <button class="nav-btn" data-tab="tab-sleeper">Am&#233;liorations (circuit fermé)</button>
             </div>
           </div>
           <div class="nav-group">
@@ -106,7 +105,6 @@
             <div class="nav-group-menu" id="nav-menu-4">
               <button class="nav-btn" data-tab="tab-carnet">Carnet &amp; Kilom&#233;trage</button>
               <button class="nav-btn" data-tab="tab-references">R&#233;f&#233;rences &amp; Marchands</button>
-              <button class="nav-btn" data-tab="tab-archives">Archives &amp; Mines</button>
             </div>
           </div>
         </div>
@@ -133,7 +131,7 @@
   </header>
 
   <!-- SPECS RIBBON (remplace la hero section) -->
-  <div class="specs-ribbon">
+  <div class="specs-ribbon" role="region" aria-label="Configuration du véhicule">
     <div class="container specs-ribbon-inner">
       <div class="specs-ribbon-left">
         <span class="badge-dot-sm"></span>
@@ -311,7 +309,7 @@
           <div class="arch-box">
             <span class="arch-step">2. Démarrage</span>
             <h4>Masselottes 36g</h4>
-            <p>Accroche plus haute en régime (valeurs ≈ 3 000 contre ≈ 2 200 tr/min : non confirmées par la RTM ⚠️).</p>
+            <p>Accroche plus haute en régime (valeurs ≈ 3 000 contre ≈ 2 200 tr/min : non confirmées par la RTM <span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span>).</p>
           </div>
           <div class="arch-arrow">➔</div>
           <div class="arch-box">
@@ -389,7 +387,7 @@
           <div class="pro-tip mt-4">
             <strong>⚠️ Conseil d'Atelier Crucial : Graissage ou à Sec ?</strong>
             <p>
-              <strong>Règle retenue pour ce guide :</strong> variateur <strong>à billes</strong> = graisser selon la RTM (graisseur central tous les 1 000 km, graisse BP Energrease C3G ✅) ; variateur <strong>à galets F.D.V.</strong> = <strong>sans graisse</strong> ⚠️ (consigne des galets en composite, notice non disponible : à confirmer auprès du vendeur). <strong>Attention au conflit :</strong> le programme d'entretien RTM envoie de la graisse dans l'embrayage ET le variateur ; avec des galets, ne suivez pas ce point sans avoir la consigne du fabricant. Évitez en tout cas toute graisse sur les garnitures d'embrayage (patinage).
+              <strong>Règle retenue pour ce guide :</strong> variateur <strong>à billes</strong> = graisser selon la RTM (graisseur central tous les 1 000 km, graisse BP Energrease C3G ✅) ; variateur <strong>à galets F.D.V.</strong> = <strong>sans graisse</strong> <span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span> (consigne des galets en composite, notice non disponible : à confirmer auprès du vendeur). <strong>Attention au conflit :</strong> le programme d'entretien RTM envoie de la graisse dans l'embrayage ET le variateur ; avec des galets, ne suivez pas ce point sans avoir la consigne du fabricant. Évitez en tout cas toute graisse sur les garnitures d'embrayage (patinage).
             </p>
           </div>
         </div>
@@ -561,8 +559,8 @@
               La force de placage des mâchoires dépend directement de leur masse \(m\) et du carré de la vitesse de rotation \(\omega^2\).
             </p>
             <ul>
-              <li><strong>Masselottes d'origine (~42-45g, valeur non RTM ⚠️) :</strong> Collent dès <strong>2 000 à 2 200 tr/min</strong> (estimation). À ce régime, le moteur AV7 n'a pas encore de souffle : la mobylette s'élance avec mollesse ("trou au démarrage").</li>
-              <li><strong>Masselottes légères 36g :</strong> Elles retardent le collage vers <strong>2 800 - 3 200 tr/min</strong> (estimation non mesurée ⚠️). Le moteur a déjà atteint son couple d'admission : la mobylette bondit au démarrage sans aucune hésitation !</li>
+              <li><strong>Masselottes d'origine (~42-45g, valeur non RTM <span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span>) :</strong> Collent dès <strong>2 000 à 2 200 tr/min</strong> (estimation). À ce régime, le moteur AV7 n'a pas encore de souffle : la mobylette s'élance avec mollesse ("trou au démarrage").</li>
+              <li><strong>Masselottes légères 36g :</strong> Elles retardent le collage vers <strong>2 800 - 3 200 tr/min</strong> (estimation non mesurée <span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span>). Le moteur a déjà atteint son couple d'admission : la mobylette bondit au démarrage sans aucune hésitation !</li>
             </ul>
           </div>
 
@@ -808,7 +806,7 @@
         <div class="step-box-tip mt-3">
           <strong>📐 Gain de section réel : Gurtner AR2-12 (Ø 12 mm) → Dell'Orto SHA 15/15 (Ø 15 mm)</strong>
           <p class="text-sm" style="margin: 4px 0 0;">
-            Simple calcul géométrique (aire d'un disque, S = π × r²), vérifiable par vous-même, pas une mesure au banc : S₁₂ = π × (12/2)² ≈ 113,1 mm² ; S₁₅ = π × (15/2)² ≈ 176,7 mm². Soit un gain de section de passage d'environ <strong>+56 %</strong>. Cela explique qualitativement pourquoi le SHA 15 « respire » mieux à haut régime que le Gurtner d'origine, mais ne garantit aucun chiffre de puissance ou de couple précis pour votre AV7 — voir l'onglet « Sources & Inconnues », section « Sources et Niveau de Confiance » de l'onglet Archives pour le détail de ce qui est confirmé ou non sur ce sujet.
+            Simple calcul géométrique (aire d'un disque, S = π × r²), vérifiable par vous-même, pas une mesure au banc : S₁₂ = π × (12/2)² ≈ 113,1 mm² ; S₁₅ = π × (15/2)² ≈ 176,7 mm². Soit un gain de section de passage d'environ <strong>+56 %</strong>. Cela explique qualitativement pourquoi le SHA 15 « respire » mieux à haut régime que le Gurtner d'origine, mais ne garantit aucun chiffre de puissance ou de couple précis pour votre AV7 — voir l'onglet « Sources, Inconnues & Mines », section « Sources et Niveau de Confiance » pour le détail de ce qui est confirmé ou non sur ce sujet.
           </p>
         </div>
         </div></details>
@@ -878,7 +876,7 @@
                 </button>
               </div>
               <p class="text-sm" style="margin: 6px 0 0; color: var(--text-muted);">
-                💡 <strong>Repère historique :</strong> la RTM d'époque préconisait <strong>5 %</strong> avec l'huile BP Zoom d'origine (huile minérale de l'époque). Les huiles 2T 100 % synthèse modernes lubrifient mieux à moindre concentration — <strong>2 à 3 %</strong> est la fourchette souvent citée (⚠️ donnée non issue du constructeur : le PDF du Motobécane Club de France qui la donne n'est pas dans les sources du projet ; suivez la fiche du fabricant de votre huile). En dessous de 2 % il y a risque de serrage ; ne pas utiliser la position 1,5 % sauf indication contraire du fabricant de votre huile.
+                💡 <strong>Repère historique :</strong> la RTM d'époque préconisait <strong>5 %</strong> avec l'huile BP Zoom d'origine (huile minérale de l'époque). Les huiles 2T 100 % synthèse modernes lubrifient mieux à moindre concentration — <strong>2 à 3 %</strong> est la fourchette souvent citée (<span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span> donnée non issue du constructeur : le PDF du Motobécane Club de France qui la donne n'est pas dans les sources du projet ; suivez la fiche du fabricant de votre huile). En dessous de 2 % il y a risque de serrage ; ne pas utiliser la position 1,5 % sauf indication contraire du fabricant de votre huile.
               </p>
             </div>
 
@@ -946,7 +944,7 @@
           <div class="card card-ok">
             <h4>🧪 Pourquoi moins que les 5 % d'époque ?</h4>
             <p class="text-sm card-text">
-              La RTM prescrivait <strong>5 %</strong> d'huile minérale ✅. Les huiles 2T modernes de synthèse (norme JASO FD) lubrifient mieux à plus faible dose et calaminent moins. Le bon pourcentage est celui de la <strong>fiche du fabricant de votre huile</strong> (souvent autour de 2 %). ⚠️ Ce conseil n'est pas issu du constructeur : Motobécane ne connaissait pas ces huiles. En cas de doute, ou en rodage, restez plus riche.
+              La RTM prescrivait <strong>5 %</strong> d'huile minérale ✅. Les huiles 2T modernes de synthèse (norme JASO FD) lubrifient mieux à plus faible dose et calaminent moins. Le bon pourcentage est celui de la <strong>fiche du fabricant de votre huile</strong> (souvent autour de 2 %). <span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span> Ce conseil n'est pas issu du constructeur : Motobécane ne connaissait pas ces huiles. En cas de doute, ou en rodage, restez plus riche.
             </p>
           </div>
 
@@ -966,8 +964,8 @@
     <!-- ========================================== -->
     <div id="tab-sleeper" class="tab-pane">
       <div class="section-intro">
-        <span class="sub-heading">Préparation Furtive</span>
-        <h2>Les Améliorations Invisibles : 100% Origine à l'Extérieur</h2>
+        <span class="sub-heading">Hors route</span>
+        <h2>Améliorations moteur : circuit fermé uniquement</h2>
         <p>
           Quelques pistes d'évolution mécanique discrètes, qui gardent l'aspect d'origine. <strong>Ce sont des modifications lourdes, coûteuses et pour certaines irréversibles</strong> : à n'envisager qu'une fois les fondamentaux en ordre (freins, pneus, allumage fiable), pas comme un passage obligé.
         </p>
@@ -976,7 +974,7 @@
       <div class="zener-warning-banner" style="margin-bottom: 16px;">
         <strong>⚠️ Avant de continuer : lisez ceci</strong>
         <p>
-          Les 4 modifications ci-dessous touchent au moteur ou à l'échappement. Certaines sont <strong>irréversibles</strong> (on ne remet pas de matière une fois enlevée) et toutes ont un coût en pièces et en temps. Aucune cote ci-dessous n'est garantie pour votre exemplaire précis : vérifiez avec un manuel d'atelier ou un spécialiste avant de couper, limer ou raboter quoi que ce soit.
+          <strong>Interdit sur la voie publique :</strong> toute modification qui fait dépasser 45 km/h ou change l'échappement d'origine est un débridage (amende, contrôle technique refusé, assurance à prévenir sous 15 jours, voir l'onglet Sécurité &amp; Légalité). Réservé au circuit fermé.<br>Les 4 modifications ci-dessous touchent au moteur ou à l'échappement. Certaines sont <strong>irréversibles</strong> (on ne remet pas de matière une fois enlevée) et toutes ont un coût en pièces et en temps. Aucune cote ci-dessous n'est garantie pour votre exemplaire précis : vérifiez avec un manuel d'atelier ou un spécialiste avant de couper, limer ou raboter quoi que ce soit.
         </p>
       </div>
 
@@ -992,7 +990,7 @@
           </p>
           <ul class="bullet-list text-sm">
             <li><strong>Si le condensateur neuf ne suffit pas :</strong> un kit électronique 12V (stator + CDI + régulateur) peut remplacer les rupteurs — voir l'onglet Électricité pour le détail et les précautions (coût, câblage complet à refaire).</li>
-            <li><strong>Calage d'avance AV7 :</strong> <strong>1,8 mm avant le PMH</strong>, recommandé en 2026 <span class="tip-wrap"><button type="button" class="info-tip" aria-describedby="tip-avance-6" aria-label="Pourquoi 1,8 mm et pas 2 mm ?" aria-expanded="false">i</button><span class="info-tip-bubble" role="tooltip" id="tip-avance-6"><strong>Recommandé en 2026 : 1,8 mm</strong> avant le PMH (choix du propriétaire, essence et huile actuelles ; ⚠️ non issue du constructeur). <strong>Origine : 2 mm</strong> ✅ manuel d'atelier Motobécane PDF 20, 32 ; RTM PDF 3, 20. Si le moteur cliquette ou s'essouffle en haut, revenir vers 2 mm. Ne jamais descendre vers 1,5 mm (autre moteur ou rapport IA).</span></span> (2 mm d'origine). Voir le tutoriel dédié.</li>
+            <li><strong>Calage d'avance AV7 :</strong> <strong>1,8 mm avant le PMH</strong>, recommandé en 2026 <span class="tip-wrap"><button type="button" class="info-tip" aria-describedby="tip-avance-6" aria-label="Pourquoi 1,8 mm et pas 2 mm ?" aria-expanded="false">i</button><span class="info-tip-bubble" role="tooltip" id="tip-avance-6"><strong>Recommandé en 2026 : 1,8 mm</strong> avant le PMH (choix du propriétaire, essence et huile actuelles ; <span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span> non issue du constructeur). <strong>Origine : 2 mm</strong> ✅ manuel d'atelier Motobécane PDF 20, 32 ; RTM PDF 3, 20. Si le moteur cliquette ou s'essouffle en haut, revenir vers 2 mm. Ne jamais descendre vers 1,5 mm (autre moteur ou rapport IA).</span></span> (2 mm d'origine). Voir le tutoriel dédié.</li>
           </ul>
         </div>
 
@@ -1095,7 +1093,7 @@
         </button>
         <button class="tuto-pill-btn" data-tuto="tuto-pot">
           <span class="pill-num">2</span>
-          <span>Pot Tromblon : Débridage & Décalaminage</span>
+          <span>Pot Tromblon : Décalaminage & Remontage</span>
         </button>
         <button class="tuto-pill-btn" data-tuto="tuto-embrayage">
           <span class="pill-num">3</span>
@@ -1264,7 +1262,7 @@
             <div class="tuto-step-details">
               <p class="step-instruction">
                 1. Avec le vilebrequin toujours bloqué (étape 1.1), engagez une <strong>clé à œil de 35 mm</strong> ✅ manuel et RTM (ou une clé polygonale de 35, MRP — une douille classique ne convient pas bien à cet écrou) sur l'écrou de joue fixe.<br>
-                2. Si l'ensemble tourne avec l'écrou au lieu de rester fixe, bloquez le canon : la méthode constructeur utilise l'outil-support Motobécane réf. 1322 maintenu dans un étau ✅ manuel. À défaut, deux astuces d'atelier (⚠️ non issues du constructeur) : deux boulons de diamètre 8 engagés dans les trous de fixation et serrés dans un étau (publiée dans l'article « Le Vario MBK »), ou une clé à chaîne enroulée autour.<br>
+                2. Si l'ensemble tourne avec l'écrou au lieu de rester fixe, bloquez le canon : la méthode constructeur utilise l'outil-support Motobécane réf. 1322 maintenu dans un étau ✅ manuel. À défaut, deux astuces d'atelier (<span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span> non issues du constructeur) : deux boulons de diamètre 8 engagés dans les trous de fixation et serrés dans un étau (publiée dans l'article « Le Vario MBK »), ou une clé à chaîne enroulée autour.<br>
                 3. Débloquez d'un coup sec dans le <strong>sens horaire</strong> — c'est un pas à gauche, donc l'inverse du sens habituel. Ne forcez jamais dans le sens anti-horaire : vous risquez de serrer encore plus fort au lieu de desserrer, et d'abîmer le filetage.<br>
                 4. Une fois l'écrou retiré, dévissez ensuite la <strong>joue fixe elle-même</strong> : elle est vissée sur l'arbre avec un filetage classique à droite (donc sens anti-horaire pour la desserrer, cette fois-ci). Ne confondez pas les deux sens : l'écrou se desserre à droite (horaire), la joue fixe se dévisse à gauche (anti-horaire, normal).
               </p>
@@ -1334,7 +1332,7 @@
                 1. Prenez vos 3 galets bleus F.D.V. et insérez les canons métalliques pour obtenir <strong>5,50 g par galet</strong> sur votre balance de précision.<br>
                 2. Déposez la nouvelle cage à 3 galets (réf 18362A <button class="ref-jump-pill" data-ref="18362A" title="Voir la fiche référence et prix">Fiche ↗</button>) sur la joue mobile.<br>
                 3. Placez les 3 galets programmés dans leurs 3 logements respectifs.<br>
-                4. <strong>AUCUNE GRAISSE sur les galets ni les flancs de la cage :</strong> le polyamide haute résistance des galets bleus est autolubrifiant, et de la graisse ici finirait sur la courroie. <em>⚠️ Consigne d'usage pour les galets composites, non issue du constructeur : les manuels Motobécane, écrits pour le variateur d'origine à billes, font au contraire graisser la piste des billes. À confirmer auprès du vendeur des galets F.D.V.</em>
+                4. <strong>AUCUNE GRAISSE sur les galets ni les flancs de la cage :</strong> le polyamide haute résistance des galets bleus est autolubrifiant, et de la graisse ici finirait sur la courroie. <em><span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span> Consigne d'usage pour les galets composites, non issue du constructeur : les manuels Motobécane, écrits pour le variateur d'origine à billes, font au contraire graisser la piste des billes. À confirmer auprès du vendeur des galets F.D.V.</em>
               </p>
               <div class="step-box-alert">
                 <strong>🚫 Erreur classique à proscrire :</strong>
@@ -1392,14 +1390,14 @@
       </div>
 
       <!-- ======================================================== -->
-      <!-- TUTORIEL 2 : POT TROMBLON (DÉBRIDAGE & DÉCALAMINAGE)     -->
+      <!-- TUTORIEL 2 : POT TROMBLON (DÉCALAMINAGE & REMONTAGE ; étapes 3-4 hors route)     -->
       <!-- ======================================================== -->
       <div id="tuto-pot" class="tutorial-panel">
         <div class="tuto-overview-card">
           <div class="tuto-overview-header">
             <div>
               <span class="sub-heading sub-heading-warm">Échappement d'Origine</span>
-              <h3 class="tuto-overview-title">Débridage Furtif & Décalaminage du Pot "Tromblon" Chromé</h3>
+              <h3 class="tuto-overview-title">Décalaminage & Remontage du Pot « Tromblon » Chromé</h3>
             </div>
             <div class="tuto-meta-badges">
               <span class="meta-badge">⏱️ Durée : 1h00</span>
@@ -1417,6 +1415,9 @@
             <span class="tool-tag">Décapeur thermique / Chalumeau</span>
             <span class="tool-tag">Graisse cuivre haute température</span>
             <span class="tool-tag">Joint cuivre neuf M32</span>
+          </div>
+          <div class="step-box-alert" style="margin-top: 14px;">
+            <strong>⚠️ Étapes 3 et 4 : hors route</strong><br>Raccourcir le tube et percer la chicane modifient le silencieux pour gagner en régime : c'est un débridage, interdit sur la voie publique (voir l'onglet Sécurité &amp; Légalité). Réservé au circuit fermé. Pour rouler sur route, faites seulement les étapes 1, 2 et 5 : dépose, décalaminage, remontage avec joint neuf.
           </div>
         </div>
 
@@ -1481,7 +1482,7 @@
                 1. Démontez le tromblon et vérifiez que le <strong>petit tube de sortie est bien débouché</strong>.<br>
                 2. Faites sauter la calamine déposée sur les bords du trou de communication avec un grattoir.<br>
                 3. Introduisez un <strong>câble d'acier de 7 mm</strong> par l'autre côté et ramonez. Tapotez sur du bois, brossez les trous d'origine et vérifiez que chaque orifice est débouché.<br>
-                <strong>Option, seulement si la calamine résiste ⚠️ (non RTM) :</strong> chauffage au décapeur thermique, pot vide et démonté, en extérieur, jamais près d'essence.
+                <strong>Option, seulement si la calamine résiste <span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span> (non RTM) :</strong> chauffage au décapeur thermique, pot vide et démonté, en extérieur, jamais près d'essence.
               </p>
               <div class="step-box-alert">
                 <strong>⚠️ Précautions feu :</strong>
@@ -1497,7 +1498,7 @@
             <div class="step-title-wrap">
               <span class="step-circle">3</span>
               <div>
-                <h3>Raccourcissement du tube de fuite interne (-15 mm)</h3>
+                <h3>Hors route : raccourcissement du tube de fuite interne (-15 mm)</h3>
                 <small class="text-muted">Diminuer la contre-pression sans altérer le son d'époque</small>
               </div>
             </div>
@@ -1532,7 +1533,7 @@
             <div class="step-title-wrap">
               <span class="step-circle">4</span>
               <div>
-                <h3>Perçage des 2 trous de décharge (Ø 5 mm) dans la chicane</h3>
+                <h3>Hors route : perçage des 2 trous de décharge (Ø 5 mm) dans la chicane</h3>
                 <small class="text-muted">Libérer l'évacuation des gaz à haut régime sans bruit parasite</small>
               </div>
             </div>
@@ -1584,9 +1585,9 @@
               <p class="step-instruction">
                 1. Réinsérez la chicane modifiée dans le corps chromé du pot. Resserrez l'écrou borgne de 10 mm avec une rondelle éventail neuve.<br>
                 2. Nettoyez le filetage mâle M32 de la sortie du cylindre avec une brosse métallique.<br>
-                3. Enduisez les filets d'une noisette de <strong>graisse au cuivre haute température (1 100°C)</strong> : elle empêchera le grippage à chaud (⚠️ pratique d'atelier courante, non prescrite par le constructeur).<br>
-                4. Posez impérativement un <strong>joint cuivre neuf</strong> ✅ : le manuel Motobécane impose de remplacer le joint d'échappement à chaque remontage (PDF 18) et de « remonter un joint neuf » à la repose (PDF 19). Ne remettez ni l'ancien, ni un joint « retouché » (voir l'onglet <a href="#tab-tips">Pièges &amp; Astuces</a>). Si l'ancien joint est resté collé au fond du filetage du cylindre, retirez-le d'abord (⚠️ conseil de forum).<br>
-                5. Remontez dans l'ordre inverse de la dépose ✅ (manuel PDF 19). À la dépose on desserre d'abord le collier, puis l'écrou de 32 mm : à la repose, <strong>engagez d'abord l'écrou de 32 mm à la main</strong> (pour ne pas le visser de travers dans l'alliage), serrez-le à la clé de 32 mm, puis seulement les colliers et les fixations. Un message du forum du Motobécane Club de France donne le même ordre (⚠️ avis). <strong>❓ Aucune source ne donne de couple pour cet écrou :</strong> serrez fermement mais sans forcer (l'alliage léger du cylindre se filète facilement), puis contrôlez à tiède.
+                3. Enduisez les filets d'une noisette de <strong>graisse au cuivre haute température (1 100°C)</strong> : elle empêchera le grippage à chaud (<span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span> pratique d'atelier courante, non prescrite par le constructeur).<br>
+                4. Posez impérativement un <strong>joint cuivre neuf</strong> ✅ : le manuel Motobécane impose de remplacer le joint d'échappement à chaque remontage (PDF 18) et de « remonter un joint neuf » à la repose (PDF 19). Ne remettez ni l'ancien, ni un joint « retouché » (voir l'onglet <a href="#tab-tips">Pièges &amp; Astuces</a>). Si l'ancien joint est resté collé au fond du filetage du cylindre, retirez-le d'abord (<span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span> conseil de forum).<br>
+                5. Remontez dans l'ordre inverse de la dépose ✅ (manuel PDF 19). À la dépose on desserre d'abord le collier, puis l'écrou de 32 mm : à la repose, <strong>engagez d'abord l'écrou de 32 mm à la main</strong> (pour ne pas le visser de travers dans l'alliage), serrez-le à la clé de 32 mm, puis seulement les colliers et les fixations. Un message du forum du Motobécane Club de France donne le même ordre (<span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span>). <strong>❓ Aucune source ne donne de couple pour cet écrou :</strong> serrez fermement mais sans forcer (l'alliage léger du cylindre se filète facilement), puis contrôlez à tiède.
               </p>
               <div class="step-box-alert">
                 <strong>⚠️ Contrôle du serrage après 10 km (conseil d'atelier, non constructeur) :</strong>
@@ -1686,7 +1687,7 @@
               </p>
               <div class="step-box-tip">
                 <strong>💡 Pourquoi la graisse est autorisée ICI mais PAS dans le vario ?</strong>
-                La cage à aiguilles tourne à basse vitesse uniquement au ralenti au feu rouge. Elle est enfermée à l'intérieur du moyeu et n'est jamais en contact avec les rampes de galets (matière du moyeu non confirmée ⚠️).
+                La cage à aiguilles tourne à basse vitesse uniquement au ralenti au feu rouge. Elle est enfermée à l'intérieur du moyeu et n'est jamais en contact avec les rampes de galets (matière du moyeu non confirmée <span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span>).
               </div>
             </div>
           </div>
@@ -1716,7 +1717,7 @@
               <p class="step-instruction">
                 1. <strong>Démontage (RTM ✅) :</strong> serrez la poulie solidaire de l'embrayage dans un étau à mordaches ; débloquez et dévissez les <strong>4 vis</strong> du contre-flasque sur les colonnettes (vis freinées au pointeau) ; déposez le contre-flasque, puis les rondelles Belleville.<br>
                 2. <strong>Masselottes :</strong> elles glissent <strong>verticalement sur les colonnettes</strong> qui font office d'axe ; extrayez-les ainsi. Décrochez les <strong>2 ressorts de rappel</strong> (accrochés dans les 4 trous Ø 2 mm des masselottes).<br>
-                3. Si des garnitures sont usées, la RTM précise de changer <strong>toutes les masselottes ensemble</strong> ⚠️ (lecture OCR à relire sur le scan).<br>
+                3. Si des garnitures sont usées, la RTM précise de changer <strong>toutes les masselottes ensemble</strong> <span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span> (lecture OCR à relire sur le scan).<br>
                 4. Positionnez vos nouvelles masselottes <strong>Transval 36 g (réf 22924 <button class="ref-jump-pill" data-ref="22924" title="Voir la fiche référence et prix">Fiche ↗</button>)</strong> sur les colonnettes et raccrochez les ressorts.<br>
                 5. <strong>Réglage de la tension ✅ RTM :</strong> pour un lancement à vitesse plus basse, on peut accrocher les ressorts dans les trous les plus rapprochés (tension moindre). Les masselottes doivent revenir franchement au repos.
               </p>
@@ -2028,7 +2029,7 @@
               <p class="step-instruction">
                 1. Culasse montée avec son <strong>joint neuf</strong>, piston au PMH, moteur de niveau (béquille). Bague de piston : un peu de graisse sur la jupe pour étancher.<br>
                 2. Bougie déposée. Avec une burette ou une seringue graduée, versez de l'huile fine (ou du liquide vaisselle) par le puits de bougie jusqu'au bord du filetage, <strong>sans bulle d'air</strong> ; notez le volume Vc en cm³.<br>
-                3. Calculez : <strong>taux = (cylindrée + Vc) ÷ Vc</strong>. Exemple (⚠️ cylindrée supposée à 50 cm³, à remplacer par la vôtre) : Vc = 7,4 cm³ donne (50 + 7,4) ÷ 7,4 ≈ 7,8. Points de comparaison : <strong>8,8</strong> ✅ manuel Motobécane (H 50 VLC) et 7,8:1 ✅ RTM. Les deux sources ne précisent pas leur méthode de mesure ; un résultat entre les deux est donc plausible pour un moteur d'origine.<br>
+                3. Calculez : <strong>taux = (cylindrée + Vc) ÷ Vc</strong>. Exemple (<span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span> cylindrée supposée à 50 cm³, à remplacer par la vôtre) : Vc = 7,4 cm³ donne (50 + 7,4) ÷ 7,4 ≈ 7,8. Points de comparaison : <strong>8,8</strong> ✅ manuel Motobécane (H 50 VLC) et 7,8:1 ✅ RTM. Les deux sources ne précisent pas leur méthode de mesure ; un résultat entre les deux est donc plausible pour un moteur d'origine.<br>
                 4. <strong>Sans usiner :</strong> si votre squish réel (étape 1) est déjà dans la fourchette prudente et le taux compris entre 7,8 et 8,8, ne touchez à rien. Le gain d'un surfaçage est estimé, non mesuré, et il est irréversible.<br>
                 5. Si vous décidez de surfacer, retirez la valeur calculée (squish mesuré − squish visé), refaites <strong>les deux mesures</strong> après remontage, et vérifiez que le taux ne dépasse pas ce que supporte votre essence.
               </p>
@@ -2056,13 +2057,13 @@
             L'allumage à rupteurs est mécaniquement simple mais sensible : un mauvais écartement ou un mauvais calage donne un moteur qui démarre mal, manque de punch, ou cale de façon imprévisible. Les 3 phases ci-dessous se font dans l'ordre : écartement d'abord, point mort haut ensuite, calage de l'avance en dernier.
           </p>
           <div class="tuto-meta-badges">
-            <span class="meta-badge">⏱️ Durée : 30-45 min (estimation ⚠️)</span>
+            <span class="meta-badge">⏱️ Durée : 30-45 min (estimation <span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span>)</span>
             <span class="meta-badge">🔧 Difficulté : Intermédiaire</span>
             <span class="meta-badge">📏 Écartement : 0,30-0,40 mm, viser 0,35 ✅</span>
-            <span class="meta-badge">⚙️ Avance : 1,8 mm avant le PMH, recommandé en 2026 <span class="tip-wrap"><button type="button" class="info-tip" aria-describedby="tip-avance-5" aria-label="Pourquoi 1,8 mm et pas 2 mm ?" aria-expanded="false">i</button><span class="info-tip-bubble" role="tooltip" id="tip-avance-5"><strong>Recommandé en 2026 : 1,8 mm</strong> avant le PMH (choix du propriétaire, essence et huile actuelles ; ⚠️ non issue du constructeur). <strong>Origine : 2 mm</strong> ✅ manuel d'atelier Motobécane PDF 20, 32 ; RTM PDF 3, 20. Si le moteur cliquette ou s'essouffle en haut, revenir vers 2 mm. Ne jamais descendre vers 1,5 mm (autre moteur ou rapport IA).</span></span></span>
+            <span class="meta-badge">⚙️ Avance : 1,8 mm avant le PMH, recommandé en 2026 <span class="tip-wrap"><button type="button" class="info-tip" aria-describedby="tip-avance-5" aria-label="Pourquoi 1,8 mm et pas 2 mm ?" aria-expanded="false">i</button><span class="info-tip-bubble" role="tooltip" id="tip-avance-5"><strong>Recommandé en 2026 : 1,8 mm</strong> avant le PMH (choix du propriétaire, essence et huile actuelles ; <span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span> non issue du constructeur). <strong>Origine : 2 mm</strong> ✅ manuel d'atelier Motobécane PDF 20, 32 ; RTM PDF 3, 20. Si le moteur cliquette ou s'essouffle en haut, revenir vers 2 mm. Ne jamais descendre vers 1,5 mm (autre moteur ou rapport IA).</span></span></span>
           </div>
           <div class="step-box-alert">
-            <strong>⚠️ Avance à l'allumage : 1,8 mm avant le PMH, recommandé en 2026 <span class="tip-wrap"><button type="button" class="info-tip" aria-describedby="tip-avance-1" aria-label="Pourquoi 1,8 mm et pas 2 mm ?" aria-expanded="false">i</button><span class="info-tip-bubble" role="tooltip" id="tip-avance-1"><strong>Recommandé en 2026 : 1,8 mm</strong> avant le PMH (choix du propriétaire, essence et huile actuelles ; ⚠️ non issue du constructeur). <strong>Origine : 2 mm</strong> ✅ manuel d'atelier Motobécane PDF 20, 32 ; RTM PDF 3, 20. Si le moteur cliquette ou s'essouffle en haut, revenir vers 2 mm. Ne jamais descendre vers 1,5 mm (autre moteur ou rapport IA).</span></span></strong><br>
+            <strong>⚠️ Avance à l'allumage : 1,8 mm avant le PMH, recommandé en 2026 <span class="tip-wrap"><button type="button" class="info-tip" aria-describedby="tip-avance-1" aria-label="Pourquoi 1,8 mm et pas 2 mm ?" aria-expanded="false">i</button><span class="info-tip-bubble" role="tooltip" id="tip-avance-1"><strong>Recommandé en 2026 : 1,8 mm</strong> avant le PMH (choix du propriétaire, essence et huile actuelles ; <span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span> non issue du constructeur). <strong>Origine : 2 mm</strong> ✅ manuel d'atelier Motobécane PDF 20, 32 ; RTM PDF 3, 20. Si le moteur cliquette ou s'essouffle en haut, revenir vers 2 mm. Ne jamais descendre vers 1,5 mm (autre moteur ou rapport IA).</span></span></strong><br>
             Valeur d'origine : 2 mm ✅. Si le moteur cliquette, ou s'essouffle en haut, revenez vers 2 mm. Ne descendez pas vers 1,5 mm.
           </div>
           <div class="tools-needed-row">
@@ -2178,7 +2179,7 @@
             </div>
             <div class="tuto-step-details">
               <p class="step-instruction">
-                1. Ramenez le piston à <strong>1,8 mm avant le PMH</strong> <span class="tip-wrap"><button type="button" class="info-tip" aria-describedby="tip-avance-2" aria-label="Pourquoi 1,8 mm et pas 2 mm ?" aria-expanded="false">i</button><span class="info-tip-bubble" role="tooltip" id="tip-avance-2"><strong>Recommandé en 2026 : 1,8 mm</strong> avant le PMH (choix du propriétaire, essence et huile actuelles ; ⚠️ non issue du constructeur). <strong>Origine : 2 mm</strong> ✅ manuel d'atelier Motobécane PDF 20, 32 ; RTM PDF 3, 20. Si le moteur cliquette ou s'essouffle en haut, revenir vers 2 mm. Ne jamais descendre vers 1,5 mm (autre moteur ou rapport IA).</span></span>, en reculant le volant dans le sens inverse de rotation puis en revenant doucement dans le bon sens jusqu'à la valeur exacte indiquée par le comparateur.<br>
+                1. Ramenez le piston à <strong>1,8 mm avant le PMH</strong> <span class="tip-wrap"><button type="button" class="info-tip" aria-describedby="tip-avance-2" aria-label="Pourquoi 1,8 mm et pas 2 mm ?" aria-expanded="false">i</button><span class="info-tip-bubble" role="tooltip" id="tip-avance-2"><strong>Recommandé en 2026 : 1,8 mm</strong> avant le PMH (choix du propriétaire, essence et huile actuelles ; <span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span> non issue du constructeur). <strong>Origine : 2 mm</strong> ✅ manuel d'atelier Motobécane PDF 20, 32 ; RTM PDF 3, 20. Si le moteur cliquette ou s'essouffle en haut, revenir vers 2 mm. Ne jamais descendre vers 1,5 mm (autre moteur ou rapport IA).</span></span>, en reculant le volant dans le sens inverse de rotation puis en revenant doucement dans le bon sens jusqu'à la valeur exacte indiquée par le comparateur.<br>
                 2. Branchez un ohmmètre (ou une lampe témoin) entre le fil gris de sortie du volant, débranché de la bobine HT, et la masse du moteur ⚠️.<br>
                 3. <strong>Méthode du papier à cigarette :</strong> glissez une fine bande de papier à cigarette entre les deux contacts des rupteurs fermés. Tirez doucement sur le papier en continu pendant que vous tournez très légèrement le volant : au moment précis où les rupteurs s'ouvrent, le papier se libère sans résistance (ou la lampe témoin s'éteint si vous utilisez ce montage à la place).<br>
                 4. Cet instant d'ouverture doit coïncider exactement avec 1,8 mm avant le PMH. Si ce n'est pas le cas, l'avance se corrige avec la <strong>came</strong>, pas avec la platine : replacez la came sans forcer sur la soie, tournez-la seule (sens horaire, moteur immobile) jusqu'à l'ouverture du rupteur, puis immobilisez-la d'un petit coup de marteau sur un tube de Ø 18 × 22 (réf. 1486) engagé dans son filetage ✅ (manuel d'atelier PDF 22).<br>
@@ -2258,7 +2259,7 @@
               </div>
               <div class="step-box-tip">
                 <strong>💡 Légende des niveaux de confiance :</strong>
-                ✅ confirmé par une source (manuel Motobécane, RTM, article Vario) · ⚠️ conseil générique ou donnée non issue du constructeur · ❓ zone grise, pas de valeur fiable trouvée.
+                ✅ confirmé par une source (manuel Motobécane, RTM, article Vario) · <span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span> conseil générique ou donnée non issue du constructeur · ❓ zone grise, pas de valeur fiable trouvée.
               </div>
             </div>
           </div>
@@ -2286,7 +2287,7 @@
             </div>
             <div class="tuto-step-details">
               <p class="step-instruction">
-                1. <strong>Ne roulez plus avec cette bougie.</strong> Un contact tenu seulement par la pression du capuchon est intermittent : il tient au ralenti et lâche quand le régime monte et que les vibrations augmentent, ce qui ressemble exactement à « broute puis se bride » ⚠️ (cause plausible, non certaine).<br>2. Une bougie dont la borne est détachée n'est plus étanche à la haute tension : l'étincelle peut sauter ailleurs que dans la culasse (décharge dans la main, étincelle près de l'essence).<br>3. Remplacez-la par une bougie neuve : indice thermique 175, culot court de 14 mm, clé de 21 mm ✅ RTM. Écartement : <strong>0,4 mm</strong> ✅ manuel d'atelier Motobécane <span class="tip-wrap"><button type="button" class="info-tip" aria-describedby="tip-bougie-1" aria-label="Pourquoi 0,4 mm et pas 0,6 mm ?" aria-expanded="false">i</button><span class="info-tip-bubble" role="tooltip" id="tip-bougie-1"><strong>Retenu : 0,4 mm</strong> ✅ manuel d'atelier Motobécane PDF 22 (texte de la RTM : 3 à 4/10). <strong>Autre valeur : 0,6 mm</strong> dans le tableau de la RTM (PDF 3) : la RTM se contredit, le manuel du constructeur tranche.</span></span>.<br>4. Contrôlez le <strong>capuchon antiparasite</strong> (fissure, oxydation) et le fil HT.<br>5. Faites un essai de 5 km <strong>avant</strong> de passer aux étapes suivantes. Puis lisez la bougie : <strong>brun clair</strong> = normal ; <strong>noir gras</strong> = trop riche ou trop d'huile ; <strong>blanc/gris clair, aspect brûlé</strong> = trop pauvre (danger, voir l'étape Carburation).
+                1. <strong>Ne roulez plus avec cette bougie.</strong> Un contact tenu seulement par la pression du capuchon est intermittent : il tient au ralenti et lâche quand le régime monte et que les vibrations augmentent, ce qui ressemble exactement à « broute puis se bride » <span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span> (cause plausible, non certaine).<br>2. Une bougie dont la borne est détachée n'est plus étanche à la haute tension : l'étincelle peut sauter ailleurs que dans la culasse (décharge dans la main, étincelle près de l'essence).<br>3. Remplacez-la par une bougie neuve : indice thermique 175, culot court de 14 mm, clé de 21 mm ✅ RTM. Écartement : <strong>0,4 mm</strong> ✅ manuel d'atelier Motobécane <span class="tip-wrap"><button type="button" class="info-tip" aria-describedby="tip-bougie-1" aria-label="Pourquoi 0,4 mm et pas 0,6 mm ?" aria-expanded="false">i</button><span class="info-tip-bubble" role="tooltip" id="tip-bougie-1"><strong>Retenu : 0,4 mm</strong> ✅ manuel d'atelier Motobécane PDF 22 (texte de la RTM : 3 à 4/10). <strong>Autre valeur : 0,6 mm</strong> dans le tableau de la RTM (PDF 3) : la RTM se contredit, le manuel du constructeur tranche.</span></span>.<br>4. Contrôlez le <strong>capuchon antiparasite</strong> (fissure, oxydation) et le fil HT.<br>5. Faites un essai de 5 km <strong>avant</strong> de passer aux étapes suivantes. Puis lisez la bougie : <strong>brun clair</strong> = normal ; <strong>noir gras</strong> = trop riche ou trop d'huile ; <strong>blanc/gris clair, aspect brûlé</strong> = trop pauvre (danger, voir l'étape Carburation).
               </p>
               <div class="step-box-tip">
                 <strong>💡 Si le défaut a disparu :</strong>
@@ -2318,7 +2319,7 @@
             </div>
             <div class="tuto-step-details">
               <p class="step-instruction">
-                <strong>Comment contrôler le pot</strong> (moteur froid, pot déposé, voir tuto Pot, étape 1) :<br>1. <strong>Tube de sortie :</strong> regardez à travers, puis passez une tige de Ø 8 mm : elle doit traverser librement (le tube ferait 10 mm de diamètre intérieur d'après la Fiche des Mines diffusée par le Motobécane Club de France ⚠️ : document absent des sources du projet, non vérifié). Si elle bute : bouché.<br>2. <strong>Bruit :</strong> secouez le pot : un bruit de gravillons indique de la calamine détachée.<br>3. <strong>Chicane :</strong> tous les trous doivent être visibles et propres ; si certains sont noirs et bouchés, nettoyez.<br>4. <strong>Nettoyage (méthode RTM ✅) :</strong> grattez la calamine déposée sur les bords du trou de communication et ramonez avec un câble d'acier de 7 mm ; vérifiez que le petit tube de sortie est bien débouché.<br>5. <strong>Lumière d'échappement :</strong> à la lampe, par l'ouverture du cylindre, regardez si elle est rétrécie par la calamine. Nettoyez sans abîmer le piston.<br>6. Remontez avec un <strong>joint cuivre neuf</strong> (voir tuto Pot pour l'ordre de serrage RTM).
+                <strong>Comment contrôler le pot</strong> (moteur froid, pot déposé, voir tuto Pot, étape 1) :<br>1. <strong>Tube de sortie :</strong> regardez à travers, puis passez une tige de Ø 8 mm : elle doit traverser librement (le tube ferait 10 mm de diamètre intérieur d'après la Fiche des Mines diffusée par le Motobécane Club de France <span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span> : document absent des sources du projet, non vérifié). Si elle bute : bouché.<br>2. <strong>Bruit :</strong> secouez le pot : un bruit de gravillons indique de la calamine détachée.<br>3. <strong>Chicane :</strong> tous les trous doivent être visibles et propres ; si certains sont noirs et bouchés, nettoyez.<br>4. <strong>Nettoyage (méthode RTM ✅) :</strong> grattez la calamine déposée sur les bords du trou de communication et ramonez avec un câble d'acier de 7 mm ; vérifiez que le petit tube de sortie est bien débouché.<br>5. <strong>Lumière d'échappement :</strong> à la lampe, par l'ouverture du cylindre, regardez si elle est rétrécie par la calamine. Nettoyez sans abîmer le piston.<br>6. Remontez avec un <strong>joint cuivre neuf</strong> (voir tuto Pot pour l'ordre de serrage RTM).
               </p>
               <div class="step-box-tip">
                 <strong>💡 Pourquoi :</strong>
@@ -2422,7 +2423,7 @@
             </div>
             <div class="tuto-step-details">
               <p class="step-instruction">
-                1. <strong>Rupteurs :</strong> écartement <strong>0,30 à 0,40 mm, réglé à 0,35</strong> ✅ manuel Motobécane (p. 22) ; contacts propres et sans piqûres (⚠️ nettoyage au papier fin ou à la lime à rupteurs, pas de toile émeri : conseil générique). Voir tuto Allumage, étape 1.<br>2. <strong>Avance :</strong> 1,8 mm avant le PMH, recommandé en 2026 <span class="tip-wrap"><button type="button" class="info-tip" aria-describedby="tip-avance-3" aria-label="Pourquoi 1,8 mm et pas 2 mm ?" aria-expanded="false">i</button><span class="info-tip-bubble" role="tooltip" id="tip-avance-3"><strong>Recommandé en 2026 : 1,8 mm</strong> avant le PMH (choix du propriétaire, essence et huile actuelles ; ⚠️ non issue du constructeur). <strong>Origine : 2 mm</strong> ✅ manuel d'atelier Motobécane PDF 20, 32 ; RTM PDF 3, 20. Si le moteur cliquette ou s'essouffle en haut, revenir vers 2 mm. Ne jamais descendre vers 1,5 mm (autre moteur ou rapport IA).</span></span> (2 mm d'origine). Si le moteur s'essouffle en haut, revenez vers 2 mm, puis réessayez.<br>3. <strong>Condensateur :</strong> un condensateur fatigué fait cuire les rupteurs et fait perdre de la puissance à chaud ; peu coûteux, à remplacer par précaution ⚠️.<br>4. <strong>Ressort de rupteur</strong> fatigué : à haut régime le rupteur « flotte » et l'étincelle devient irrégulière ⚠️.
+                1. <strong>Rupteurs :</strong> écartement <strong>0,30 à 0,40 mm, réglé à 0,35</strong> ✅ manuel Motobécane (p. 22) ; contacts propres et sans piqûres (<span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span> nettoyage au papier fin ou à la lime à rupteurs, pas de toile émeri : conseil générique). Voir tuto Allumage, étape 1.<br>2. <strong>Avance :</strong> 1,8 mm avant le PMH, recommandé en 2026 <span class="tip-wrap"><button type="button" class="info-tip" aria-describedby="tip-avance-3" aria-label="Pourquoi 1,8 mm et pas 2 mm ?" aria-expanded="false">i</button><span class="info-tip-bubble" role="tooltip" id="tip-avance-3"><strong>Recommandé en 2026 : 1,8 mm</strong> avant le PMH (choix du propriétaire, essence et huile actuelles ; <span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span> non issue du constructeur). <strong>Origine : 2 mm</strong> ✅ manuel d'atelier Motobécane PDF 20, 32 ; RTM PDF 3, 20. Si le moteur cliquette ou s'essouffle en haut, revenir vers 2 mm. Ne jamais descendre vers 1,5 mm (autre moteur ou rapport IA).</span></span> (2 mm d'origine). Si le moteur s'essouffle en haut, revenez vers 2 mm, puis réessayez.<br>3. <strong>Condensateur :</strong> un condensateur fatigué fait cuire les rupteurs et fait perdre de la puissance à chaud ; peu coûteux, à remplacer par précaution ⚠️.<br>4. <strong>Ressort de rupteur</strong> fatigué : à haut régime le rupteur « flotte » et l'étincelle devient irrégulière ⚠️.
               </p>
               <div class="step-box-tip">
                 <strong>💡 Un seul réglage à la fois :</strong>
@@ -2454,8 +2455,8 @@
             </div>
             <div class="tuto-step-details">
               <p class="step-instruction">
-                1. <strong>Courroie :</strong> état (craquelures, usure des flancs) et <strong>tension</strong> : trop tendue, elle absorbe de la puissance, s'use plus vite et fatigue les roulements de vilebrequin ✅ RTM ; trop lâche, elle patine.<br>2. <strong>Variateur :</strong> la joue mobile doit coulisser librement (voir tuto Variateur, contrôle final).<br>3. <strong>Embrayage :</strong> garnitures usées ou graisseuses qui patinent ✅ (article Vario : vérifier l'état des garnitures).<br>4. <strong>Mâchoires d'embrayage légères (Transval 36 g) :</strong> des mâchoires plus légères développent moins de force centrifuge : l'embrayage s'engage plus haut en régime et <strong>peut patiner à pleine charge</strong> (régime qui monte, vitesse qui stagne, odeur de garniture chaude) ⚠️ hypothèse plausible, non confirmée par la RTM. Si le défaut est apparu après leur montage, remontez temporairement les mâchoires d'origine pour comparer.<br>
-        5. <strong>Masse des galets (variateur) :</strong> trop lourds, le variateur se ferme trop tôt et le moteur reste en bas de sa plage de puissance ; trop légers, il monte trop haut avant de passer. Un texte reçu conseille d'alléger de 0,5 à 1 g par palier ⚠️ (non sourcé) : n'y touchez qu'après les étapes précédentes, <strong>un palier à la fois</strong>, avec un essai entre chaque. Vérifiez aussi que la courroie ne frotte pas le carter en pleine ouverture.<br>
+                1. <strong>Courroie :</strong> état (craquelures, usure des flancs) et <strong>tension</strong> : trop tendue, elle absorbe de la puissance, s'use plus vite et fatigue les roulements de vilebrequin ✅ RTM ; trop lâche, elle patine.<br>2. <strong>Variateur :</strong> la joue mobile doit coulisser librement (voir tuto Variateur, contrôle final).<br>3. <strong>Embrayage :</strong> garnitures usées ou graisseuses qui patinent ✅ (article Vario : vérifier l'état des garnitures).<br>4. <strong>Mâchoires d'embrayage légères (Transval 36 g) :</strong> des mâchoires plus légères développent moins de force centrifuge : l'embrayage s'engage plus haut en régime et <strong>peut patiner à pleine charge</strong> (régime qui monte, vitesse qui stagne, odeur de garniture chaude) <span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span> hypothèse plausible, non confirmée par la RTM. Si le défaut est apparu après leur montage, remontez temporairement les mâchoires d'origine pour comparer.<br>
+        5. <strong>Masse des galets (variateur) :</strong> trop lourds, le variateur se ferme trop tôt et le moteur reste en bas de sa plage de puissance ; trop légers, il monte trop haut avant de passer. Un texte reçu conseille d'alléger de 0,5 à 1 g par palier <span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span> (non sourcé) : n'y touchez qu'après les étapes précédentes, <strong>un palier à la fois</strong>, avec un essai entre chaque. Vérifiez aussi que la courroie ne frotte pas le carter en pleine ouverture.<br>
         6. <strong>Pignon 11 / couronne 54 :</strong> rapport 4,91 (contre 4,50 d'origine) : le moteur tourne plus haut à vitesse égale, ce qui révèle plus tôt les faiblesses (contact de bougie, rupteurs, pot). Il n'explique pas le défaut à lui seul ⚠️.
               </p>
               <div class="step-box-tip">
@@ -2524,7 +2525,7 @@
               </p>
               <div class="step-box-alert">
                 <strong>⚠️ Conseil à ne pas suivre tel quel :</strong>
-                Un texte reçu conseille de descendre <strong>directement</strong> à un gicleur de 60 ou 62 et de <strong>retirer des grilles du filtre à air</strong> pour appauvrir. Ce n'est pas sourcé (❓), et deux appauvrissements cumulés sont le chemin le plus court vers un piston serré. Procédez <strong>d'un cran à la fois</strong>, en relisant la bougie. Le « test d'arrêt » (couper l'allumage net à plein régime puis lire la bougie) est une méthode courante ⚠️ : faites-le sur route dégagée, embrayé, et relâchez ensuite les gaz.
+                Un texte reçu conseille de descendre <strong>directement</strong> à un gicleur de 60 ou 62 et de <strong>retirer des grilles du filtre à air</strong> pour appauvrir. Ce n'est pas sourcé (❓), et deux appauvrissements cumulés sont le chemin le plus court vers un piston serré. Procédez <strong>d'un cran à la fois</strong>, en relisant la bougie. Le « test d'arrêt » (couper l'allumage net à plein régime puis lire la bougie) est une méthode courante (<span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span>) : faites-le sur route dégagée, embrayé, et relâchez ensuite les gaz.
               </div>
               <div class="step-box-alert">
                 <strong>⚠️ Coût :</strong>
@@ -2673,7 +2674,7 @@
               <span class="step-circle">3</span>
               <div>
                 <h3>Nettoyer la lumière d'échappement</h3>
-                <small class="text-muted">Tous les 6 000 km avec le pot : RTM ✅ (méthode détaillée ⚠️ non RTM)</small>
+                <small class="text-muted">Tous les 6 000 km avec le pot : RTM ✅ (méthode détaillée <span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span> non RTM)</small>
               </div>
             </div>
             <label class="step-validate-btn">
@@ -2752,7 +2753,7 @@
             </div>
             <div class="tuto-step-details">
               <p class="step-instruction">
-                1. Placez le joint neuf, puis la culasse (comme piston et lumières, elle a été décalaminée ✅ RTM).<br>2. Serrez <strong>progressivement et en diagonale</strong> à la clé de 10 mm jusqu'à <strong>1,2 m.kg</strong> ✅ RTM, de préférence à la clé dynamométrique.<br>3. Remontez le pot (joint cuivre neuf, voir tuto Pot).<br>4. <strong>Ne dépassez jamais 1,2 m.kg</strong> ✅ : le manuel prévoit de bloquer à cette valeur (PDF 17) et avertit qu'un reblocage exagéré déforme le cylindre et fait perdre de la puissance (PDF 56, « très important »). Ni le manuel ni la RTM ne demandent de resserrer après quelques kilomètres ; si vous contrôlez le serrage, faites-le moteur froid, à la clé dynamométrique réglée sur 1,2 m.kg (⚠️ pratique d'un guide d'entretien, autre machine).<br>5. Essai court, puis lisez la bougie. Notez la date et le kilométrage.
+                1. Placez le joint neuf, puis la culasse (comme piston et lumières, elle a été décalaminée ✅ RTM).<br>2. Serrez <strong>progressivement et en diagonale</strong> à la clé de 10 mm jusqu'à <strong>1,2 m.kg</strong> ✅ RTM, de préférence à la clé dynamométrique.<br>3. Remontez le pot (joint cuivre neuf, voir tuto Pot).<br>4. <strong>Ne dépassez jamais 1,2 m.kg</strong> ✅ : le manuel prévoit de bloquer à cette valeur (PDF 17) et avertit qu'un reblocage exagéré déforme le cylindre et fait perdre de la puissance (PDF 56, « très important »). Ni le manuel ni la RTM ne demandent de resserrer après quelques kilomètres ; si vous contrôlez le serrage, faites-le moteur froid, à la clé dynamométrique réglée sur 1,2 m.kg (<span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span> pratique d'un guide d'entretien, autre machine).<br>5. Essai court, puis lisez la bougie. Notez la date et le kilométrage.
               </p>
               <div class="step-box-alert">
                 <strong>⚠️ Recontrôle avant de rouler loin :</strong>
@@ -2815,7 +2816,7 @@
             </div>
             <div class="tuto-step-details">
               <p class="step-instruction">
-                1. La RTM donne des <strong>tambours avant et arrière de Ø 80 mm</strong> (sauf certains types) ✅ ; la surface de freinage est de l'ordre de 20 à 26 cm² selon l'essieu ⚠️ (lecture OCR à relire sur le scan).<br>2. Ces freins sont prévus pour <strong>45 km/h</strong>. Plus vous gagnez en vitesse (galets, gicleur, pot, transmission 11×54), plus la distance de freinage augmente : vérifiez-les <strong>avant</strong> chaque évolution de puissance.<br>3. Contrôle rapide à faire ici : câbles non effilochés, leviers qui reviennent seuls, roue qui tourne librement levier relâché, freinage progressif sans à-coups.<br>4. Si l'un de ces points est mauvais, <strong>ne roulez pas</strong> avant de l'avoir réglé.
+                1. La RTM donne des <strong>tambours avant et arrière de Ø 80 mm</strong> (sauf certains types) ✅ ; la surface de freinage est de l'ordre de 20 à 26 cm² selon l'essieu <span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span> (lecture OCR à relire sur le scan).<br>2. Ces freins sont prévus pour <strong>45 km/h</strong>. Plus vous gagnez en vitesse (galets, gicleur, pot, transmission 11×54), plus la distance de freinage augmente : vérifiez-les <strong>avant</strong> chaque évolution de puissance.<br>3. Contrôle rapide à faire ici : câbles non effilochés, leviers qui reviennent seuls, roue qui tourne librement levier relâché, freinage progressif sans à-coups.<br>4. Si l'un de ces points est mauvais, <strong>ne roulez pas</strong> avant de l'avoir réglé.
               </p>
               <div class="step-box-alert">
                 <strong>⚠️ Règle du projet :</strong>
@@ -2911,7 +2912,7 @@
             </div>
             <div class="tuto-step-details">
               <p class="step-instruction">
-                1. Déposez la roue concernée (voir la RTM pour votre modèle) et ouvrez le tambour.<br>2. Regardez les garnitures : épaisseur restante, surface lisse et brillante (vitrifiée), traces d'huile ou de graisse. La RTM donne les dimensions des garnitures (par exemple 60 ou 65 × 20 mm à l'avant, 65 × 16 mm à l'arrière, lecture OCR ⚠️) mais <strong>❓ pas d'épaisseur minimale</strong> : remplacez-les dès qu'elles sont presque au niveau des rivets ou de la tôle.<br>3. Dépoussiérez avec un chiffon humide ou du nettoyant frein ; <strong>ne soufflez pas la poussière</strong> et ne la respirez pas (les garnitures anciennes peuvent contenir de l'amiante ⚠️).<br>4. Une garniture vitrifiée ou huileuse se <strong>remplace</strong> ; ne la poncez jamais à sec (amiante possible, voir l'avertissement de l'onglet Sécurité).<br>5. Contrôlez la piste du tambour : pas de rayures profondes ni d'ovalisation.
+                1. Déposez la roue concernée (voir la RTM pour votre modèle) et ouvrez le tambour.<br>2. Regardez les garnitures : épaisseur restante, surface lisse et brillante (vitrifiée), traces d'huile ou de graisse. La RTM donne les dimensions des garnitures (par exemple 60 ou 65 × 20 mm à l'avant, 65 × 16 mm à l'arrière, lecture OCR <span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span>) mais <strong>❓ pas d'épaisseur minimale</strong> : remplacez-les dès qu'elles sont presque au niveau des rivets ou de la tôle.<br>3. Dépoussiérez avec un chiffon humide ou du nettoyant frein ; <strong>ne soufflez pas la poussière</strong> et ne la respirez pas (les garnitures anciennes peuvent contenir de l'amiante ⚠️).<br>4. Une garniture vitrifiée ou huileuse se <strong>remplace</strong> ; ne la poncez jamais à sec (amiante possible, voir l'avertissement de l'onglet Sécurité).<br>5. Contrôlez la piste du tambour : pas de rayures profondes ni d'ovalisation.
               </p>
               <div class="step-box-alert">
                 <strong>⚠️ Poussière et graisse :</strong>
@@ -3037,7 +3038,7 @@
             </div>
             <div class="tuto-step-details">
               <p class="step-instruction">
-                1. Partez d'une <strong>bougie propre</strong> (neuve ou nettoyée) et vérifiez son état : borne en place, céramique non fissurée. Une bougie abîmée donne des ratés qui ressemblent à un problème de carburation.<br>2. Contrôlez l'<strong>écartement</strong> : 0,4 mm ✅ <span class="tip-wrap"><button type="button" class="info-tip" aria-describedby="tip-bougie-2" aria-label="Pourquoi 0,4 mm et pas 0,6 mm ?" aria-expanded="false">i</button><span class="info-tip-bubble" role="tooltip" id="tip-bougie-2"><strong>Retenu : 0,4 mm</strong> ✅ manuel d'atelier Motobécane PDF 22 (texte de la RTM : 3 à 4/10). <strong>Autre valeur : 0,6 mm</strong> dans le tableau de la RTM (PDF 3) : la RTM se contredit, le manuel du constructeur tranche.</span></span> — comparez avec la boîte de la bougie montée.<br>3. Utilisez toujours le <strong>même mélange</strong> (dosage huile/essence), la même essence et le même parcours plat.<br>4. Roulez à régime stabilisé en palier quelques minutes, puis <strong>coupez le contact en roulant</strong> et arrêtez-vous, au lieu de ralentir au ralenti : le ralenti salit la bougie et fausse la lecture ⚠️ (méthode générique, non issue de la RTM).<br>5. Déposez la bougie (moteur tiède, attention à ne pas vous brûler) et observez la céramique à la lumière du jour.
+                1. Partez d'une <strong>bougie propre</strong> (neuve ou nettoyée) et vérifiez son état : borne en place, céramique non fissurée. Une bougie abîmée donne des ratés qui ressemblent à un problème de carburation.<br>2. Contrôlez l'<strong>écartement</strong> : 0,4 mm ✅ <span class="tip-wrap"><button type="button" class="info-tip" aria-describedby="tip-bougie-2" aria-label="Pourquoi 0,4 mm et pas 0,6 mm ?" aria-expanded="false">i</button><span class="info-tip-bubble" role="tooltip" id="tip-bougie-2"><strong>Retenu : 0,4 mm</strong> ✅ manuel d'atelier Motobécane PDF 22 (texte de la RTM : 3 à 4/10). <strong>Autre valeur : 0,6 mm</strong> dans le tableau de la RTM (PDF 3) : la RTM se contredit, le manuel du constructeur tranche.</span></span> — comparez avec la boîte de la bougie montée.<br>3. Utilisez toujours le <strong>même mélange</strong> (dosage huile/essence), la même essence et le même parcours plat.<br>4. Roulez à régime stabilisé en palier quelques minutes, puis <strong>coupez le contact en roulant</strong> et arrêtez-vous, au lieu de ralentir au ralenti : le ralenti salit la bougie et fausse la lecture <span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span> (méthode générique, non issue de la RTM).<br>5. Déposez la bougie (moteur tiède, attention à ne pas vous brûler) et observez la céramique à la lumière du jour.
               </p>
               <div class="step-box-tip">
                 <strong>💡 Astuce :</strong>
@@ -3367,7 +3368,7 @@
 
         <div class="alert-box">
           <strong>❓ Pourquoi pas de courbe de couple en N·m ?</strong><br>
-          La courbe grise montre la <em>forme</em> indicative du couple (sans unité) : pic à 3 000 tr/min ✅ RTM, puissance maximale <strong>1,85 ch à 5 000 tr/min</strong> ✅ RTM (qui imprime une courbe de puissance, mais aucune courbe ni valeur de couple ; la Fiche des Mines, non disponible ici, citerait 4 700 tr/min ❓). Pour la valeur en N·m, aucune source n'en donne : les forums MCF et des rapports IA avancent 3,04 N·m à 3 000 tr/min — <strong>⚠️ donnée non issue du constructeur</strong>, non vérifiée sur banc. Voir l'onglet <strong>Archives &amp; Mines → Sources et Niveau de Confiance</strong>.
+          La courbe grise montre la <em>forme</em> indicative du couple (sans unité) : pic à 3 000 tr/min ✅ RTM, puissance maximale <strong>1,85 ch à 5 000 tr/min</strong> ✅ RTM (qui imprime une courbe de puissance, mais aucune courbe ni valeur de couple ; la Fiche des Mines, non disponible ici, citerait 4 700 tr/min ❓). Pour la valeur en N·m, aucune source n'en donne : les forums MCF et des rapports IA avancent 3,04 N·m à 3 000 tr/min — <strong><span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span> donnée non issue du constructeur</strong>, non vérifiée sur banc. Voir l'onglet <strong>Sources, Inconnues &amp; Mines → Sources et Niveau de Confiance</strong>.
         </div>
       </div>
     </div>
@@ -3486,7 +3487,7 @@
             <strong>Si (et seulement si) vous installez un kit complet</strong> avec son propre régulateur 12V : alors, et seulement dans ce cas précis, la Zener d'origine du circuit 6V devient inutile sur ce nouveau circuit. Ne la débranchez jamais « en prévision » ou en dehors d'une conversion complète et testée : tant que vos ampoules restent en 6V, la Zener doit rester branchée.
           </p>
           <p style="margin-top: 8px;">
-            <strong>⚠️ Données non issues du constructeur :</strong> Motobécane n'a jamais documenté cette conversion. Le schéma ci-dessous est un principe général ; câblage, puissances d'ampoules et calage viennent de la <strong>notice du kit</strong> que vous achèterez, pas de ce site.
+            <strong><span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span> Données non issues du constructeur :</strong> Motobécane n'a jamais documenté cette conversion. Le schéma ci-dessous est un principe général ; câblage, puissances d'ampoules et calage viennent de la <strong>notice du kit</strong> que vous achèterez, pas de ce site.
           </p>
         </div>
 
@@ -3740,148 +3741,237 @@
         </div>
 
       </div>
-    </div>
+    
+      <!-- ===== Fusion audit visuel 18/12/2026 : ex-onglet « Pièges & Astuces » (tab-tips) ===== -->
+      <div id="pieges" class="merged-section">
+      <div class="section-intro">
+        <span class="sub-heading">Avant de remonter</span>
+        <h2>Pièges &amp; Astuces d'atelier</h2>
+        <p>
+          Les petites choses auxquelles on ne pense pas et qui font rater une restauration : un joint réutilisé, une cale perdue, un serrage trop fort, un réglage devenu impossible. Chaque ligne dit d'où elle vient : <strong>✅ Constructeur</strong> (manuel Motobécane, relu), <span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span> (forum, revendeur, fabricant d'autres pièces) ou <strong>❓ Non trouvé</strong>. Recherche du 12/12/2026, détail dans l'onglet <a href="#tab-sources">Sources, Inconnues &amp; Mines</a>.
+        </p>
+      </div>
+
+      <div class="step-box-alert" style="margin-bottom: 16px;">
+        <strong>⚠️ Sécurité :</strong> chauffer une pièce au chalumeau (recuit d'un joint, carter, écrou grippé) se fait réservoir vidé et robinet fermé, essence et chiffons gras loin de la flamme, lunettes, pièce tenue à la pince. Anciennes garnitures de frein : pas de ponçage à sec, masque FFP3.
+      </div>
+
+      <div class="card" style="margin-bottom: 16px;">
+        <h3>Joint cuivre : neuf ou « retouché » ?</h3>
+        <p class="text-sm"><strong>Réponse courte : neuf.</strong> Pour le pot et la culasse, le manuel Motobécane l'impose ✅ : « il est impératif de remplacer les joints de culasse et d'échappement » à chaque remontage (PDF 18), et « remonter un joint neuf » à la repose du pot (PDF 19). Un joint coûte quelques euros ; une fuite oblige à tout redémonter. <span class="tip-wrap"><button type="button" class="info-tip" aria-describedby="tip-pieges-5" aria-label="Pourquoi neuf et pas recuit ?" aria-expanded="false">i</button><span class="info-tip-bubble" role="tooltip" id="tip-pieges-5"><strong>Retenu : neuf.</strong> ✅ Pot et culasse : le manuel Motobécane l'impose (PDF 18 et 19). <strong>Autre pratique :</strong> recuire un joint plat en cuivre massif et en bon état, en dépannage (<span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span> forums, MotoIQ, Kitplanes). Les fabricants de bougies (Champion, TCM) disent de ne pas réutiliser les joints (<span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span>). En cas de doute, joint neuf.</span></span></p>
+        <p class="text-sm"><strong>Pourquoi :</strong> le cuivre neuf est mou et s'écrase dans les rayures des deux surfaces. En s'écrasant, il durcit (écrouissage). Au remontage il ne s'adapte plus aux mêmes marques : il faut serrer davantage pour une étanchéité moindre (<span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span> article technique MotoIQ, cohérent avec la métallurgie).</p>
+        <p class="text-sm"><strong>Et le recuit ?</strong> Certains mécaniciens recuisent un joint pour le réutiliser en dépannage (<span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span> pratique d'atelier, pas une consigne du constructeur) :</p>
+        <ol class="bullet-list text-sm">
+          <li>Dégraisser le joint.</li>
+          <li>Le chauffer au rouge sombre (lampe à souder), tenu à la pince.</li>
+          <li>Le laisser refroidir. Le plonger dans l'eau ne change rien : le cuivre pur ne prend pas la trempe.</li>
+          <li>Poncer légèrement les deux faces à plat.</li>
+        </ol>
+        <p class="text-sm"><strong>Ne jamais recuire :</strong> un joint déformé, ovale, fissuré ou profondément marqué ; un joint composite (cuivre-amiante) ou en fibre, qui sont à usage unique. <strong>Pour le pot et la culasse, pas de recuit :</strong> le manuel demande un joint neuf. <strong>❓ Nombre maximal de recuits :</strong> aucune source.</p>
+        <p class="text-sm text-muted">La rondelle de bougie est sertie sur la bougie : on la change avec elle, ou on applique l'angle de serrage prévu pour un joint déjà écrasé (⚠️ NGK).</p>
+      </div>
+
+      <div class="card" style="margin-bottom: 16px;">
+        <h3>Pot d'échappement : le filetage M32 est le point faible</h3>
+        <ul class="bullet-list text-sm">
+          <li><strong>Joint neuf à chaque repose</strong> ✅ (manuel PDF 18 et 19). Retirer l'ancien joint resté au fond du cylindre (<span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span> forum).</li>
+          <li><strong>Brosser le filet</strong> du cylindre avant la repose : calamine et saletés font desserrer le pot (<span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span> forum).</li>
+          <li><strong>Ordre de repose :</strong> écrou de 32 mm engagé à la main, serré à la clé plate de 32 (réf. 1766 ✅ manuel PDF 12), puis colliers et fixations. Le manuel dit « à l'inverse de la dépose » ✅ ; un forum donne le même ordre (<span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span>).</li>
+          <li><strong>Joint :</strong> rondelle ronde en cuivre, diamètre intérieur 23 mm d'après la fiche d'un revendeur (<span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span>, la même pièce sert à d'autres moteurs : vérifiez sur le vôtre).</li>
+          <li><strong>Le pot se desserre quand même ?</strong> Astuces de forum (<span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span>) : brosser les filets, passer un écrou neuf pour nettoyer le filet, ajouter un second joint si le filetage est profond. Ce n'est pas une préconisation du constructeur.</li>
+          <li><strong>Graisse cuivre haute température</strong> en film fin sur le filet, contre le grippage : pratique courante (<span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span>), pas prescrite par le constructeur.</li>
+          <li><strong>❓ Couple de l'écrou :</strong> introuvable. Serrer fermement sans forcer, contrôler à tiède.</li>
+        </ul>
+      </div>
+
+      <div class="card" style="margin-bottom: 16px;">
+        <h3>Gestes du manuel qu'on oublie ✅</h3>
+        <ul class="bullet-list text-sm">
+          <li>Au démontage, <strong>repérer le sens des rondelles de calage</strong> du vilebrequin (PDF 12).</li>
+          <li>Chauffer <strong>modérément</strong> le demi-carter autour du roulement, jusqu'à ce qu'il fume légèrement, puis emboîter le vilebrequin très rapidement (PDF 16).</li>
+          <li>Serrer le moteur dans l'étau <strong>très modérément</strong>, par les bossages inférieurs (PDF 16).</li>
+          <li>Après serrage des carters, <strong>faire tourner le vilebrequin</strong> : s'il est dur, taper seulement avec un jet en aluminium sur le côté embrayage ou variateur (PDF 16).</li>
+          <li>Piston : les ergots des segments <strong>face à l'échappement</strong> (PDF 16). Après remontage du cylindre, vérifier l'équerrage de la bielle (PDF 17).</li>
+          <li>Affleurer le joint papier de carter au grattoir une fois les carters assemblés (PDF 16).</li>
+          <li><strong>Avant d'accuser le moteur d'un manque de rendement</strong>, le manuel donne 10 points à vérifier (PDF 56) : décompresseur, ouverture totale du volet de gaz, chaînes pas trop tendues, variateur, alignement de la courroie, freins, trou du bouchon d'essence, bougie d'origine, calaminage du pot et du cintre, reblocage exagéré de la culasse.</li>
+          <li><span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span> Conseil de bon sens, non issu du manuel : <strong>mesurer l'ancien joint</strong> (embase, carter) avant de le jeter, pour retrouver la même épaisseur.</li>
+        </ul>
+      </div>
+
+      <div class="section-intro" style="margin-top: 24px;">
+        <span class="sub-heading">Registre des risques</span>
+        <h2>Ce qui peut faire rater une restauration</h2>
+        <p>24 pièges, chacun avec la conséquence et la source. Tapez un mot pour filtrer (ex. « joint », « culasse », « variateur », « ✅ »).</p>
+      </div>
+
+      <div class="card mb-3">
+        <label for="risques-search" class="form-label">🔍 Filtrer le registre</label>
+        <input type="search" id="risques-search" class="form-input" placeholder="Ex : joint, pot, culasse, variateur..." autocomplete="off">
+      </div>
+
+      <div id="risques-list" class="glossaire-list">
+        <div class="glossaire-item card risque-item">
+          <h3 class="glossaire-term">Pot d'échappement : remettre l'ancien joint cuivre</h3>
+          <p class="text-sm"><strong>Si on le rate :</strong> Fuite à l'échappement, pot qui se desserre, filetage du cylindre abîmé.</p>
+          <p class="text-sm text-muted"><strong>✅ Constructeur</strong> · Manuel Motobécane PDF 18 et 19 : joint d'échappement remplacé à chaque remontage, « joint neuf » à la repose. Les conséquences viennent de messages du forum du Motobécane Club de France (<span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span>).</p>
+        </div>
+        <div class="glossaire-item card risque-item">
+          <h3 class="glossaire-term">Pot d'échappement : serrer le collier avant l'écrou de 32 mm</h3>
+          <p class="text-sm"><strong>Si on le rate :</strong> L'écrou entre de travers dans le filetage en aluminium du cylindre.</p>
+          <p class="text-sm text-muted"><strong>✅ Constructeur</strong> · Manuel Motobécane PDF 19 : repose « à l'inverse de la dépose », donc collier en dernier. La conséquence est décrite par un forum (<span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span>).</p>
+        </div>
+        <div class="glossaire-item card risque-item">
+          <h3 class="glossaire-term">Pot d'échappement : forcer un écrou grippé à froid</h3>
+          <p class="text-sm"><strong>Si on le rate :</strong> Filetage M32 du cylindre arraché : réparation lourde (retaraudage) ou cylindre à changer.</p>
+          <p class="text-sm text-muted"><span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span> · Plusieurs messages du forum du Motobécane Club de France (fils 27084 et 23926) : chauffer le cylindre plutôt que l'écrou, puis dévisser à la clé de 32. Essence et réservoir loin de la flamme. Aucune consigne du constructeur.</p>
+        </div>
+        <div class="glossaire-item card risque-item">
+          <h3 class="glossaire-term">Pot d'échappement : couple de l'écrou</h3>
+          <p class="text-sm"><strong>Si on le rate :</strong> Trop serré : filetage en aluminium abîmé. Pas assez : fuite et desserrage.</p>
+          <p class="text-sm text-muted"><strong>❓ Non trouvé</strong> · ❓ Aucun couple publié (manuel, RTM, forums consultés). Serrer fermement sans forcer, contrôler à tiède.</p>
+        </div>
+        <div class="glossaire-item card risque-item">
+          <h3 class="glossaire-term">Culasse : remettre l'ancien joint</h3>
+          <p class="text-sm"><strong>Si on le rate :</strong> Fuite de compression.</p>
+          <p class="text-sm text-muted"><strong>✅ Constructeur</strong> · Manuel Motobécane PDF 17 (joint de culasse neuf) et PDF 18 (remplacement impératif à chaque remontage).</p>
+        </div>
+        <div class="glossaire-item card risque-item">
+          <h3 class="glossaire-term">Culasse : reblocage exagéré ou serrage hors de la diagonale</h3>
+          <p class="text-sm"><strong>Si on le rate :</strong> Cylindre déformé, perte de puissance. Un goujon peut céder (<span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span> forum).</p>
+          <p class="text-sm text-muted"><strong>✅ Constructeur</strong> · Manuel Motobécane PDF 17 (1,2 m.kg, progressivement en diagonale) et PDF 56 (« très important » : un reblocage exagéré déforme le cylindre).</p>
+        </div>
+        <div class="glossaire-item card risque-item">
+          <h3 class="glossaire-term">Culasse : câble de décompresseur trop tendu</h3>
+          <p class="text-sm"><strong>Si on le rate :</strong> Soupape détruite, perte de compression.</p>
+          <p class="text-sm text-muted"><strong>✅ Constructeur</strong> · Manuel Motobécane PDF 56, point 1 (cas fréquent d'après le manuel).</p>
+        </div>
+        <div class="glossaire-item card risque-item">
+          <h3 class="glossaire-term">Cylindre : joint d'embase d'une autre épaisseur</h3>
+          <p class="text-sm"><strong>Si on le rate :</strong> Les lumières montent ou descendent : la distribution et la compression changent.</p>
+          <p class="text-sm text-muted"><span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span> · Avis isolé d'un forum (fil 21530). Épaisseur d'origine ❓ non trouvée : mesurer l'ancien joint avant de le jeter. Manuel Motobécane PDF 17 : joint d'embase imprégné d'huile.</p>
+        </div>
+        <div class="glossaire-item card risque-item">
+          <h3 class="glossaire-term">Bas moteur : bague anti-fuite (SPI) montée lèvres vers l'intérieur</h3>
+          <p class="text-sm"><strong>Si on le rate :</strong> Prise d'air : ralenti impossible, moteur qui s'emballe.</p>
+          <p class="text-sm text-muted"><strong>✅ Constructeur</strong> · Manuel Motobécane PDF 16 : lèvres vers l'extérieur, avec le guide spécial 1353.  <span class="tip-wrap"><button type="button" class="info-tip" aria-describedby="tip-pieges-1" aria-label="Pourquoi lèvres vers l'extérieur ?" aria-expanded="false">i</button><span class="info-tip-bubble" role="tooltip" id="tip-pieges-1"><strong>Retenu : lèvres vers l'extérieur</strong> ✅ manuel Motobécane PDF 16. <strong>Autre avis :</strong> la règle générale des joints SPI place la lèvre à ressort du côté du fluide (<span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span> fabricant de joints, souvent reprise sur les forums). Pour ce moteur, suivez le manuel.</span></span></p>
+        </div>
+        <div class="glossaire-item card risque-item">
+          <h3 class="glossaire-term">Bas moteur : lèvre de la bague retournée en emboîtant le vilebrequin</h3>
+          <p class="text-sm"><strong>Si on le rate :</strong> Prise d'air, et il faut tout rouvrir.</p>
+          <p class="text-sm text-muted"><span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span> · Manuel Motobécane PDF 16 : chauffer modérément le demi-carter et emboîter le vilebrequin très rapidement. Rouvrir tout de suite si une lèvre est retournée : conseil de forum (<span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span>).</p>
+        </div>
+        <div class="glossaire-item card risque-item">
+          <h3 class="glossaire-term">Vilebrequin : cales de calage perdues ou inversées</h3>
+          <p class="text-sm"><strong>Si on le rate :</strong> Jeu latéral trop grand (0,8 à 0,9 mm relevé par un forumeur), bielle décentrée, usure des bagues.</p>
+          <p class="text-sm text-muted"><strong>✅ Constructeur</strong> · Manuel Motobécane PDF 12 (repérer le sens des rondelles au démontage) et PDF 15 (jeu latéral de 1/10 mm, rondelles entre les masses et les roulements). Le relevé de 0,8 à 0,9 mm vient d'un forum (<span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span>, fil 31816).</p>
+        </div>
+        <div class="glossaire-item card risque-item">
+          <h3 class="glossaire-term">Vilebrequin : roulement monté chanfrein du mauvais côté</h3>
+          <p class="text-sm"><strong>Si on le rate :</strong> Roulement mal logé contre la masse (conséquence non décrite par le manuel).</p>
+          <p class="text-sm text-muted"><strong>✅ Constructeur</strong> · Manuel Motobécane PDF 15 : le chanfrein très arrondi se place côté masse du vilebrequin.</p>
+        </div>
+        <div class="glossaire-item card risque-item">
+          <h3 class="glossaire-term">Carters : joint papier ou pâte, épaisseur du joint</h3>
+          <p class="text-sm"><strong>Si on le rate :</strong> Joint trop épais : jeu latéral. Trop fin : vilebrequin serré. Fuite : prise d'air.</p>
+          <p class="text-sm text-muted"><strong>✅ Constructeur</strong> · Manuel Motobécane PDF 15 : depuis le 1-1-76 une pâte remplace le joint papier, mais le manuel conseille de nettoyer les plans et de remettre un joint papier. L'effet de l'épaisseur vient d'un forum (<span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span>) ; épaisseur d'origine ❓ non trouvée.</p>
+        </div>
+        <div class="glossaire-item card risque-item">
+          <h3 class="glossaire-term">Moteur à variateur : patte du carter de courroie mal placée avant de bloquer les vis</h3>
+          <p class="text-sm"><strong>Si on le rate :</strong> Conséquence non décrite par le manuel : il impose cet ordre de montage.</p>
+          <p class="text-sm text-muted"><strong>✅ Constructeur</strong> · Manuel Motobécane PDF 16 : poser la patte avant de bloquer la vis supérieure, l'ergot en butée contre l'ailette inférieure du cylindre.</p>
+        </div>
+        <div class="glossaire-item card risque-item">
+          <h3 class="glossaire-term">Pipe d'admission : joint réutilisé, plan de joint non vérifié, serrage excessif</h3>
+          <p class="text-sm"><strong>Si on le rate :</strong> Prise d'air (mélange trop pauvre) ; embase de la pipe déformée.</p>
+          <p class="text-sm text-muted"><strong>✅ Constructeur</strong> · Manuel Motobécane PDF 23 : 1 m.kg ; si la pipe a été déposée, vérifier la planéité du plan de joint et remonter un joint neuf. Conséquences : forum (<span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span>). <span class="tip-wrap"><button type="button" class="info-tip" aria-describedby="tip-pieges-2" aria-label="Pourquoi 1 m.kg et pas 0,8 ?" aria-expanded="false">i</button><span class="info-tip-bubble" role="tooltip" id="tip-pieges-2"><strong>Retenu : 1 m.kg</strong> ✅ manuel Motobécane PDF 23. <strong>Autre valeur :</strong> 0,8 m.kg maximum d'après un message de forum (<span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span>, fil 5965). L'écart est faible : ne dépassez pas 1 m.kg.</span></span></p>
+        </div>
+        <div class="glossaire-item card risque-item">
+          <h3 class="glossaire-term">Carburateur : joints de cuve et de raccord oubliés ou réutilisés</h3>
+          <p class="text-sm"><strong>Si on le rate :</strong> Fuite d'essence ; niveau de cuve faux, démarrage difficile.</p>
+          <p class="text-sm text-muted"><span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span> · Revendeurs et forum du Motobécane Club de France (fil 26864), à propos du Gurtner d'origine (<span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span>). Les joints en fibre ne se recuisent pas : on les remplace.</p>
+        </div>
+        <div class="glossaire-item card risque-item">
+          <h3 class="glossaire-term">Bougie : serrer avec l'angle d'une bougie neuve une bougie déjà posée</h3>
+          <p class="text-sm"><strong>Si on le rate :</strong> Filetage en aluminium de la culasse arraché.</p>
+          <p class="text-sm text-muted"><span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span> · NGK, tableau repris par un distributeur (<span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span>) : angle plus faible quand le joint est déjà écrasé. Écartement des électrodes : voir l'info-bulle de l'onglet Électricité.</p>
+        </div>
+        <div class="glossaire-item card risque-item">
+          <h3 class="glossaire-term">Volant magnétique : écrou et blocage du moteur</h3>
+          <p class="text-sm"><strong>Si on le rate :</strong> Filetage ou piston abîmé en bloquant mal ; écrou qui se desserre.</p>
+          <p class="text-sm text-muted"><strong>✅ Constructeur</strong> · Manuel Motobécane PDF 22 : écrou à la Loctite, 5 m.kg, filetage à gauche. Éviter le bloque-piston : tutoriel amateur (<span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span>).</p>
+        </div>
+        <div class="glossaire-item card risque-item">
+          <h3 class="glossaire-term">Allumage : régler la came avant le rupteur</h3>
+          <p class="text-sm"><strong>Si on le rate :</strong> Avance fausse, calage impossible.</p>
+          <p class="text-sm text-muted"><strong>✅ Constructeur</strong> · Manuel Motobécane PDF 22 : on règle d'abord l'écartement du rupteur (0,3 à 0,4 mm), puis le calage de la came. Came calée à l'envers : cas relevé sur un forum (<span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span>, fil 41816).</p>
+        </div>
+        <div class="glossaire-item card risque-item">
+          <h3 class="glossaire-term">Variateur : filetage du vilebrequin resté gras</h3>
+          <p class="text-sm"><strong>Si on le rate :</strong> Conséquence non décrite par le manuel ; il impose le dégraissage avant la repose.</p>
+          <p class="text-sm text-muted"><strong>✅ Constructeur</strong> · Manuel Motobécane PDF 30 : nettoyer et dégraisser parfaitement le filetage du vilebrequin ; écrou à la Loctite, 3 m.kg.</p>
+        </div>
+        <div class="glossaire-item card risque-item">
+          <h3 class="glossaire-term">Variateur : rondelles de calage ou truarcs oubliés</h3>
+          <p class="text-sm"><strong>Si on le rate :</strong> Jeu latéral hors de 1/10 mm : le variateur travaille mal.</p>
+          <p class="text-sm text-muted"><strong>✅ Constructeur</strong> · Manuel Motobécane PDF 30 : rondelles de 8/10, rondelles de calage de 1/10 (réf. 14931), jeu de 1/10 mm.</p>
+        </div>
+        <div class="glossaire-item card risque-item">
+          <h3 class="glossaire-term">Variateur : trop de graisse dans le moyeu</h3>
+          <p class="text-sm"><strong>Si on le rate :</strong> La graisse passe vers l'embrayage, qui patine.</p>
+          <p class="text-sm text-muted"><strong>✅ Constructeur</strong> · Manuel Motobécane PDF 30 : graisser « sans excès » l'intérieur du moyeu. La patine de l'embrayage vient de forums (<span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span>, fils 44353 et 31070).</p>
+        </div>
+        <div class="glossaire-item card risque-item">
+          <h3 class="glossaire-term">Écrous Nylstop près d'une zone chaude</h3>
+          <p class="text-sm"><strong>Si on le rate :</strong> La bague en nylon ne freine plus : l'écrou se desserre.</p>
+          <p class="text-sm text-muted"><span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span> · Fabricants de fixations (<span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span>) : limite autour de 120 à 140 °C selon le fabricant. Pas de Nylstop près du cylindre ni du pot. <span class="tip-wrap"><button type="button" class="info-tip" aria-describedby="tip-pieges-3" aria-label="Peut-on réutiliser un Nylstop ?" aria-expanded="false">i</button><span class="info-tip-bubble" role="tooltip" id="tip-pieges-3"><strong>Retenu : écrou neuf</strong> sur freins, roues et suspension. <strong>Deux avis :</strong> la norme ISO 2320 garantit au moins 15 cycles de serrage (Simmonds, <span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span>) ; des blogs conseillent 1 à 2 réutilisations au plus (<span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span>). Ailleurs, réutilisez seulement si la bague freine encore nettement.</span></span></p>
+        </div>
+        <div class="glossaire-item card risque-item">
+          <h3 class="glossaire-term">Joint cuivre en général : réutiliser sans recuit, ou recuire un joint composite</h3>
+          <p class="text-sm"><strong>Si on le rate :</strong> Fuite ; sous une bougie, mauvaise évacuation de la chaleur.</p>
+          <p class="text-sm text-muted"><span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span> · Champion Aerospace et TCM (bougies d'avion) : joint neuf. En atelier on recuit parfois (<span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span>). Voir la carte « Joint cuivre » ci-dessus. <span class="tip-wrap"><button type="button" class="info-tip" aria-describedby="tip-pieges-4" aria-label="Neuf ou recuit ?" aria-expanded="false">i</button><span class="info-tip-bubble" role="tooltip" id="tip-pieges-4"><strong>Retenu : neuf.</strong> Pot et culasse : joint neuf imposé ✅ manuel PDF 18-19. Autres joints : les fabricants de bougies disent neuf (⚠️ Champion, TCM) ; la pratique d'atelier admet un recuit (<span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span> forums, Kitplanes). Aucune source ne donne de nombre maximal de recuits (❓).</span></span></p>
+        </div>
+      </div>
+      <p class="text-sm text-muted" id="risques-empty-msg" style="display: none;">Aucun piège ne correspond à votre recherche.</p>
+
+      <div class="card" style="margin-top: 24px;">
+        <h3>❓ Pas trouvé dans les sources</h3>
+        <ul class="bullet-list text-sm">
+          <li>Couple de l'écrou du pot d'échappement.</li>
+          <li>Nombre maximal de recuits d'un joint cuivre.</li>
+          <li>Épaisseur d'origine des joints d'embase et de carter.</li>
+          <li>Couple des boulons de carter : le manuel dit « monter et bloquer ». Des forums citent 1,2 à 1,5 m.kg <span class="tip-wrap"><button type="button" class="info-tip" aria-describedby="tip-pieges-6" aria-label="Faut-il utiliser ces valeurs ?" aria-expanded="false">i</button><span class="info-tip-bubble" role="tooltip" id="tip-pieges-6"><strong>Retenu : aucune valeur chiffrée</strong> (le manuel Motobécane PDF 16 dit seulement de bloquer les boulons, clé de 10 mm). <strong>Avis de forum :</strong> 1,2 à 1,5 m.kg (<span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span>, non vérifié). Ne pas l'utiliser comme une valeur constructeur.</span></span></li>
+          <li>Joint de couvercle de variateur et d'embrayage.</li>
+          <li>Conséquences chiffrées d'une fuite à l'échappement (le raisonnement général dit : carburation faussée, bruit, perte de puissance, projections d'huile).</li>
+          <li>Durites et câbles : règle générale de remplacer ce qui est durci ou effiloché, aucune source du projet ne le détaille.</li>
+        </ul>
+      </div>
+
+      <div class="card" style="margin-top: 16px;">
+        <h3>Sources de cette page</h3>
+        <p class="text-sm"><strong>Constructeur ✅ :</strong> Motobécane, « Manuel général des réparations cyclomoteurs » (fichier du projet), pages PDF 12, 15, 16, 17, 18, 19, 22, 23, 30, 56 relues sur image le 12/12/2026 ; RTM spéciale cyclomoteurs, PDF 16.</p>
+        <p class="text-sm"><strong>Fabricants et presse technique (<span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span>) :</strong></p>
+        <ul class="bullet-list text-sm">
+          <li><a href="https://motoiq.com/wrench-tips-6-re-using-copper-washers/" target="_blank" rel="noopener noreferrer">MotoIQ : réutiliser des rondelles cuivre</a></li>
+          <li><a href="https://www.championaerospace.com/wp-content/uploads/2015/06/AV6-R-Aug20141.pdf" target="_blank" rel="noopener noreferrer">Champion Aerospace : manuel AV6-R (joints de bougie)</a></li>
+          <li><a href="https://www.kitplanes.com/maintenance-matters-24/" target="_blank" rel="noopener noreferrer">Kitplanes : joints de bougie et recuit</a></li>
+          <li><a href="https://www.csobeech.com/files/TCM-SparkPlugRotation-SIL03-2B.pdf" target="_blank" rel="noopener noreferrer">TCM : note de service sur les joints de bougie</a></li>
+          <li><a href="https://www.123ignition.de/ignition/CustomUpload/374O357O340O338O356O369O350O321O365O335O/anziehdrehmomente_fr.pdf" target="_blank" rel="noopener noreferrer">NGK (via 123ignition) : angles de serrage des bougies</a></li>
+          <li><a href="https://www.hfsindustrial.com/fr/ecrou-frein-nylon-nylstop-type-p.html" target="_blank" rel="noopener noreferrer">Simmonds : écrous Nylstop (ISO 2320)</a></li>
+        </ul>
+        <p class="text-sm"><strong>Revendeurs (<span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span>) :</strong></p>
+        <ul class="bullet-list text-sm">
+          <li><a href="https://www.ets-mauger.com/boutique-en-ligne/1-mob/3-motobecane-motoconfort-mbk/22-moteur/23-moteur-av7/27-echappement/fiche-2368-joint-pot-rond-cuivre" target="_blank" rel="noopener noreferrer">Ets Mauger : joint de pot rond cuivre (AV7)</a></li>
+          <li><a href="https://motorstandard.fr/?product=joint-cuve-gurtner" target="_blank" rel="noopener noreferrer">Motorstandard : joint de cuve Gurtner</a></li>
+        </ul>
+        <p class="text-sm"><strong>Forum du Motobécane Club de France ⚠️ (avis, extraits de recherche) :</strong> fils 15783 et 29018 (joint et desserrage du pot), 27084 et 23926 (filetage arraché, dépose), 47022 (culasse), 21530 (joints d'embase), 31497 (bagues anti-fuite), 31816 (cales de vilebrequin), 41816 (came), 26864 (joint de cuve), 44353 et 31070 (graisse du variateur), 5965 (pipe). Ils se trouvent sur <a href="https://forum.motobecane-club-de-france.fr/" target="_blank" rel="noopener noreferrer">forum.motobecane-club-de-france.fr</a>.</p>
+      </div>
+          </div>
+</div>
 
     <!-- ========================================== -->
     <!-- TAB 10 : ARCHIVES DE PANTIN & MINES        -->
     <!-- ========================================== -->
-    <div id="tab-archives" class="tab-pane">
-      <div class="section-intro section-intro-with-art">
-        <img class="archives-art" alt="" aria-hidden="true" width="120">
-        <span class="sub-heading">Patrimoine & Homologation</span>
-        <h2>Les Archives de Pantin & la Fiche des Mines</h2>
-        <p>
-          Document de synthèse non officiel, reconstitué dans le style d'une notice descriptive d'homologation pour présenter les caractéristiques d'époque de votre Motobécane 50 VLC. <strong>Ce n'est pas une copie de votre fiche d'immatriculation ni un document opposable</strong> : le numéro de PV, le cachet et les mentions administratives ci-dessous sont illustratifs et ne doivent pas être utilisés comme preuve d'homologation. Pour toute démarche administrative, référez-vous à votre carte grise ou au Service des Mines.
-        </p>
-      </div>
-
-      <!-- FEUILLE DES MINES HISTORIQUE (reconstitution, non officielle) -->
-      <div class="mines-sheet-container">
-        <div class="mines-header">
-          <div>
-            <h3>Reconstitution — style notice descriptive d'époque</h3>
-            <p class="mines-note">Document non officiel, à but illustratif uniquement</p>
-            <strong class="mines-doc-title">Notice Descriptive du Cyclomoteur Type « 50 VLC » (G 50 VLC / H 50 VLC)</strong>
-          </div>
-          <div class="mines-stamp-box">
-            EXEMPLE ILLUSTRATIF<br>Référence fictive — non opposable
-          </div>
-        </div>
-
-        <p style="font-size: 0.9rem; line-height: 1.6;">
-          <strong>Constructeur :</strong> Ateliers de la Motobécane, Société Anonyme au capital de 30 000 000 F.<br>
-          <strong>Siège Social :</strong> 16, rue Lesault — 93500 PANTIN (Seine-Saint-Denis), France.<br>
-          <strong>Désignation commerciale :</strong> Cyclomoteur 50 V Grand Tourisme « Luxe Clignotants » à variateur Mobymatic.
-        </p>
-
-        <div class="mines-specs-grid">
-          <div class="mines-spec-box">
-            <span>Type Moteur</span>
-            <strong>AV7 Monocylindre 2T</strong>
-          </div>
-          <div class="mines-spec-box">
-            <span>Alésage x Course</span>
-            <strong>39,0 mm x 41,8 mm</strong>
-          </div>
-          <div class="mines-spec-box">
-            <span>Cylindrée Exacte</span>
-            <strong>49,933 cm³</strong>
-          </div>
-          <div class="mines-spec-box">
-            <span>Puissance Fiscale</span>
-            <strong>1 CV (Législation cyclo) ❓</strong>
-          </div>
-          <div class="mines-spec-box">
-            <span>Transmission Primaire</span>
-            <strong>Variateur Mobymatic automatique</strong>
-          </div>
-          <div class="mines-spec-box">
-            <span>Démultiplication d'Usine</span>
-            <strong>Pignon 12 / Couronne 54 (RTM) — 11 / 54 sur votre moto</strong>
-          </div>
-          <div class="mines-spec-box">
-            <span>Pneumatiques Homologués</span>
-            <strong>2 1/4 x 17 (2.25 - 17)</strong>
-          </div>
-          <div class="mines-spec-box">
-            <span>Poids Total à Vide</span>
-            <strong>48,5 kg ❓</strong>
-          </div>
-          <div class="mines-spec-box">
-            <span>Vitesse Maximale</span>
-            <strong>45,0 km/h (Par construction)</strong>
-          </div>
-        </div>
-
-        <p class="text-sm" style="margin-top: 12px;">
-          <strong>Provenance des valeurs :</strong> moteur AV7 2 temps, alésage × course, cylindrée, pneus et transmission 12 × 54 ✅ RTM ; vitesse 45 km/h ✅ limite légale L1e. <strong>⚠️ Données non issues du constructeur</strong> (❓) : le poids à vide de 48,5 kg (la RTM ne donne que 43 kg, pour la N 50) et la puissance fiscale. La vraie Fiche des Mines de la 50 V n'est pas dans les sources du projet : ses chiffres (44 km/h à 4 700 tr/min, tube d'échappement de 10 mm…) restent non vérifiés tant qu'elle n'y est pas.
-        </p>
-
-        <div class="pro-tip" style="margin-top: 16px;">
-          <strong>📋 Démarches ANTS (Immatriculation Mobylette Ancienne) :</strong>
-          <p>
-            Pour obtenir la carte grise de votre 50 VLC sans payer un certificat payant, téléchargez la feuille des mines originale (barrée rouge) sur <em>TobecOnline</em> ou le <em>Motobécane Club de France</em>. Fournissez votre attestation d'assurance mentionnant le numéro de cadre (frappé sur le tube de selle droit derrière la boîte à outils) et la fiche descriptive 50V : votre dossier sera validé directement.
-          </p>
-        </div>
-      </div>
-
-      <!-- CATALOGUE OFFICIEL PIÈCES DÉTACHÉES -->
-      <div class="card">
-        <h3>Catalogue Officiel des Références Motobécane (Série 50)</h3>
-        <p class="text-muted">Tableau de correspondance des références d'usine pour les pièces de votre projet :</p>
-        
-        <div class="table-responsive">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Composant</th>
-                <th>Réf. Origine Motobécane</th>
-                <th>Réf. Pièce Achetée</th>
-                <th>Fonction & Emplacement</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Cage de variateur</td>
-                <td>16675 (4 Billes)</td>
-                <td><strong>18362A (3 Galets)</strong></td>
-                <td>Joue mobile Mobymatic</td>
-              </tr>
-              <tr>
-                <td>Galets programmables</td>
-                <td>Billes acier 10mm (16676)</td>
-                <td><strong>F.D.V. M60 (12x15)</strong></td>
-                <td>Masses centrifuges calibrées à 5,5g</td>
-              </tr>
-              <tr>
-                <td>Masselottes d'embrayage</td>
-                <td>16680 (Mâchoires 45g)</td>
-                <td><strong>22924 (Transval 36g)</strong></td>
-                <td>Tambour extérieur Dimoby</td>
-              </tr>
-              <tr>
-                <td>Cage à aiguilles</td>
-                <td>14712 (15x19x22)</td>
-                <td><strong>14712RSM (Renforcée)</strong></td>
-                <td>Guidage canon de vilebrequin</td>
-              </tr>
-              <tr>
-                <td>Ressorts moteur</td>
-                <td>15933 (La paire)</td>
-                <td><strong>15933 Zingués</strong></td>
-                <td>Contre-pression de bascule moteur</td>
-              </tr>
-              <tr>
-                <td>Courroie crantée</td>
-                <td>Ventico D24 (820x14)</td>
-                <td><strong>Hutchinson 822x14x8</strong></td>
-                <td>Liaison variateur ➔ poulie 210mm</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
+    
     
     <!-- ========================================== -->
     <!-- TAB 11 : RÉFÉRENCES, PRIX & MARCHANDS      -->
@@ -4625,7 +4715,7 @@
           <p class="ref-card-desc">Remplace la bilame d'époque devenue lente ou collée. Vise une cadence de clignotement régulière dès le ralenti (cadence exacte ❓ non trouvée dans le corpus : voir la notice du fabricant de la centrale).</p>
 
           <div class="ref-advice-box">
-            💡 Ampoules d'origine des clignotants : 12 V 21 W (plan 10133 ✅). Compatibilité LED : ⚠️ non issue du constructeur, à vérifier dans la notice de la centrale achetée.
+            💡 Ampoules d'origine des clignotants : 12 V 21 W (plan 10133 ✅). Compatibilité LED : <span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span> non issue du constructeur, à vérifier dans la notice de la centrale achetée.
           </div>
 
           <div class="ref-merchants-box">
@@ -5141,229 +5231,7 @@
     <!-- ========================================== -->
     <!-- TAB : PIÈGES & ASTUCES (12/12/2026)          -->
     <!-- ========================================== -->
-    <div id="tab-tips" class="tab-pane">
-      <div class="section-intro">
-        <span class="sub-heading">Avant de remonter</span>
-        <h2>Pièges &amp; Astuces d'atelier</h2>
-        <p>
-          Les petites choses auxquelles on ne pense pas et qui font rater une restauration : un joint réutilisé, une cale perdue, un serrage trop fort, un réglage devenu impossible. Chaque ligne dit d'où elle vient : <strong>✅ Constructeur</strong> (manuel Motobécane, relu), <strong>⚠️ Avis</strong> (forum, revendeur, fabricant d'autres pièces) ou <strong>❓ Non trouvé</strong>. Recherche du 12/12/2026, détail dans l'onglet <a href="#tab-sources">Sources &amp; Inconnues</a>.
-        </p>
-      </div>
-
-      <div class="step-box-alert" style="margin-bottom: 16px;">
-        <strong>⚠️ Sécurité :</strong> chauffer une pièce au chalumeau (recuit d'un joint, carter, écrou grippé) se fait réservoir vidé et robinet fermé, essence et chiffons gras loin de la flamme, lunettes, pièce tenue à la pince. Anciennes garnitures de frein : pas de ponçage à sec, masque FFP3.
-      </div>
-
-      <div class="card" style="margin-bottom: 16px;">
-        <h3>Joint cuivre : neuf ou « retouché » ?</h3>
-        <p class="text-sm"><strong>Réponse courte : neuf.</strong> Pour le pot et la culasse, le manuel Motobécane l'impose ✅ : « il est impératif de remplacer les joints de culasse et d'échappement » à chaque remontage (PDF 18), et « remonter un joint neuf » à la repose du pot (PDF 19). Un joint coûte quelques euros ; une fuite oblige à tout redémonter. <span class="tip-wrap"><button type="button" class="info-tip" aria-describedby="tip-pieges-5" aria-label="Pourquoi neuf et pas recuit ?" aria-expanded="false">i</button><span class="info-tip-bubble" role="tooltip" id="tip-pieges-5"><strong>Retenu : neuf.</strong> ✅ Pot et culasse : le manuel Motobécane l'impose (PDF 18 et 19). <strong>Autre pratique :</strong> recuire un joint plat en cuivre massif et en bon état, en dépannage (⚠️ forums, MotoIQ, Kitplanes). Les fabricants de bougies (Champion, TCM) disent de ne pas réutiliser les joints (⚠️). En cas de doute, joint neuf.</span></span></p>
-        <p class="text-sm"><strong>Pourquoi :</strong> le cuivre neuf est mou et s'écrase dans les rayures des deux surfaces. En s'écrasant, il durcit (écrouissage). Au remontage il ne s'adapte plus aux mêmes marques : il faut serrer davantage pour une étanchéité moindre (⚠️ article technique MotoIQ, cohérent avec la métallurgie).</p>
-        <p class="text-sm"><strong>Et le recuit ?</strong> Certains mécaniciens recuisent un joint pour le réutiliser en dépannage (⚠️ pratique d'atelier, pas une consigne du constructeur) :</p>
-        <ol class="bullet-list text-sm">
-          <li>Dégraisser le joint.</li>
-          <li>Le chauffer au rouge sombre (lampe à souder), tenu à la pince.</li>
-          <li>Le laisser refroidir. Le plonger dans l'eau ne change rien : le cuivre pur ne prend pas la trempe.</li>
-          <li>Poncer légèrement les deux faces à plat.</li>
-        </ol>
-        <p class="text-sm"><strong>Ne jamais recuire :</strong> un joint déformé, ovale, fissuré ou profondément marqué ; un joint composite (cuivre-amiante) ou en fibre, qui sont à usage unique. <strong>Pour le pot et la culasse, pas de recuit :</strong> le manuel demande un joint neuf. <strong>❓ Nombre maximal de recuits :</strong> aucune source.</p>
-        <p class="text-sm text-muted">La rondelle de bougie est sertie sur la bougie : on la change avec elle, ou on applique l'angle de serrage prévu pour un joint déjà écrasé (⚠️ NGK).</p>
-      </div>
-
-      <div class="card" style="margin-bottom: 16px;">
-        <h3>Pot d'échappement : le filetage M32 est le point faible</h3>
-        <ul class="bullet-list text-sm">
-          <li><strong>Joint neuf à chaque repose</strong> ✅ (manuel PDF 18 et 19). Retirer l'ancien joint resté au fond du cylindre (⚠️ forum).</li>
-          <li><strong>Brosser le filet</strong> du cylindre avant la repose : calamine et saletés font desserrer le pot (⚠️ forum).</li>
-          <li><strong>Ordre de repose :</strong> écrou de 32 mm engagé à la main, serré à la clé plate de 32 (réf. 1766 ✅ manuel PDF 12), puis colliers et fixations. Le manuel dit « à l'inverse de la dépose » ✅ ; un forum donne le même ordre (⚠️).</li>
-          <li><strong>Joint :</strong> rondelle ronde en cuivre, diamètre intérieur 23 mm d'après la fiche d'un revendeur (⚠️, la même pièce sert à d'autres moteurs : vérifiez sur le vôtre).</li>
-          <li><strong>Le pot se desserre quand même ?</strong> Astuces de forum (⚠️) : brosser les filets, passer un écrou neuf pour nettoyer le filet, ajouter un second joint si le filetage est profond. Ce n'est pas une préconisation du constructeur.</li>
-          <li><strong>Graisse cuivre haute température</strong> en film fin sur le filet, contre le grippage : pratique courante (⚠️), pas prescrite par le constructeur.</li>
-          <li><strong>❓ Couple de l'écrou :</strong> introuvable. Serrer fermement sans forcer, contrôler à tiède.</li>
-        </ul>
-      </div>
-
-      <div class="card" style="margin-bottom: 16px;">
-        <h3>Gestes du manuel qu'on oublie ✅</h3>
-        <ul class="bullet-list text-sm">
-          <li>Au démontage, <strong>repérer le sens des rondelles de calage</strong> du vilebrequin (PDF 12).</li>
-          <li>Chauffer <strong>modérément</strong> le demi-carter autour du roulement, jusqu'à ce qu'il fume légèrement, puis emboîter le vilebrequin très rapidement (PDF 16).</li>
-          <li>Serrer le moteur dans l'étau <strong>très modérément</strong>, par les bossages inférieurs (PDF 16).</li>
-          <li>Après serrage des carters, <strong>faire tourner le vilebrequin</strong> : s'il est dur, taper seulement avec un jet en aluminium sur le côté embrayage ou variateur (PDF 16).</li>
-          <li>Piston : les ergots des segments <strong>face à l'échappement</strong> (PDF 16). Après remontage du cylindre, vérifier l'équerrage de la bielle (PDF 17).</li>
-          <li>Affleurer le joint papier de carter au grattoir une fois les carters assemblés (PDF 16).</li>
-          <li><strong>Avant d'accuser le moteur d'un manque de rendement</strong>, le manuel donne 10 points à vérifier (PDF 56) : décompresseur, ouverture totale du volet de gaz, chaînes pas trop tendues, variateur, alignement de la courroie, freins, trou du bouchon d'essence, bougie d'origine, calaminage du pot et du cintre, reblocage exagéré de la culasse.</li>
-          <li>⚠️ Conseil de bon sens, non issu du manuel : <strong>mesurer l'ancien joint</strong> (embase, carter) avant de le jeter, pour retrouver la même épaisseur.</li>
-        </ul>
-      </div>
-
-      <div class="section-intro" style="margin-top: 24px;">
-        <span class="sub-heading">Registre des risques</span>
-        <h2>Ce qui peut faire rater une restauration</h2>
-        <p>24 pièges, chacun avec la conséquence et la source. Tapez un mot pour filtrer (ex. « joint », « culasse », « variateur », « ✅ »).</p>
-      </div>
-
-      <div class="card mb-3">
-        <label for="risques-search" class="form-label">🔍 Filtrer le registre</label>
-        <input type="search" id="risques-search" class="form-input" placeholder="Ex : joint, pot, culasse, variateur..." autocomplete="off">
-      </div>
-
-      <div id="risques-list" class="glossaire-list">
-        <div class="glossaire-item card risque-item">
-          <h3 class="glossaire-term">Pot d'échappement : remettre l'ancien joint cuivre</h3>
-          <p class="text-sm"><strong>Si on le rate :</strong> Fuite à l'échappement, pot qui se desserre, filetage du cylindre abîmé.</p>
-          <p class="text-sm text-muted"><strong>✅ Constructeur</strong> · Manuel Motobécane PDF 18 et 19 : joint d'échappement remplacé à chaque remontage, « joint neuf » à la repose. Les conséquences viennent de messages du forum du Motobécane Club de France (⚠️).</p>
-        </div>
-        <div class="glossaire-item card risque-item">
-          <h3 class="glossaire-term">Pot d'échappement : serrer le collier avant l'écrou de 32 mm</h3>
-          <p class="text-sm"><strong>Si on le rate :</strong> L'écrou entre de travers dans le filetage en aluminium du cylindre.</p>
-          <p class="text-sm text-muted"><strong>✅ Constructeur</strong> · Manuel Motobécane PDF 19 : repose « à l'inverse de la dépose », donc collier en dernier. La conséquence est décrite par un forum (⚠️).</p>
-        </div>
-        <div class="glossaire-item card risque-item">
-          <h3 class="glossaire-term">Pot d'échappement : forcer un écrou grippé à froid</h3>
-          <p class="text-sm"><strong>Si on le rate :</strong> Filetage M32 du cylindre arraché : réparation lourde (retaraudage) ou cylindre à changer.</p>
-          <p class="text-sm text-muted"><strong>⚠️ Avis</strong> · Plusieurs messages du forum du Motobécane Club de France (fils 27084 et 23926) : chauffer le cylindre plutôt que l'écrou, puis dévisser à la clé de 32. Essence et réservoir loin de la flamme. Aucune consigne du constructeur.</p>
-        </div>
-        <div class="glossaire-item card risque-item">
-          <h3 class="glossaire-term">Pot d'échappement : couple de l'écrou</h3>
-          <p class="text-sm"><strong>Si on le rate :</strong> Trop serré : filetage en aluminium abîmé. Pas assez : fuite et desserrage.</p>
-          <p class="text-sm text-muted"><strong>❓ Non trouvé</strong> · ❓ Aucun couple publié (manuel, RTM, forums consultés). Serrer fermement sans forcer, contrôler à tiède.</p>
-        </div>
-        <div class="glossaire-item card risque-item">
-          <h3 class="glossaire-term">Culasse : remettre l'ancien joint</h3>
-          <p class="text-sm"><strong>Si on le rate :</strong> Fuite de compression.</p>
-          <p class="text-sm text-muted"><strong>✅ Constructeur</strong> · Manuel Motobécane PDF 17 (joint de culasse neuf) et PDF 18 (remplacement impératif à chaque remontage).</p>
-        </div>
-        <div class="glossaire-item card risque-item">
-          <h3 class="glossaire-term">Culasse : reblocage exagéré ou serrage hors de la diagonale</h3>
-          <p class="text-sm"><strong>Si on le rate :</strong> Cylindre déformé, perte de puissance. Un goujon peut céder (⚠️ forum).</p>
-          <p class="text-sm text-muted"><strong>✅ Constructeur</strong> · Manuel Motobécane PDF 17 (1,2 m.kg, progressivement en diagonale) et PDF 56 (« très important » : un reblocage exagéré déforme le cylindre).</p>
-        </div>
-        <div class="glossaire-item card risque-item">
-          <h3 class="glossaire-term">Culasse : câble de décompresseur trop tendu</h3>
-          <p class="text-sm"><strong>Si on le rate :</strong> Soupape détruite, perte de compression.</p>
-          <p class="text-sm text-muted"><strong>✅ Constructeur</strong> · Manuel Motobécane PDF 56, point 1 (cas fréquent d'après le manuel).</p>
-        </div>
-        <div class="glossaire-item card risque-item">
-          <h3 class="glossaire-term">Cylindre : joint d'embase d'une autre épaisseur</h3>
-          <p class="text-sm"><strong>Si on le rate :</strong> Les lumières montent ou descendent : la distribution et la compression changent.</p>
-          <p class="text-sm text-muted"><strong>⚠️ Avis</strong> · Avis isolé d'un forum (fil 21530). Épaisseur d'origine ❓ non trouvée : mesurer l'ancien joint avant de le jeter. Manuel Motobécane PDF 17 : joint d'embase imprégné d'huile.</p>
-        </div>
-        <div class="glossaire-item card risque-item">
-          <h3 class="glossaire-term">Bas moteur : bague anti-fuite (SPI) montée lèvres vers l'intérieur</h3>
-          <p class="text-sm"><strong>Si on le rate :</strong> Prise d'air : ralenti impossible, moteur qui s'emballe.</p>
-          <p class="text-sm text-muted"><strong>✅ Constructeur</strong> · Manuel Motobécane PDF 16 : lèvres vers l'extérieur, avec le guide spécial 1353.  <span class="tip-wrap"><button type="button" class="info-tip" aria-describedby="tip-pieges-1" aria-label="Pourquoi lèvres vers l'extérieur ?" aria-expanded="false">i</button><span class="info-tip-bubble" role="tooltip" id="tip-pieges-1"><strong>Retenu : lèvres vers l'extérieur</strong> ✅ manuel Motobécane PDF 16. <strong>Autre avis :</strong> la règle générale des joints SPI place la lèvre à ressort du côté du fluide (⚠️ fabricant de joints, souvent reprise sur les forums). Pour ce moteur, suivez le manuel.</span></span></p>
-        </div>
-        <div class="glossaire-item card risque-item">
-          <h3 class="glossaire-term">Bas moteur : lèvre de la bague retournée en emboîtant le vilebrequin</h3>
-          <p class="text-sm"><strong>Si on le rate :</strong> Prise d'air, et il faut tout rouvrir.</p>
-          <p class="text-sm text-muted"><strong>⚠️ Avis</strong> · Manuel Motobécane PDF 16 : chauffer modérément le demi-carter et emboîter le vilebrequin très rapidement. Rouvrir tout de suite si une lèvre est retournée : conseil de forum (⚠️).</p>
-        </div>
-        <div class="glossaire-item card risque-item">
-          <h3 class="glossaire-term">Vilebrequin : cales de calage perdues ou inversées</h3>
-          <p class="text-sm"><strong>Si on le rate :</strong> Jeu latéral trop grand (0,8 à 0,9 mm relevé par un forumeur), bielle décentrée, usure des bagues.</p>
-          <p class="text-sm text-muted"><strong>✅ Constructeur</strong> · Manuel Motobécane PDF 12 (repérer le sens des rondelles au démontage) et PDF 15 (jeu latéral de 1/10 mm, rondelles entre les masses et les roulements). Le relevé de 0,8 à 0,9 mm vient d'un forum (⚠️, fil 31816).</p>
-        </div>
-        <div class="glossaire-item card risque-item">
-          <h3 class="glossaire-term">Vilebrequin : roulement monté chanfrein du mauvais côté</h3>
-          <p class="text-sm"><strong>Si on le rate :</strong> Roulement mal logé contre la masse (conséquence non décrite par le manuel).</p>
-          <p class="text-sm text-muted"><strong>✅ Constructeur</strong> · Manuel Motobécane PDF 15 : le chanfrein très arrondi se place côté masse du vilebrequin.</p>
-        </div>
-        <div class="glossaire-item card risque-item">
-          <h3 class="glossaire-term">Carters : joint papier ou pâte, épaisseur du joint</h3>
-          <p class="text-sm"><strong>Si on le rate :</strong> Joint trop épais : jeu latéral. Trop fin : vilebrequin serré. Fuite : prise d'air.</p>
-          <p class="text-sm text-muted"><strong>✅ Constructeur</strong> · Manuel Motobécane PDF 15 : depuis le 1-1-76 une pâte remplace le joint papier, mais le manuel conseille de nettoyer les plans et de remettre un joint papier. L'effet de l'épaisseur vient d'un forum (⚠️) ; épaisseur d'origine ❓ non trouvée.</p>
-        </div>
-        <div class="glossaire-item card risque-item">
-          <h3 class="glossaire-term">Moteur à variateur : patte du carter de courroie mal placée avant de bloquer les vis</h3>
-          <p class="text-sm"><strong>Si on le rate :</strong> Conséquence non décrite par le manuel : il impose cet ordre de montage.</p>
-          <p class="text-sm text-muted"><strong>✅ Constructeur</strong> · Manuel Motobécane PDF 16 : poser la patte avant de bloquer la vis supérieure, l'ergot en butée contre l'ailette inférieure du cylindre.</p>
-        </div>
-        <div class="glossaire-item card risque-item">
-          <h3 class="glossaire-term">Pipe d'admission : joint réutilisé, plan de joint non vérifié, serrage excessif</h3>
-          <p class="text-sm"><strong>Si on le rate :</strong> Prise d'air (mélange trop pauvre) ; embase de la pipe déformée.</p>
-          <p class="text-sm text-muted"><strong>✅ Constructeur</strong> · Manuel Motobécane PDF 23 : 1 m.kg ; si la pipe a été déposée, vérifier la planéité du plan de joint et remonter un joint neuf. Conséquences : forum (⚠️). <span class="tip-wrap"><button type="button" class="info-tip" aria-describedby="tip-pieges-2" aria-label="Pourquoi 1 m.kg et pas 0,8 ?" aria-expanded="false">i</button><span class="info-tip-bubble" role="tooltip" id="tip-pieges-2"><strong>Retenu : 1 m.kg</strong> ✅ manuel Motobécane PDF 23. <strong>Autre valeur :</strong> 0,8 m.kg maximum d'après un message de forum (⚠️, fil 5965). L'écart est faible : ne dépassez pas 1 m.kg.</span></span></p>
-        </div>
-        <div class="glossaire-item card risque-item">
-          <h3 class="glossaire-term">Carburateur : joints de cuve et de raccord oubliés ou réutilisés</h3>
-          <p class="text-sm"><strong>Si on le rate :</strong> Fuite d'essence ; niveau de cuve faux, démarrage difficile.</p>
-          <p class="text-sm text-muted"><strong>⚠️ Avis</strong> · Revendeurs et forum du Motobécane Club de France (fil 26864), à propos du Gurtner d'origine (⚠️). Les joints en fibre ne se recuisent pas : on les remplace.</p>
-        </div>
-        <div class="glossaire-item card risque-item">
-          <h3 class="glossaire-term">Bougie : serrer avec l'angle d'une bougie neuve une bougie déjà posée</h3>
-          <p class="text-sm"><strong>Si on le rate :</strong> Filetage en aluminium de la culasse arraché.</p>
-          <p class="text-sm text-muted"><strong>⚠️ Avis</strong> · NGK, tableau repris par un distributeur (⚠️) : angle plus faible quand le joint est déjà écrasé. Écartement des électrodes : voir l'info-bulle de l'onglet Électricité.</p>
-        </div>
-        <div class="glossaire-item card risque-item">
-          <h3 class="glossaire-term">Volant magnétique : écrou et blocage du moteur</h3>
-          <p class="text-sm"><strong>Si on le rate :</strong> Filetage ou piston abîmé en bloquant mal ; écrou qui se desserre.</p>
-          <p class="text-sm text-muted"><strong>✅ Constructeur</strong> · Manuel Motobécane PDF 22 : écrou à la Loctite, 5 m.kg, filetage à gauche. Éviter le bloque-piston : tutoriel amateur (⚠️).</p>
-        </div>
-        <div class="glossaire-item card risque-item">
-          <h3 class="glossaire-term">Allumage : régler la came avant le rupteur</h3>
-          <p class="text-sm"><strong>Si on le rate :</strong> Avance fausse, calage impossible.</p>
-          <p class="text-sm text-muted"><strong>✅ Constructeur</strong> · Manuel Motobécane PDF 22 : on règle d'abord l'écartement du rupteur (0,3 à 0,4 mm), puis le calage de la came. Came calée à l'envers : cas relevé sur un forum (⚠️, fil 41816).</p>
-        </div>
-        <div class="glossaire-item card risque-item">
-          <h3 class="glossaire-term">Variateur : filetage du vilebrequin resté gras</h3>
-          <p class="text-sm"><strong>Si on le rate :</strong> Conséquence non décrite par le manuel ; il impose le dégraissage avant la repose.</p>
-          <p class="text-sm text-muted"><strong>✅ Constructeur</strong> · Manuel Motobécane PDF 30 : nettoyer et dégraisser parfaitement le filetage du vilebrequin ; écrou à la Loctite, 3 m.kg.</p>
-        </div>
-        <div class="glossaire-item card risque-item">
-          <h3 class="glossaire-term">Variateur : rondelles de calage ou truarcs oubliés</h3>
-          <p class="text-sm"><strong>Si on le rate :</strong> Jeu latéral hors de 1/10 mm : le variateur travaille mal.</p>
-          <p class="text-sm text-muted"><strong>✅ Constructeur</strong> · Manuel Motobécane PDF 30 : rondelles de 8/10, rondelles de calage de 1/10 (réf. 14931), jeu de 1/10 mm.</p>
-        </div>
-        <div class="glossaire-item card risque-item">
-          <h3 class="glossaire-term">Variateur : trop de graisse dans le moyeu</h3>
-          <p class="text-sm"><strong>Si on le rate :</strong> La graisse passe vers l'embrayage, qui patine.</p>
-          <p class="text-sm text-muted"><strong>✅ Constructeur</strong> · Manuel Motobécane PDF 30 : graisser « sans excès » l'intérieur du moyeu. La patine de l'embrayage vient de forums (⚠️, fils 44353 et 31070).</p>
-        </div>
-        <div class="glossaire-item card risque-item">
-          <h3 class="glossaire-term">Écrous Nylstop près d'une zone chaude</h3>
-          <p class="text-sm"><strong>Si on le rate :</strong> La bague en nylon ne freine plus : l'écrou se desserre.</p>
-          <p class="text-sm text-muted"><strong>⚠️ Avis</strong> · Fabricants de fixations (⚠️) : limite autour de 120 à 140 °C selon le fabricant. Pas de Nylstop près du cylindre ni du pot. <span class="tip-wrap"><button type="button" class="info-tip" aria-describedby="tip-pieges-3" aria-label="Peut-on réutiliser un Nylstop ?" aria-expanded="false">i</button><span class="info-tip-bubble" role="tooltip" id="tip-pieges-3"><strong>Retenu : écrou neuf</strong> sur freins, roues et suspension. <strong>Deux avis :</strong> la norme ISO 2320 garantit au moins 15 cycles de serrage (Simmonds, ⚠️) ; des blogs conseillent 1 à 2 réutilisations au plus (⚠️). Ailleurs, réutilisez seulement si la bague freine encore nettement.</span></span></p>
-        </div>
-        <div class="glossaire-item card risque-item">
-          <h3 class="glossaire-term">Joint cuivre en général : réutiliser sans recuit, ou recuire un joint composite</h3>
-          <p class="text-sm"><strong>Si on le rate :</strong> Fuite ; sous une bougie, mauvaise évacuation de la chaleur.</p>
-          <p class="text-sm text-muted"><strong>⚠️ Avis</strong> · Champion Aerospace et TCM (bougies d'avion) : joint neuf. En atelier on recuit parfois (⚠️). Voir la carte « Joint cuivre » ci-dessus. <span class="tip-wrap"><button type="button" class="info-tip" aria-describedby="tip-pieges-4" aria-label="Neuf ou recuit ?" aria-expanded="false">i</button><span class="info-tip-bubble" role="tooltip" id="tip-pieges-4"><strong>Retenu : neuf.</strong> Pot et culasse : joint neuf imposé ✅ manuel PDF 18-19. Autres joints : les fabricants de bougies disent neuf (⚠️ Champion, TCM) ; la pratique d'atelier admet un recuit (⚠️ forums, Kitplanes). Aucune source ne donne de nombre maximal de recuits (❓).</span></span></p>
-        </div>
-      </div>
-      <p class="text-sm text-muted" id="risques-empty-msg" style="display: none;">Aucun piège ne correspond à votre recherche.</p>
-
-      <div class="card" style="margin-top: 24px;">
-        <h3>❓ Pas trouvé dans les sources</h3>
-        <ul class="bullet-list text-sm">
-          <li>Couple de l'écrou du pot d'échappement.</li>
-          <li>Nombre maximal de recuits d'un joint cuivre.</li>
-          <li>Épaisseur d'origine des joints d'embase et de carter.</li>
-          <li>Couple des boulons de carter : le manuel dit « monter et bloquer ». Des forums citent 1,2 à 1,5 m.kg <span class="tip-wrap"><button type="button" class="info-tip" aria-describedby="tip-pieges-6" aria-label="Faut-il utiliser ces valeurs ?" aria-expanded="false">i</button><span class="info-tip-bubble" role="tooltip" id="tip-pieges-6"><strong>Retenu : aucune valeur chiffrée</strong> (le manuel Motobécane PDF 16 dit seulement de bloquer les boulons, clé de 10 mm). <strong>Avis de forum :</strong> 1,2 à 1,5 m.kg (⚠️, non vérifié). Ne pas l'utiliser comme une valeur constructeur.</span></span></li>
-          <li>Joint de couvercle de variateur et d'embrayage.</li>
-          <li>Conséquences chiffrées d'une fuite à l'échappement (le raisonnement général dit : carburation faussée, bruit, perte de puissance, projections d'huile).</li>
-          <li>Durites et câbles : règle générale de remplacer ce qui est durci ou effiloché, aucune source du projet ne le détaille.</li>
-        </ul>
-      </div>
-
-      <div class="card" style="margin-top: 16px;">
-        <h3>Sources de cette page</h3>
-        <p class="text-sm"><strong>Constructeur ✅ :</strong> Motobécane, « Manuel général des réparations cyclomoteurs » (fichier du projet), pages PDF 12, 15, 16, 17, 18, 19, 22, 23, 30, 56 relues sur image le 12/12/2026 ; RTM spéciale cyclomoteurs, PDF 16.</p>
-        <p class="text-sm"><strong>Fabricants et presse technique ⚠️ :</strong></p>
-        <ul class="bullet-list text-sm">
-          <li><a href="https://motoiq.com/wrench-tips-6-re-using-copper-washers/" target="_blank" rel="noopener noreferrer">MotoIQ : réutiliser des rondelles cuivre</a></li>
-          <li><a href="https://www.championaerospace.com/wp-content/uploads/2015/06/AV6-R-Aug20141.pdf" target="_blank" rel="noopener noreferrer">Champion Aerospace : manuel AV6-R (joints de bougie)</a></li>
-          <li><a href="https://www.kitplanes.com/maintenance-matters-24/" target="_blank" rel="noopener noreferrer">Kitplanes : joints de bougie et recuit</a></li>
-          <li><a href="https://www.csobeech.com/files/TCM-SparkPlugRotation-SIL03-2B.pdf" target="_blank" rel="noopener noreferrer">TCM : note de service sur les joints de bougie</a></li>
-          <li><a href="https://www.123ignition.de/ignition/CustomUpload/374O357O340O338O356O369O350O321O365O335O/anziehdrehmomente_fr.pdf" target="_blank" rel="noopener noreferrer">NGK (via 123ignition) : angles de serrage des bougies</a></li>
-          <li><a href="https://www.hfsindustrial.com/fr/ecrou-frein-nylon-nylstop-type-p.html" target="_blank" rel="noopener noreferrer">Simmonds : écrous Nylstop (ISO 2320)</a></li>
-        </ul>
-        <p class="text-sm"><strong>Revendeurs ⚠️ :</strong></p>
-        <ul class="bullet-list text-sm">
-          <li><a href="https://www.ets-mauger.com/boutique-en-ligne/1-mob/3-motobecane-motoconfort-mbk/22-moteur/23-moteur-av7/27-echappement/fiche-2368-joint-pot-rond-cuivre" target="_blank" rel="noopener noreferrer">Ets Mauger : joint de pot rond cuivre (AV7)</a></li>
-          <li><a href="https://motorstandard.fr/?product=joint-cuve-gurtner" target="_blank" rel="noopener noreferrer">Motorstandard : joint de cuve Gurtner</a></li>
-        </ul>
-        <p class="text-sm"><strong>Forum du Motobécane Club de France ⚠️ (avis, extraits de recherche) :</strong> fils 15783 et 29018 (joint et desserrage du pot), 27084 et 23926 (filetage arraché, dépose), 47022 (culasse), 21530 (joints d'embase), 31497 (bagues anti-fuite), 31816 (cales de vilebrequin), 41816 (came), 26864 (joint de cuve), 44353 et 31070 (graisse du variateur), 5965 (pipe). Ils se trouvent sur <a href="https://forum.motobecane-club-de-france.fr/" target="_blank" rel="noopener noreferrer">forum.motobecane-club-de-france.fr</a>.</p>
-      </div>
-    </div>
+    
 
     <!-- ========================================== -->
     <!-- TAB : SOURCES & CONFIANCE (audit UX 12/12/2026, R8) -->
@@ -5423,7 +5291,7 @@
           <li><strong>Écarté : le couple moteur chiffré de l'AV7</strong> (0,30 kgf·m à 3000 tr/min, puis une courbe détaillée par régime). Le document affirme s'appuyer sur « le certificat d'homologation des Mines et la RTM » — or la RTM du projet a été lue intégralement (36 pages, à deux reprises) et ne contient aucune courbe ni valeur de couple pour l'AV7. Cette attribution de source ne peut donc pas être vérifiée et semble inexacte. La décision du site reste inchangée : pas de courbe de couple chiffrée (voir plus bas).</li>
           <li><strong>Écarté : le rapport de variateur (R_var = 2,50 à 0,90)</strong> et le <strong>tableau de vitesses qui en découle</strong>. Cette plage correspond exactement à l'une des deux plages déjà écartées le 11/11 (documents IA contradictoires entre eux et avec le calcul du site basé sur « Le Vario MBK », qui donne 4,19 à 2,37 d'après les cotes de la RTM) — la coïncidence exacte suggère une source commune plutôt qu'une confirmation indépendante.</li>
           <li><strong>Revu le 11/12/2026 : la circonférence du pneu 2 1/4 × 17.</strong> L'ancienne valeur du site (1,76 m) correspondait à un diamètre de 22 pouces, trop grand pour ce pneu. Le simulateur utilise désormais <strong>1,72 m</strong>, simple calcul géométrique (17 + 2 × 2,25 = 21,5 pouces de diamètre nominal). Une option « écrasé sous charge ≈ 1,665 m » est proposée : avec les démultiplications RTM, elle redonne la vitesse homologuée de 44 km/h à 4 700 tr/min, ce qui la rend plausible, mais elle reste une estimation. Le plus sûr : mesurer un tour de roue, moto chargée.</li>
-          <li><strong>À nuancer : la suggestion de gicleur de démarrage 62 à 64</strong> pour le SHA 15/15. Elle ne contredit pas votre réglage actuel confirmé (gicleur 68) — le site note que 68 est au milieu de la boîte 60–78 (onglet Diagnostic) — mais ce chiffre 62-64 n'est pas davantage sourcé que les précédents : à ne considérer que comme point de départ possible si vous testez un jour un gicleur plus petit, en relisant la bougie à chaque essai, pas comme une valeur à appliquer d'office.</li>
+          <li><strong>À nuancer : la suggestion de gicleur de démarrage 62 à 64</strong> pour le SHA 15/15. Elle ne contredit pas votre réglage actuel confirmé (gicleur 68) — le site note que 68 est au milieu de la boîte 60–78 (onglet Pannes &amp; Pièges) — mais ce chiffre 62-64 n'est pas davantage sourcé que les précédents : à ne considérer que comme point de départ possible si vous testez un jour un gicleur plus petit, en relisant la bougie à chaque essai, pas comme une valeur à appliquer d'office.</li>
         </ul>
         <div class="step-box-alert" style="margin-top: 8px;">
           <strong>⚠️ Avant de modifier gicleur ou avance à l'allumage :</strong> un mélange trop pauvre (gicleur trop petit) ou une avance mal réglée peuvent, dans les cas extrêmes, endommager un moteur 2-temps (serrage par manque de lubrification/surchauffe). Changez un seul paramètre à la fois, par petits pas, et vérifiez la couleur de la bougie après chaque essai avant d'aller plus loin.
@@ -5457,13 +5325,13 @@
           Un deuxième document IA (« Étude Thermodynamique et Cinématique du Moteur AV7 ») est allé plus loin que le premier : il présente un tableau avec une colonne <strong>« Statut Métrologique »</strong> qui étiquette noir sur blanc plusieurs chiffres comme <strong>« Certifié Mines / RTM »</strong> ou « Certifié RTM », et demande que le site reprenne cette distinction « Certifié » / « Simulation » dans son code.
         </p>
         <ul class="bullet-list text-sm">
-          <li><strong>L'idée en elle-même est bonne</strong> et déjà pratiquée sur ce site (voir les badges ✅ / ⚠️ / ❓ de cette page) : distinguer clairement une donnée confirmée d'une donnée estimée aide à savoir quand faire confiance à un chiffre.</li>
+          <li><strong>L'idée en elle-même est bonne</strong> et déjà pratiquée sur ce site (voir les badges ✅ / Avis / ❓ de cette page) : distinguer clairement une donnée confirmée d'une donnée estimée aide à savoir quand faire confiance à un chiffre.</li>
           <li><strong>Mais l'étiquette « Certifié Mines/RTM » posée sur ce document précis est fausse</strong>, et ce site ne la reprend pas telle quelle : le couple moteur (3,04 N·m à 3000 tr/min) et le rapport de variateur (2,40 à 1,36) ne figurent dans aucune des pages de la RTM réellement lue pour ce projet. <em>Correction du 11/12/2026 : la puissance de 1,85 ch, elle, est bien imprimée dans la RTM (à 5 000 tr/min, avec une courbe de puissance) ; elle est désormais affichée comme sourcée. Le reste du constat tient.</em> Affirmer qu'un document est « certifié » par une source qui ne le contient pas serait aussi trompeur que d'inventer le chiffre directement.</li>
           <li><strong>Le rapport de variateur de ce document (2,40 à 1,36)</strong> correspond en plus exactement à l'un des deux documents déjà écartés le 11/11 pour la même raison — avec le document A reçu plus tôt le 13/11 (qui donnait 2,50-0,90, l'autre plage déjà écartée), cela fait maintenant <strong>quatre documents IA qui ne proposent au total que deux plages différentes, chacune répétée deux fois</strong> : une répétition n'est pas une confirmation indépendante.</li>
           <li><strong>Les calculs cinématiques du document</strong> (vitesse en fonction du régime et de la transmission, couple à la roue) suivent des formules correctes en elles-mêmes, mais partent de ce rapport de variateur et de la circonférence de pneu (1,665 m) non confirmés — leurs résultats chiffrés ne sont donc pas repris sur le site, pour ne pas donner une fausse impression de précision à des calculs qui reposent sur des entrées non vérifiées.</li>
         </ul>
         <div class="step-box-alert" style="margin-top: 8px;">
-          <strong>Ce qui a été fait à la place :</strong> le principe de badge de provenance reste appliqué (voir les cartes ✅/⚠️/❓ de cette page), mais aucune valeur n'est étiquetée « certifiée » tant qu'elle n'a pas été retrouvée dans le document source cité.
+          <strong>Ce qui a été fait à la place :</strong> le principe de badge de provenance reste appliqué (voir les cartes ✅ / Avis / ❓ de cette page), mais aucune valeur n'est étiquetée « certifiée » tant qu'elle n'a pas été retrouvée dans le document source cité.
         </div>
       </div>
 
@@ -5473,7 +5341,7 @@
           <h3>Zones grises assumées — pas de source fiable trouvée</h3>
         </div>
         <p class="text-sm">
-          Pour ces points, aucune des sources du projet ni une recherche web accessible n'a donné de réponse solide spécifique à l'AV7. Plutôt que d'inventer un chiffre présenté comme certain, le site le signale clairement. <strong>⚠️ Toute valeur donnée ici pour ces points n'est pas issue du constructeur</strong> (ni du manuel Motobécane, ni de ses schémas, ni de la RTM) : c'est une pratique d'atelier, une donnée de forum ou une estimation, à vérifier sur votre moto.
+          Pour ces points, aucune des sources du projet ni une recherche web accessible n'a donné de réponse solide spécifique à l'AV7. Plutôt que d'inventer un chiffre présenté comme certain, le site le signale clairement. <strong><span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span> Toute valeur donnée ici pour ces points n'est pas issue du constructeur</strong> (ni du manuel Motobécane, ni de ses schémas, ni de la RTM) : c'est une pratique d'atelier, une donnée de forum ou une estimation, à vérifier sur votre moto.
         </p>
         <ul class="bullet-list text-sm">
           <li><strong>Squish / rabotage de culasse :</strong> aucune cote d'origine AV7 trouvée. Le site utilise une fourchette généraliste pour petits 2-temps comparables (1,0 à 1,4-1,5 mm), explicitement signalée comme non spécifique à votre moteur.</li>
@@ -5483,7 +5351,7 @@
           <li><strong>Huile de synthèse à 2–3 %, tolérance de flèche de chaîne à 1,5 cm, poids à vide de la VLC, culots du feu arrière et du stop, consignes du kit Moryama :</strong> aucune source constructeur dans le projet.</li>
           <li><strong>Valeur exacte d'écrêtage de la diode Zener</strong> (en volts) : ni le classeur électricité Motobécane, ni la RTM, ni le web ne la donnent. Seul le test pratique du classeur (6,5-8 V, échelle alternative, éclairage allumé) est fiable.</li>
           <li><strong>Couples de serrage</strong> : le manuel Motobécane et la RTM donnent 4 valeurs (écrou de rotor du volant 5 m.kg avec Loctite, écrous de culasse 1,2 m.kg, écrous de pipe d'admission 1 m.kg, écrou du tambour d'embrayage 3 m.kg avec Loctite — voir le tableau de l'onglet Atelier). Pour le reste (écrou de joue fixe, échappement, collier carbu, roues, carters), aucune source constructeur ne donne de chiffre : le manuel dit « bloquer ». Tout chiffre trouvé ailleurs n'est pas issu du constructeur.</li>
-          <li><strong>Avance à l'allumage idéale pour une config modifiée (carburateur SHA 15 + essence actuelle)</strong> : le manuel et la RTM donnent 2 mm pour un AV7 d'origine ✅. Une réponse d'assistant IA (recherche web, non sourcée précisément) avance 1,7-1,8 mm pour cette configuration : ⚠️ non issue du constructeur, non confirmée. Décision du propriétaire (12/12/2026) : 1,8 mm recommandé en 2026, 2 mm conservé comme valeur d'origine <span class="tip-wrap"><button type="button" class="info-tip" aria-describedby="tip-avance-4" aria-label="Pourquoi 1,8 mm et pas 2 mm ?" aria-expanded="false">i</button><span class="info-tip-bubble" role="tooltip" id="tip-avance-4"><strong>Recommandé en 2026 : 1,8 mm</strong> avant le PMH (choix du propriétaire, essence et huile actuelles ; ⚠️ non issue du constructeur). <strong>Origine : 2 mm</strong> ✅ manuel d'atelier Motobécane PDF 20, 32 ; RTM PDF 3, 20. Si le moteur cliquette ou s'essouffle en haut, revenir vers 2 mm. Ne jamais descendre vers 1,5 mm (autre moteur ou rapport IA).</span></span>.</li>
+          <li><strong>Avance à l'allumage idéale pour une config modifiée (carburateur SHA 15 + essence actuelle)</strong> : le manuel et la RTM donnent 2 mm pour un AV7 d'origine ✅. Une réponse d'assistant IA (recherche web, non sourcée précisément) avance 1,7-1,8 mm pour cette configuration : <span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span> non issue du constructeur, non confirmée. Décision du propriétaire (12/12/2026) : 1,8 mm recommandé en 2026, 2 mm conservé comme valeur d'origine <span class="tip-wrap"><button type="button" class="info-tip" aria-describedby="tip-avance-4" aria-label="Pourquoi 1,8 mm et pas 2 mm ?" aria-expanded="false">i</button><span class="info-tip-bubble" role="tooltip" id="tip-avance-4"><strong>Recommandé en 2026 : 1,8 mm</strong> avant le PMH (choix du propriétaire, essence et huile actuelles ; <span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span> non issue du constructeur). <strong>Origine : 2 mm</strong> ✅ manuel d'atelier Motobécane PDF 20, 32 ; RTM PDF 3, 20. Si le moteur cliquette ou s'essouffle en haut, revenir vers 2 mm. Ne jamais descendre vers 1,5 mm (autre moteur ou rapport IA).</span></span>.</li>
         </ul>
         <div class="step-box-alert" style="margin-top: 8px;">
           <strong>⚠️ Accès limité :</strong> les forums spécialisés Motobécane (Motobécane Club de France, Tobec, MobCustom, Ventilxp) bloquent l'accès automatisé à leurs pages. Ils contiennent probablement des réponses à plusieurs de ces zones grises (des titres de discussion comme « Squish AV7 XL trop importante » ou « Valeurs de réglages AV7 » existent), mais leur contenu n'a pas pu être lu. Un compte sur l'un de ces forums reste la meilleure piste pour combler ces zones grises.
@@ -5501,7 +5369,7 @@
         </p>
         <ul class="bullet-list text-sm">
           <li><strong>Relu sur image dans le manuel Motobécane avant affichage ✅ :</strong> joints de culasse et d'échappement à remplacer (PDF 18), « joint neuf » pour le pot (PDF 19), joint de culasse neuf et 1,2 m.kg en diagonale (PDF 17), reblocage exagéré = cylindre déformé (PDF 56), lèvres des joints anti-fuite vers l'extérieur (PDF 16), pâte ou joint papier de carter, rondelles de calage et jeu latéral (PDF 12 et 15), pipe d'admission (PDF 23), rupteur puis came, écrou de volant (PDF 22), variateur (PDF 30).</li>
-          <li><strong>Avis de forums, revendeurs et fabricants ⚠️ :</strong> toujours signalés comme tels. Les pages du forum du Motobécane Club de France n'ont pas pu être ouvertes en entier (protection anti-robot) : ses avis viennent d'extraits de recherche.</li>
+          <li><strong>Avis de forums, revendeurs et fabricants (<span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span>) :</strong> toujours signalés comme tels. Les pages du forum du Motobécane Club de France n'ont pas pu être ouvertes en entier (protection anti-robot) : ses avis viennent d'extraits de recherche.</li>
           <li><strong>Désaccord resté ouvert :</strong> le recuit d'un joint cuivre. Les fabricants de bougies (Champion, TCM) disent « joint neuf » ; les mécaniciens en atelier recuisent. Le site retient « neuf », et le recuit seulement en dépannage.</li>
           <li><strong>Corrigé sur le site :</strong> le tuto Culasse disait de resserrer « d'un quart de tour après les premiers kilomètres » avec la mention ✅ RTM. Ni le manuel (PDF 17) ni la RTM (PDF 16) ne le disent, et le manuel avertit d'un reblocage exagéré (PDF 56). La consigne a été remplacée par « ne jamais dépasser 1,2 m.kg ».</li>
           <li><strong>Non repris :</strong> toute valeur d'un autre moteur (Peugeot 103, AV10, AV7 d'avant 1961, moteurs de compétition). Le « Rapport Technique Motobécane 50 VLC AV7 » (document généré par IA) reste une piste : il donne 7,8:1 de compression là où le manuel donne 8,8 pour la H 50 VLC (voir l'info-bulle du rapport volumétrique).</li>
@@ -5526,7 +5394,146 @@
         </ul>
         <p class="text-sm text-muted">Une de ces valeurs est trouvée dans un document sûr ? Elle passe en ✅ ou ⚠️ avec sa source, et sort de cette liste.</p>
       </div>
-    </div>
+    
+      <!-- ===== Fusion audit visuel 18/12/2026 : ex-onglet « Archives & Mines » (tab-archives) ===== -->
+      <div id="archives-mines" class="merged-section">
+      <div class="section-intro section-intro-with-art">
+        <img class="archives-art" alt="" aria-hidden="true" width="120">
+        <span class="sub-heading">Patrimoine & Homologation</span>
+        <h2>Les Archives de Pantin & la Fiche des Mines</h2>
+        <p>
+          Document de synthèse non officiel, reconstitué dans le style d'une notice descriptive d'homologation pour présenter les caractéristiques d'époque de votre Motobécane 50 VLC. <strong>Ce n'est pas une copie de votre fiche d'immatriculation ni un document opposable</strong> : le numéro de PV, le cachet et les mentions administratives ci-dessous sont illustratifs et ne doivent pas être utilisés comme preuve d'homologation. Pour toute démarche administrative, référez-vous à votre carte grise ou au Service des Mines.
+        </p>
+      </div>
+
+      <!-- FEUILLE DES MINES HISTORIQUE (reconstitution, non officielle) -->
+      <div class="mines-sheet-container">
+        <div class="mines-header">
+          <div>
+            <h3>Reconstitution — style notice descriptive d'époque</h3>
+            <p class="mines-note">Document non officiel, à but illustratif uniquement</p>
+            <strong class="mines-doc-title">Notice Descriptive du Cyclomoteur Type « 50 VLC » (G 50 VLC / H 50 VLC)</strong>
+          </div>
+          <div class="mines-stamp-box">
+            EXEMPLE ILLUSTRATIF<br>Référence fictive — non opposable
+          </div>
+        </div>
+
+        <p style="font-size: 0.9rem; line-height: 1.6;">
+          <strong>Constructeur :</strong> Ateliers de la Motobécane, Société Anonyme au capital de 30 000 000 F.<br>
+          <strong>Siège Social :</strong> 16, rue Lesault — 93500 PANTIN (Seine-Saint-Denis), France.<br>
+          <strong>Désignation commerciale :</strong> Cyclomoteur 50 V Grand Tourisme « Luxe Clignotants » à variateur Mobymatic.
+        </p>
+
+        <div class="mines-specs-grid">
+          <div class="mines-spec-box">
+            <span>Type Moteur</span>
+            <strong>AV7 Monocylindre 2T</strong>
+          </div>
+          <div class="mines-spec-box">
+            <span>Alésage x Course</span>
+            <strong>39,0 mm x 41,8 mm</strong>
+          </div>
+          <div class="mines-spec-box">
+            <span>Cylindrée Exacte</span>
+            <strong>49,933 cm³</strong>
+          </div>
+          <div class="mines-spec-box">
+            <span>Puissance Fiscale</span>
+            <strong>1 CV (Législation cyclo) ❓</strong>
+          </div>
+          <div class="mines-spec-box">
+            <span>Transmission Primaire</span>
+            <strong>Variateur Mobymatic automatique</strong>
+          </div>
+          <div class="mines-spec-box">
+            <span>Démultiplication d'Usine</span>
+            <strong>Pignon 12 / Couronne 54 (RTM) — 11 / 54 sur votre moto</strong>
+          </div>
+          <div class="mines-spec-box">
+            <span>Pneumatiques Homologués</span>
+            <strong>2 1/4 x 17 (2.25 - 17)</strong>
+          </div>
+          <div class="mines-spec-box">
+            <span>Poids Total à Vide</span>
+            <strong>48,5 kg ❓</strong>
+          </div>
+          <div class="mines-spec-box">
+            <span>Vitesse Maximale</span>
+            <strong>45,0 km/h (Par construction)</strong>
+          </div>
+        </div>
+
+        <p class="text-sm" style="margin-top: 12px;">
+          <strong>Provenance des valeurs :</strong> moteur AV7 2 temps, alésage × course, cylindrée, pneus et transmission 12 × 54 ✅ RTM ; vitesse 45 km/h ✅ limite légale L1e. <strong><span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span> Données non issues du constructeur</strong> (❓) : le poids à vide de 48,5 kg (la RTM ne donne que 43 kg, pour la N 50) et la puissance fiscale. La vraie Fiche des Mines de la 50 V n'est pas dans les sources du projet : ses chiffres (44 km/h à 4 700 tr/min, tube d'échappement de 10 mm…) restent non vérifiés tant qu'elle n'y est pas.
+        </p>
+
+        <div class="pro-tip" style="margin-top: 16px;">
+          <strong>📋 Démarches ANTS (Immatriculation Mobylette Ancienne) :</strong>
+          <p>
+            Pour obtenir la carte grise de votre 50 VLC sans payer un certificat payant, téléchargez la feuille des mines originale (barrée rouge) sur <em>TobecOnline</em> ou le <em>Motobécane Club de France</em>. Fournissez votre attestation d'assurance mentionnant le numéro de cadre (frappé sur le tube de selle droit derrière la boîte à outils) et la fiche descriptive 50V : votre dossier sera validé directement.
+          </p>
+        </div>
+      </div>
+
+      <!-- CATALOGUE OFFICIEL PIÈCES DÉTACHÉES -->
+      <div class="card">
+        <h3>Catalogue Officiel des Références Motobécane (Série 50)</h3>
+        <p class="text-muted">Tableau de correspondance des références d'usine pour les pièces de votre projet :</p>
+        
+        <div class="table-responsive">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Composant</th>
+                <th>Réf. Origine Motobécane</th>
+                <th>Réf. Pièce Achetée</th>
+                <th>Fonction & Emplacement</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Cage de variateur</td>
+                <td>16675 (4 Billes)</td>
+                <td><strong>18362A (3 Galets)</strong></td>
+                <td>Joue mobile Mobymatic</td>
+              </tr>
+              <tr>
+                <td>Galets programmables</td>
+                <td>Billes acier 10mm (16676)</td>
+                <td><strong>F.D.V. M60 (12x15)</strong></td>
+                <td>Masses centrifuges calibrées à 5,5g</td>
+              </tr>
+              <tr>
+                <td>Masselottes d'embrayage</td>
+                <td>16680 (Mâchoires 45g)</td>
+                <td><strong>22924 (Transval 36g)</strong></td>
+                <td>Tambour extérieur Dimoby</td>
+              </tr>
+              <tr>
+                <td>Cage à aiguilles</td>
+                <td>14712 (15x19x22)</td>
+                <td><strong>14712RSM (Renforcée)</strong></td>
+                <td>Guidage canon de vilebrequin</td>
+              </tr>
+              <tr>
+                <td>Ressorts moteur</td>
+                <td>15933 (La paire)</td>
+                <td><strong>15933 Zingués</strong></td>
+                <td>Contre-pression de bascule moteur</td>
+              </tr>
+              <tr>
+                <td>Courroie crantée</td>
+                <td>Ventico D24 (820x14)</td>
+                <td><strong>Hutchinson 822x14x8</strong></td>
+                <td>Liaison variateur ➔ poulie 210mm</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+          </div>
+</div>
 
     <!-- ========================================== -->
     <!-- TAB : SÉCURITÉ & LÉGALITÉ                   -->
@@ -5873,7 +5880,7 @@
                 <td>Écrou de joue fixe du variateur</td>
                 <td>Pas à gauche confirmé (desserrage sens horaire) — clé à œil de 35 mm ✅ manuel et RTM (pas une douille)</td>
                 <td>❓ Aucune valeur constructeur : le manuel dit seulement « bloquer énergiquement »</td>
-                <td>Frein-filet moyen (bleu) : ⚠️ conseil d'atelier, non issu du constructeur</td>
+                <td>Frein-filet moyen (bleu) : <span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span> conseil d'atelier, non issu du constructeur</td>
               </tr>
               <tr>
                 <td>Écrou de rotor du volant magnétique</td>
@@ -5903,11 +5910,11 @@
                 <td>Écrou d'échappement (Collerette)</td>
                 <td>Clé plate de 32 (réf. 1766) ✅ manuel Motobécane</td>
                 <td>❓ Aucune valeur constructeur · joint neuf obligatoire ✅ manuel (PDF 18-19)</td>
-                <td>Ordre : écrou de 32 d'abord, colliers ensuite (inverse de la dépose, ✅ manuel PDF 19). Graisse cuivre haute température sur filet : ⚠️ conseil d'atelier, non issu du constructeur</td>
+                <td>Ordre : écrou de 32 d'abord, colliers ensuite (inverse de la dépose, ✅ manuel PDF 19). Graisse cuivre haute température sur filet : <span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span> conseil d'atelier, non issu du constructeur</td>
               </tr>
               <tr>
                 <td>Collier de serrage carbu Dell'Orto</td>
-                <td>Vis M5 (courant sur ce type de collier, ⚠️ non issu du constructeur)</td>
+                <td>Vis M5 (courant sur ce type de collier, <span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span> non issu du constructeur)</td>
                 <td>❓ Aucune valeur constructeur — serrage léger</td>
                 <td>Ne pas écraser la bague plastique d'étanchéité</td>
               </tr>
@@ -6133,11 +6140,11 @@
         </div>
         <div class="glossaire-item card">
           <h3 class="glossaire-term">Joint cuivre (rondelle écrasable)</h3>
-          <p class="text-sm">Rondelle de cuivre qui s'écrase entre deux surfaces pour boucher les petits défauts : sous la bougie, sous l'écrou du pot d'échappement. Elle s'écrase une fois ; le manuel Motobécane demande un joint neuf à chaque remontage du pot et de la culasse. Voir l'onglet Pièges &amp; Astuces.</p>
+          <p class="text-sm">Rondelle de cuivre qui s'écrase entre deux surfaces pour boucher les petits défauts : sous la bougie, sous l'écrou du pot d'échappement. Elle s'écrase une fois ; le manuel Motobécane demande un joint neuf à chaque remontage du pot et de la culasse. Voir l'onglet Pannes &amp; Pièges.</p>
         </div>
         <div class="glossaire-item card">
           <h3 class="glossaire-term">Recuit (du cuivre)</h3>
-          <p class="text-sm">Chauffer le cuivre au rouge sombre puis le laisser refroidir pour le rendre de nouveau mou. Pratiqué par certains mécaniciens pour réutiliser un joint cuivre en dépannage ; ce n'est pas une consigne du constructeur (⚠️). Jamais près de l'essence.</p>
+          <p class="text-sm">Chauffer le cuivre au rouge sombre puis le laisser refroidir pour le rendre de nouveau mou. Pratiqué par certains mécaniciens pour réutiliser un joint cuivre en dépannage ; ce n'est pas une consigne du constructeur (<span class="conf-avis" title="Avis : source secondaire, non issue du constructeur">Avis</span>). Jamais près de l'essence.</p>
         </div>
         <div class="glossaire-item card">
           <h3 class="glossaire-term">Écrouissage</h3>
